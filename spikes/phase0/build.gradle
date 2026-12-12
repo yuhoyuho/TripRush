@@ -1,0 +1,62 @@
+// Phase 0 spike: verifies the candidate stack of PROJECT_PLAN §14.1 with the minimal executions of §14.2.
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.1.3'
+}
+
+group = 'com.triprush'
+version = '0.0.0-phase0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+        vendor = JvmVendorSpec.ADOPTIUM
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencyLocking {
+    lockAllConfigurations()
+}
+
+dependencies {
+    implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+    implementation platform('org.springframework.modulith:spring-modulith-bom:2.1.3')
+    testImplementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+    testImplementation platform('org.springframework.modulith:spring-modulith-bom:2.1.3')
+
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-flyway'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.modulith:spring-modulith-api'
+    implementation 'org.flywaydb:flyway-mysql'
+    implementation 'org.apache.httpcomponents.client5:httpclient5'
+    implementation 'com.github.ben-manes.caffeine:caffeine'
+    implementation 'io.github.resilience4j:resilience4j-circuitbreaker:2.4.0'
+    implementation 'io.github.resilience4j:resilience4j-bulkhead:2.4.0'
+    runtimeOnly 'com.mysql:mysql-connector-j'
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+    testImplementation 'org.springframework.modulith:spring-modulith-starter-test'
+    // Same version Modulith 2.1.3 resolves (dependencyInsight); ArchUnit is not managed by the Boot/Modulith BOMs.
+    testImplementation 'com.tngtech.archunit:archunit-junit5:1.4.2'
+    testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+    testImplementation 'org.testcontainers:testcontainers-mysql'
+    testImplementation 'org.wiremock:wiremock-standalone:3.13.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    systemProperty 'triprush.mysql.image', 'mysql:8.4.13'
+    // A non-UTC JVM zone proves the UTC storage semantics of PROJECT_PLAN 4.3.
+    systemProperty 'user.timezone', 'Asia/Seoul'
+    testLogging { events 'failed'; exceptionFormat 'full' }
+}

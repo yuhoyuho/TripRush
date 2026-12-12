@@ -1,0 +1,4 @@
+# Phase 0 container images (docker image inspect, 2026-12-12T09:08:56Z)
+mysql:8.4.13 mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378 linux/arm64
+wiremock/wiremock:3.13.2 wiremock/wiremock@sha256:0d4ecb3e4dc8213fd7a4d37d6a78f6e6b553a6d2e15bd51b0999781282ac61b3 linux/arm64
+testcontainers-ryuk (auto) testcontainers/ryuk:0.14.0 7c1a8a9a47c7

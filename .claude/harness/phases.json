@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "phases": [
+    {"id": 0, "name": "Detailed Design & Harness", "scope": "계약, 도구 체인과 §14.2 기술 검증", "modules": ["detail", "catalog", "offer", "review"], "tech": ["Java 21", "Gradle", "MySQL", "HTTP"], "requires": [], "risk": "후보 스택 해석, 시간 예산과 경합", "gates": ["harness", "harness-runtime", "phase0-fixtures", "phase0-design"], "skills": ["ecc:architecture-decision-records"], "agents": ["ecc:architect"], "reference": "11절, 14.2절", "completion": "실제 조합, 하네스 실세션 및 §14.2 픽스처"},
+    {"id": 1, "name": "Core Feature & Baseline", "scope": "순차 API, 마이그레이션과 기준선", "modules": ["detail", "catalog", "offer", "review"], "tech": ["Spring MVC", "Flyway", "WireMock", "Testcontainers"], "requires": [0], "risk": "모듈 경계, 가격·판매 상태, DB 계약", "gates": ["unit", "integration", "critical", "phase1-baseline"], "skills": ["ecc:springboot-patterns", "ecc:tdd-workflow"], "agents": ["ecc:java-reviewer"], "reference": "5절, 9.2절, 11절", "completion": "핵심 API 회귀, 고정 유입률 R과 순차 기준선"},
+    {"id": 2, "name": "Resilience Engineering", "scope": "시한, Circuit Breaker, Bulkhead와 장애·복구", "modules": ["detail", "offer"], "tech": ["Resilience4j", "RestClient", "WireMock"], "requires": [1], "risk": "응답 계약, 허용권 반환", "gates": ["unit", "integration", "critical", "phase2-resilience"], "skills": ["ecc:latency-critical-systems"], "agents": ["ecc:java-reviewer"], "reference": "6절, 9.3절, 11절", "completion": "정상·장애·복구 및 비교군 1–4와 Deadline 분리"},
+    {"id": 3, "name": "Caching Engineering", "scope": "캐시 원자 로딩, 우회와 만료 실험", "modules": ["catalog", "detail"], "tech": ["Caffeine", "MySQL"], "requires": [2], "risk": "낡은 값, DB 집중 부하", "gates": ["unit", "integration", "critical", "phase3-cache"], "skills": ["ecc:springboot-verification"], "agents": [], "reference": "7절, 11절", "completion": "동일 키 로딩·복구·우회, 만료 시 DB 호출"},
+    {"id": 4, "name": "Concurrency Engineering", "scope": "제한 Executor, 순차·병렬 비교", "modules": ["detail", "catalog", "offer", "review"], "tech": ["Java concurrent", "JDBC", "Apache HttpClient"], "requires": [3], "risk": "만료 이후 잔여 I/O와 컨텍스트", "gates": ["unit", "integration", "critical", "phase4-concurrency"], "skills": ["ecc:latency-critical-systems"], "agents": ["ecc:java-reviewer"], "reference": "8절, 9.3절, 11절", "completion": "비교군 4–5, 시한·취소·자원 반환"},
+    {"id": 5, "name": "Observability & Performance Engineering", "scope": "비교 실험, 대시보드와 가설 판정", "modules": ["detail", "catalog", "offer", "review"], "tech": ["Actuator", "Micrometer", "Prometheus", "Grafana", "k6"], "requires": [4], "risk": "부하 생성기·분모·비교 조건", "gates": ["unit", "integration", "critical", "phase5-performance"], "skills": ["ecc:benchmark"], "agents": ["ecc:performance-optimizer"], "reference": "9절, 11절", "completion": "부하 생성기 유효성, 원시 자료와 가설 판정"},
+    {"id": 6, "name": "Portfolio Packaging", "scope": "새 환경에서 기능·장애·대표 부하 재현", "modules": [], "tech": ["Docker Compose", "k6"], "requires": [5], "risk": "재현성과 제출 증거", "gates": ["unit", "integration", "critical", "phase6-reproduction"], "skills": ["ecc:verification-loop"], "agents": [], "reference": "11절", "completion": "새 환경 Compose, 장애·대표 부하 재현"}
+  ],
+  "application_gates": {
+    "phase0-fixtures": {"script": "scripts/verification/phase0-fixtures", "reference": "PROJECT_PLAN 14.2, docs/experiments/phase0/validation.json", "requires": ["JDK 21", "Docker"]}
+  },
+  "runtime_cases": [
+    "docs",
+    "skill-resume",
+    "agent",
+    "protection",
+    "compaction",
+    "evolution"
+  ],
+  "phase0_design": {
+    "reference": "PROJECT_PLAN 11절 Phase 0 산출물, 12절 문서 책임, 14.2절 실행 검증, 14.4절 증거 기준",
+    "documents": [
+      "docs/ARCHITECTURE.md",
+      "docs/DOMAIN_RULES.md",
+      "docs/API_SPEC.md",
+      "docs/SUPPLIER_API_SPEC.md",
+      "docs/DATA_MODEL.md",
+      "docs/RESILIENCE_POLICY.md",
+      "docs/CACHE_POLICY.md",
+      "docs/PERFORMANCE_PLAN.md",
+      "docs/TEST_STRATEGY.md"
+    ],
+    "min_document_lines": 10,
+    "adr_dir": "docs/adr",
+    "manifest": "docs/experiments/phase0/validation.json",
+    "validations": [
+      "dependencies",
+      "module-boundary",
+      "mysql-jpa-flyway",
+      "http-client",
+      "request-deadline",
+      "resilience-combination",
+      "contract-fixture-cache",
+      "instrumentation"
+    ],
+    "adr_required": [
+      "dependencies"
+    ],
+    "resolved_required": [
+      "dependencies"
+    ]
+  }
+}

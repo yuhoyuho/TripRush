@@ -1,0 +1,9 @@
+{
+  "request": {"method": "GET", "urlPath": "/supplier/v1/stays/supplier-stay-42/offers"},
+  "response": {
+    "status": 200,
+    "headers": {"Content-Type": "application/json"},
+    "fixedDelayMilliseconds": 50,
+    "body": "{\"status\":\"AVAILABLE\",\"supplierStayId\":\"supplier-stay-42\",\"checkIn\":\"2026-12-20\",\"checkOut\":\"2026-12-22\",\"guests\":2,\"rooms\":[{\"roomId\":\"room-1\",\"rates\":[{\"rateId\":\"rate-1\",\"available\":true,\"price\":{\"amount\":\"240000\",\"currency\":\"KRW\",\"basis\":\"TOTAL_INCL_TAX_FEES\"}}]}]}"
+  }
+}

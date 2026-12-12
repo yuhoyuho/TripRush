@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.triprush.spike.phase0.ModuleBoundaryTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-12T09:07:20.205Z" hostname="iyuhoui-MacBookAir.local" time="1.339">
+  <properties/>
+  <testcase name="hexagonalRuleDetectsDtoLeak()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.746"/>
+  <testcase name="spikeStructureVerifies()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.36"/>
+  <testcase name="omittedAllowListDoesNotRestrict()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.032"/>
+  <testcase name="internalTypesAreNotPublicApi()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.035"/>
+  <testcase name="offerHexagonalRules()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.099"/>
+  <testcase name="cyclesAreRejected()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.032"/>
+  <testcase name="emptyAllowListRejectsOfferToCatalog()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.031"/>
+  <system-out><![CDATA[2026-12-12T18:07:20.212+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] com.tngtech.archunit.core.PluginLoader   : Detected Java version 21.0.10
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

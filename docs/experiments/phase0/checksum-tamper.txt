@@ -1,0 +1,5 @@
+command: ./gradlew --offline compileJava (verification-metadata caffeine-3.2.4 sha256 replaced with zeros)
+exit_code: 1
+> Dependency verification failed for configuration ':compileClasspath'
+  One artifact failed verification: caffeine-3.2.4.jar (com.github.ben-manes.caffeine:caffeine:3.2.4) from repository MavenRepo
+  This can indicate that a dependency has been compromised. Please carefully verify the checksums.

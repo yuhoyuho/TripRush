@@ -1,0 +1,446 @@
+
+------------------------------------------------------------
+Root project 'triprush-phase0-spike'
+------------------------------------------------------------
+
+runtimeClasspath - Runtime classpath of source set 'main'.
++--- org.springframework.boot:spring-boot-dependencies:4.1.3
+|    +--- io.micrometer:micrometer-registry-prometheus:1.17.3 (c)
+|    +--- com.github.ben-manes.caffeine:caffeine:3.2.4 (c)
+|    +--- org.flywaydb:flyway-mysql:12.4.0 (c)
+|    +--- org.apache.httpcomponents.client5:httpclient5:5.6.5 (c)
+|    +--- com.mysql:mysql-connector-j:26.10.0 (c)
+|    +--- org.springframework.boot:spring-boot-starter-actuator:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-starter-data-jpa:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-starter-flyway:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-starter-webmvc:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-starter:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-starter-jackson:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-starter-tomcat:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-http-converter:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-webmvc:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-starter-jdbc:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-data-jpa:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-jdbc:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-flyway:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-starter-micrometer-metrics:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-actuator-autoconfigure:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-health:4.1.3 (c)
+|    +--- io.micrometer:micrometer-observation:1.17.3 (c)
+|    +--- io.micrometer:micrometer-jakarta9:1.17.3 (c)
+|    +--- org.jspecify:jspecify:1.0.1 (c)
+|    +--- org.flywaydb:flyway-core:12.4.0 (c)
+|    +--- org.apache.httpcomponents.core5:httpcore5:5.4.4 (c)
+|    +--- org.apache.httpcomponents.core5:httpcore5-h2:5.4.4 (c)
+|    +--- org.slf4j:slf4j-api:2.0.20 (c)
+|    +--- io.micrometer:micrometer-core:1.17.3 (c)
+|    +--- io.prometheus:prometheus-metrics-core:1.7.0 (c)
+|    +--- io.prometheus:prometheus-metrics-tracer-common:1.7.0 (c)
+|    +--- io.prometheus:prometheus-metrics-exposition-formats:1.7.0 (c)
+|    +--- org.springframework.boot:spring-boot-starter-logging:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-autoconfigure:4.1.3 (c)
+|    +--- jakarta.annotation:jakarta.annotation-api:3.0.0 (c)
+|    +--- org.yaml:snakeyaml:2.6 (c)
+|    +--- org.springframework.boot:spring-boot-jackson:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-starter-tomcat-runtime:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-tomcat:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot:4.1.3 (c)
+|    +--- org.springframework:spring-web:7.0.11 (c)
+|    +--- org.springframework.boot:spring-boot-servlet:4.1.3 (c)
+|    +--- org.springframework:spring-webmvc:7.0.11 (c)
+|    +--- com.zaxxer:HikariCP:7.0.2 (c)
+|    +--- org.springframework.boot:spring-boot-data-commons:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-hibernate:4.1.3 (c)
+|    +--- org.springframework.data:spring-data-jpa:4.1.3 (c)
+|    +--- org.springframework:spring-aspects:7.0.11 (c)
+|    +--- org.springframework.boot:spring-boot-sql:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-transaction:4.1.3 (c)
+|    +--- org.springframework:spring-jdbc:7.0.11 (c)
+|    +--- org.springframework.boot:spring-boot-micrometer-metrics:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-actuator:4.1.3 (c)
+|    +--- io.micrometer:micrometer-commons:1.17.3 (c)
+|    +--- tools.jackson.core:jackson-databind:3.1.8 (c)
+|    +--- io.prometheus:prometheus-metrics-model:1.7.0 (c)
+|    +--- io.prometheus:prometheus-metrics-config:1.7.0 (c)
+|    +--- io.prometheus:prometheus-metrics-exposition-textformats:1.7.0 (c)
+|    +--- ch.qos.logback:logback-classic:1.5.38 (c)
+|    +--- org.apache.logging.log4j:log4j-to-slf4j:2.25.5 (c)
+|    +--- org.slf4j:jul-to-slf4j:2.0.20 (c)
+|    +--- org.springframework.boot:spring-boot-web-server:4.1.3 (c)
+|    +--- org.apache.tomcat.embed:tomcat-embed-core:11.0.27 (c)
+|    +--- org.apache.tomcat.embed:tomcat-embed-el:11.0.27 (c)
+|    +--- org.apache.tomcat.embed:tomcat-embed-websocket:11.0.27 (c)
+|    +--- org.springframework:spring-core:7.0.11 (c)
+|    +--- org.springframework:spring-context:7.0.11 (c)
+|    +--- org.springframework:spring-beans:7.0.11 (c)
+|    +--- org.springframework:spring-aop:7.0.11 (c)
+|    +--- org.springframework:spring-expression:7.0.11 (c)
+|    +--- org.springframework.boot:spring-boot-persistence:4.1.3 (c)
+|    +--- org.springframework.data:spring-data-commons:4.1.3 (c)
+|    +--- org.springframework.boot:spring-boot-jpa:4.1.3 (c)
+|    +--- org.hibernate.orm:hibernate-core:7.4.15.Final (c)
+|    +--- org.springframework:spring-orm:7.0.11 (c)
+|    +--- org.springframework:spring-tx:7.0.11 (c)
+|    +--- org.aspectj:aspectjweaver:1.9.27 (c)
+|    +--- org.springframework.boot:spring-boot-micrometer-observation:4.1.3 (c)
+|    +--- com.fasterxml.jackson.core:jackson-annotations:2.21 (c)
+|    +--- tools.jackson.core:jackson-core:3.1.8 (c)
+|    +--- ch.qos.logback:logback-core:1.5.38 (c)
+|    +--- org.apache.logging.log4j:log4j-api:2.25.5 (c)
+|    +--- commons-logging:commons-logging:1.3.6 (c)
+|    +--- jakarta.persistence:jakarta.persistence-api:3.2.0 (c)
+|    +--- org.jboss.logging:jboss-logging:3.6.3.Final (c)
+|    +--- net.bytebuddy:byte-buddy:1.18.17 (c)
+|    +--- jakarta.xml.bind:jakarta.xml.bind-api:4.0.5 (c)
+|    +--- org.glassfish.jaxb:jaxb-runtime:4.0.9 (c)
+|    +--- jakarta.inject:jakarta.inject-api:2.0.1 (c)
+|    +--- jakarta.transaction:jakarta.transaction-api:2.0.1 (c)
+|    +--- jakarta.activation:jakarta.activation-api:2.1.4 (c)
+|    +--- org.glassfish.jaxb:jaxb-core:4.0.9 (c)
+|    \--- org.glassfish.jaxb:txw2:4.0.9 (c)
++--- org.springframework.modulith:spring-modulith-bom:2.1.3
+|    \--- org.springframework.modulith:spring-modulith-api:2.1.3 (c)
++--- org.springframework.boot:spring-boot-starter-webmvc -> 4.1.3
+|    +--- org.springframework.boot:spring-boot-starter:4.1.3
+|    |    +--- org.springframework.boot:spring-boot-starter-logging:4.1.3
+|    |    |    +--- ch.qos.logback:logback-classic:1.5.38
+|    |    |    |    +--- ch.qos.logback:logback-core:1.5.38
+|    |    |    |    \--- org.slf4j:slf4j-api:2.0.17 -> 2.0.20
+|    |    |    +--- org.apache.logging.log4j:log4j-to-slf4j:2.25.5
+|    |    |    |    +--- org.apache.logging.log4j:log4j-api:2.25.5
+|    |    |    |    \--- org.slf4j:slf4j-api:2.0.17 -> 2.0.20
+|    |    |    \--- org.slf4j:jul-to-slf4j:2.0.20
+|    |    |         \--- org.slf4j:slf4j-api:2.0.20
+|    |    +--- org.springframework.boot:spring-boot-autoconfigure:4.1.3
+|    |    |    \--- org.springframework.boot:spring-boot:4.1.3
+|    |    |         +--- org.springframework:spring-core:7.0.11
+|    |    |         |    +--- commons-logging:commons-logging:1.3.5 -> 1.3.6
+|    |    |         |    \--- org.jspecify:jspecify:1.0.1
+|    |    |         \--- org.springframework:spring-context:7.0.11
+|    |    |              +--- org.springframework:spring-aop:7.0.11
+|    |    |              |    +--- org.springframework:spring-beans:7.0.11
+|    |    |              |    |    \--- org.springframework:spring-core:7.0.11 (*)
+|    |    |              |    \--- org.springframework:spring-core:7.0.11 (*)
+|    |    |              +--- org.springframework:spring-beans:7.0.11 (*)
+|    |    |              +--- org.springframework:spring-core:7.0.11 (*)
+|    |    |              +--- org.springframework:spring-expression:7.0.11
+|    |    |              |    \--- org.springframework:spring-core:7.0.11 (*)
+|    |    |              \--- io.micrometer:micrometer-observation:1.16.9 -> 1.17.3
+|    |    |                   +--- org.jspecify:jspecify:1.0.1
+|    |    |                   \--- io.micrometer:micrometer-commons:1.17.3
+|    |    |                        \--- org.jspecify:jspecify:1.0.1
+|    |    +--- jakarta.annotation:jakarta.annotation-api:3.0.0
+|    |    \--- org.yaml:snakeyaml:2.6
+|    +--- org.springframework.boot:spring-boot-starter-jackson:4.1.3
+|    |    +--- org.springframework.boot:spring-boot-starter:4.1.3 (*)
+|    |    \--- org.springframework.boot:spring-boot-jackson:4.1.3
+|    |         +--- org.springframework.boot:spring-boot:4.1.3 (*)
+|    |         \--- tools.jackson.core:jackson-databind:3.1.8
+|    |              +--- com.fasterxml.jackson.core:jackson-annotations:2.21
+|    |              +--- tools.jackson.core:jackson-core:3.1.8
+|    |              |    \--- tools.jackson:jackson-bom:3.1.8
+|    |              |         +--- com.fasterxml.jackson.core:jackson-annotations:2.21 (c)
+|    |              |         +--- tools.jackson.core:jackson-core:3.1.8 (c)
+|    |              |         \--- tools.jackson.core:jackson-databind:3.1.8 (c)
+|    |              \--- tools.jackson:jackson-bom:3.1.8 (*)
+|    +--- org.springframework.boot:spring-boot-starter-tomcat:4.1.3
+|    |    +--- org.springframework.boot:spring-boot-starter:4.1.3 (*)
+|    |    +--- org.springframework.boot:spring-boot-starter-tomcat-runtime:4.1.3
+|    |    |    +--- org.springframework.boot:spring-boot-tomcat:4.1.3
+|    |    |    |    +--- org.springframework.boot:spring-boot-web-server:4.1.3
+|    |    |    |    |    +--- org.springframework.boot:spring-boot:4.1.3 (*)
+|    |    |    |    |    \--- org.springframework:spring-web:7.0.11
+|    |    |    |    |         +--- org.springframework:spring-beans:7.0.11 (*)
+|    |    |    |    |         +--- org.springframework:spring-core:7.0.11 (*)
+|    |    |    |    |         \--- io.micrometer:micrometer-observation:1.16.9 -> 1.17.3 (*)
+|    |    |    |    +--- org.apache.tomcat.embed:tomcat-embed-core:11.0.27
+|    |    |    |    \--- jakarta.annotation:jakarta.annotation-api:3.0.0
+|    |    |    +--- org.springframework.boot:spring-boot-web-server:4.1.3 (*)
+|    |    |    +--- jakarta.annotation:jakarta.annotation-api:3.0.0
+|    |    |    +--- org.apache.tomcat.embed:tomcat-embed-core:11.0.27
+|    |    |    +--- org.apache.tomcat.embed:tomcat-embed-el:11.0.27
+|    |    |    \--- org.apache.tomcat.embed:tomcat-embed-websocket:11.0.27
+|    |    |         \--- org.apache.tomcat.embed:tomcat-embed-core:11.0.27
+|    |    \--- org.springframework.boot:spring-boot-tomcat:4.1.3 (*)
+|    +--- org.springframework.boot:spring-boot-http-converter:4.1.3
+|    |    +--- org.springframework.boot:spring-boot:4.1.3 (*)
+|    |    \--- org.springframework:spring-web:7.0.11 (*)
+|    \--- org.springframework.boot:spring-boot-webmvc:4.1.3
+|         +--- org.springframework.boot:spring-boot-http-converter:4.1.3 (*)
+|         +--- org.springframework.boot:spring-boot-servlet:4.1.3
+|         |    +--- org.springframework.boot:spring-boot:4.1.3 (*)
+|         |    \--- org.springframework:spring-web:7.0.11 (*)
+|         +--- org.springframework:spring-web:7.0.11 (*)
+|         \--- org.springframework:spring-webmvc:7.0.11
+|              +--- org.springframework:spring-aop:7.0.11 (*)
+|              +--- org.springframework:spring-beans:7.0.11 (*)
+|              +--- org.springframework:spring-context:7.0.11 (*)
+|              +--- org.springframework:spring-core:7.0.11 (*)
+|              +--- org.springframework:spring-expression:7.0.11 (*)
+|              \--- org.springframework:spring-web:7.0.11 (*)
++--- org.springframework.boot:spring-boot-starter-data-jpa -> 4.1.3
+|    +--- org.springframework.boot:spring-boot-starter:4.1.3 (*)
+|    +--- org.springframework.boot:spring-boot-starter-jdbc:4.1.3
+|    |    +--- org.springframework.boot:spring-boot-starter:4.1.3 (*)
+|    |    +--- org.springframework.boot:spring-boot-jdbc:4.1.3
+|    |    |    +--- org.springframework.boot:spring-boot:4.1.3 (*)
+|    |    |    +--- org.springframework.boot:spring-boot-sql:4.1.3
+|    |    |    |    \--- org.springframework.boot:spring-boot:4.1.3 (*)
+|    |    |    +--- org.springframework.boot:spring-boot-transaction:4.1.3
+|    |    |    |    +--- org.springframework.boot:spring-boot:4.1.3 (*)
+|    |    |    |    +--- org.springframework.boot:spring-boot-persistence:4.1.3
+|    |    |    |    |    +--- org.springframework.boot:spring-boot:4.1.3 (*)
+|    |    |    |    |    \--- org.springframework:spring-tx:7.0.11
+|    |    |    |    |         +--- org.springframework:spring-beans:7.0.11 (*)
+|    |    |    |    |         \--- org.springframework:spring-core:7.0.11 (*)
+|    |    |    |    \--- org.springframework:spring-tx:7.0.11 (*)
+|    |    |    \--- org.springframework:spring-jdbc:7.0.11
+|    |    |         +--- org.springframework:spring-beans:7.0.11 (*)
+|    |    |         +--- org.springframework:spring-core:7.0.11 (*)
+|    |    |         \--- org.springframework:spring-tx:7.0.11 (*)
+|    |    \--- com.zaxxer:HikariCP:7.0.2
+|    |         \--- org.slf4j:slf4j-api:2.0.17 -> 2.0.20
+|    +--- org.springframework.boot:spring-boot-data-jpa:4.1.3
+|    |    +--- org.springframework.boot:spring-boot-data-commons:4.1.3
+|    |    |    +--- org.springframework.boot:spring-boot:4.1.3 (*)
+|    |    |    +--- org.springframework.boot:spring-boot-persistence:4.1.3 (*)
+|    |    |    \--- org.springframework.data:spring-data-commons:4.1.3
+|    |    |         +--- org.springframework:spring-core:7.0.11 (*)
+|    |    |         +--- org.springframework:spring-beans:7.0.11 (*)
+|    |    |         \--- org.slf4j:slf4j-api:2.0.20
+|    |    +--- org.springframework.boot:spring-boot-hibernate:4.1.3
+|    |    |    +--- org.springframework.boot:spring-boot-jpa:4.1.3
+|    |    |    |    +--- org.springframework.boot:spring-boot-jdbc:4.1.3 (*)
+|    |    |    |    +--- org.springframework.boot:spring-boot-transaction:4.1.3 (*)
+|    |    |    |    +--- jakarta.persistence:jakarta.persistence-api:3.2.0
+|    |    |    |    \--- org.springframework:spring-orm:7.0.11
+|    |    |    |         +--- org.springframework:spring-beans:7.0.11 (*)
+|    |    |    |         +--- org.springframework:spring-core:7.0.11 (*)
+|    |    |    |         +--- org.springframework:spring-jdbc:7.0.11 (*)
+|    |    |    |         \--- org.springframework:spring-tx:7.0.11 (*)
+|    |    |    +--- org.hibernate.orm:hibernate-core:7.4.15.Final
+|    |    |    |    +--- org.jboss.logging:jboss-logging:3.6.1.Final -> 3.6.3.Final
+|    |    |    |    +--- org.hibernate.models:hibernate-models:1.1.2
+|    |    |    |    |    \--- org.jboss.logging:jboss-logging:3.6.3.Final
+|    |    |    |    +--- net.bytebuddy:byte-buddy:1.18.14 -> 1.18.17
+|    |    |    |    +--- jakarta.xml.bind:jakarta.xml.bind-api:4.0.4 -> 4.0.5
+|    |    |    |    |    \--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    |    |    +--- org.glassfish.jaxb:jaxb-runtime:4.0.7 -> 4.0.9
+|    |    |    |    |    \--- org.glassfish.jaxb:jaxb-core:4.0.9
+|    |    |    |    |         +--- jakarta.xml.bind:jakarta.xml.bind-api:4.0.5 (*)
+|    |    |    |    |         +--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    |    |    |         +--- org.eclipse.angus:angus-activation:2.0.3
+|    |    |    |    |         |    \--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    |    |    |         +--- org.glassfish.jaxb:txw2:4.0.9
+|    |    |    |    |         \--- com.sun.istack:istack-commons-runtime:4.1.2
+|    |    |    |    +--- jakarta.inject:jakarta.inject-api:2.0.1
+|    |    |    |    +--- org.antlr:antlr4-runtime:4.13.2
+|    |    |    |    +--- org.hibernate.orm:hibernate-platform:7.4.15.Final
+|    |    |    |    |    +--- org.antlr:antlr4-runtime:4.13.2 (c)
+|    |    |    |    |    +--- org.jboss.logging:jboss-logging:3.6.1.Final -> 3.6.3.Final (c)
+|    |    |    |    |    +--- net.bytebuddy:byte-buddy:1.18.14 -> 1.18.17 (c)
+|    |    |    |    |    +--- org.glassfish.jaxb:jaxb-runtime:4.0.7 -> 4.0.9 (c)
+|    |    |    |    |    +--- jakarta.xml.bind:jakarta.xml.bind-api:4.0.4 -> 4.0.5 (c)
+|    |    |    |    |    +--- jakarta.inject:jakarta.inject-api:2.0.1 (c)
+|    |    |    |    |    +--- com.zaxxer:HikariCP:7.0.2 (c)
+|    |    |    |    |    +--- io.micrometer:micrometer-core:1.16.0 -> 1.17.3 (c)
+|    |    |    |    |    +--- org.hibernate.orm:hibernate-core:7.4.15.Final (c)
+|    |    |    |    |    +--- org.hibernate.models:hibernate-models:1.1.2 (c)
+|    |    |    |    |    +--- jakarta.persistence:jakarta.persistence-api:3.2.0 (c)
+|    |    |    |    |    \--- jakarta.transaction:jakarta.transaction-api:2.0.1 (c)
+|    |    |    |    +--- jakarta.persistence:jakarta.persistence-api:3.2.0
+|    |    |    |    \--- jakarta.transaction:jakarta.transaction-api:2.0.1
+|    |    |    \--- org.springframework:spring-orm:7.0.11 (*)
+|    |    +--- org.springframework.data:spring-data-jpa:4.1.3
+|    |    |    +--- org.springframework.data:spring-data-commons:4.1.3 (*)
+|    |    |    +--- org.springframework:spring-orm:7.0.11 (*)
+|    |    |    +--- org.springframework:spring-context:7.0.11 (*)
+|    |    |    +--- org.springframework:spring-aop:7.0.11 (*)
+|    |    |    +--- org.springframework:spring-tx:7.0.11 (*)
+|    |    |    +--- org.springframework:spring-beans:7.0.11 (*)
+|    |    |    +--- org.springframework:spring-core:7.0.11 (*)
+|    |    |    +--- org.antlr:antlr4-runtime:4.13.2
+|    |    |    +--- jakarta.annotation:jakarta.annotation-api:3.0.0
+|    |    |    \--- org.slf4j:slf4j-api:2.0.20
+|    |    \--- org.springframework:spring-aspects:7.0.11
+|    |         \--- org.aspectj:aspectjweaver:1.9.26 -> 1.9.27
+|    \--- org.springframework.boot:spring-boot-jdbc:4.1.3 (*)
++--- org.springframework.boot:spring-boot-starter-flyway -> 4.1.3
+|    +--- org.springframework.boot:spring-boot-starter:4.1.3 (*)
+|    +--- org.springframework.boot:spring-boot-starter-jdbc:4.1.3 (*)
+|    +--- org.springframework.boot:spring-boot-flyway:4.1.3
+|    |    +--- org.springframework.boot:spring-boot:4.1.3 (*)
+|    |    +--- org.springframework.boot:spring-boot-jdbc:4.1.3 (*)
+|    |    \--- org.flywaydb:flyway-core:12.4.0
+|    |         \--- tools.jackson.core:jackson-databind:3.1.1 -> 3.1.8 (*)
+|    \--- org.springframework.boot:spring-boot-jdbc:4.1.3 (*)
++--- org.springframework.boot:spring-boot-starter-actuator -> 4.1.3
+|    +--- org.springframework.boot:spring-boot-starter:4.1.3 (*)
+|    +--- org.springframework.boot:spring-boot-starter-micrometer-metrics:4.1.3
+|    |    +--- org.springframework.boot:spring-boot-starter:4.1.3 (*)
+|    |    \--- org.springframework.boot:spring-boot-micrometer-metrics:4.1.3
+|    |         +--- org.springframework.boot:spring-boot:4.1.3 (*)
+|    |         +--- org.springframework.boot:spring-boot-micrometer-observation:4.1.3
+|    |         |    +--- org.springframework.boot:spring-boot:4.1.3 (*)
+|    |         |    \--- io.micrometer:micrometer-observation:1.17.3 (*)
+|    |         \--- io.micrometer:micrometer-core:1.17.3
+|    |              +--- org.jspecify:jspecify:1.0.1
+|    |              +--- io.micrometer:micrometer-commons:1.17.3 (*)
+|    |              +--- io.micrometer:micrometer-observation:1.17.3 (*)
+|    |              \--- org.hdrhistogram:HdrHistogram:2.2.2
+|    +--- org.springframework.boot:spring-boot-actuator-autoconfigure:4.1.3
+|    |    +--- org.springframework.boot:spring-boot-autoconfigure:4.1.3 (*)
+|    |    \--- org.springframework.boot:spring-boot-actuator:4.1.3
+|    |         \--- org.springframework.boot:spring-boot:4.1.3 (*)
+|    +--- org.springframework.boot:spring-boot-health:4.1.3
+|    |    \--- org.springframework.boot:spring-boot:4.1.3 (*)
+|    +--- io.micrometer:micrometer-observation:1.17.3 (*)
+|    \--- io.micrometer:micrometer-jakarta9:1.17.3
+|         +--- org.jspecify:jspecify:1.0.1
+|         +--- io.micrometer:micrometer-core:1.17.3 (*)
+|         +--- io.micrometer:micrometer-commons:1.17.3 (*)
+|         \--- io.micrometer:micrometer-observation:1.17.3 (*)
++--- org.springframework.modulith:spring-modulith-api -> 2.1.3
+|    \--- org.jspecify:jspecify:1.0.1
++--- org.flywaydb:flyway-mysql -> 12.4.0
+|    \--- org.flywaydb:flyway-core:12.4.0 (*)
++--- org.apache.httpcomponents.client5:httpclient5 -> 5.6.5
+|    +--- org.apache.httpcomponents.core5:httpcore5:5.4.4
+|    +--- org.apache.httpcomponents.core5:httpcore5-h2:5.4.4
+|    |    \--- org.apache.httpcomponents.core5:httpcore5:5.4.4
+|    \--- org.slf4j:slf4j-api:1.7.36 -> 2.0.20
++--- com.github.ben-manes.caffeine:caffeine -> 3.2.4
+|    +--- org.jspecify:jspecify:1.0.0 -> 1.0.1
+|    \--- com.google.errorprone:error_prone_annotations:2.49.0
++--- io.github.resilience4j:resilience4j-circuitbreaker:2.4.0
+|    +--- org.slf4j:slf4j-api:1.7.30 -> 2.0.20
+|    \--- io.github.resilience4j:resilience4j-core:2.4.0
+|         \--- org.slf4j:slf4j-api:1.7.30 -> 2.0.20
++--- io.github.resilience4j:resilience4j-bulkhead:2.4.0
+|    +--- org.slf4j:slf4j-api:1.7.30 -> 2.0.20
+|    \--- io.github.resilience4j:resilience4j-core:2.4.0 (*)
++--- com.mysql:mysql-connector-j -> 26.10.0
++--- io.micrometer:micrometer-registry-prometheus -> 1.17.3
+|    +--- org.jspecify:jspecify:1.0.1
+|    +--- io.micrometer:micrometer-core:1.17.3 (*)
+|    +--- io.prometheus:prometheus-metrics-core:1.7.0
+|    |    +--- io.prometheus:prometheus-metrics-model:1.7.0
+|    |    |    \--- io.prometheus:prometheus-metrics-config:1.7.0
+|    |    \--- io.prometheus:prometheus-metrics-config:1.7.0
+|    +--- io.prometheus:prometheus-metrics-tracer-common:1.7.0
+|    \--- io.prometheus:prometheus-metrics-exposition-formats:1.7.0
+|         \--- io.prometheus:prometheus-metrics-exposition-textformats:1.7.0
+|              +--- io.prometheus:prometheus-metrics-model:1.7.0 (*)
+|              \--- io.prometheus:prometheus-metrics-config:1.7.0
++--- org.springframework.modulith:spring-modulith-bom:{strictly 2.1.3} -> 2.1.3 (c)
++--- io.github.resilience4j:resilience4j-bulkhead:{strictly 2.4.0} -> 2.4.0 (c)
++--- org.springframework.boot:spring-boot-starter-data-jpa:{strictly 4.1.3} -> 4.1.3 (c)
++--- com.github.ben-manes.caffeine:caffeine:{strictly 3.2.4} -> 3.2.4 (c)
++--- org.springframework.modulith:spring-modulith-api:{strictly 2.1.3} -> 2.1.3 (c)
++--- io.github.resilience4j:resilience4j-circuitbreaker:{strictly 2.4.0} -> 2.4.0 (c)
++--- io.micrometer:micrometer-registry-prometheus:{strictly 1.17.3} -> 1.17.3 (c)
++--- com.mysql:mysql-connector-j:{strictly 26.10.0} -> 26.10.0 (c)
++--- org.springframework.boot:spring-boot-dependencies:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-starter-actuator:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.apache.httpcomponents.client5:httpclient5:{strictly 5.6.5} -> 5.6.5 (c)
++--- org.flywaydb:flyway-mysql:{strictly 12.4.0} -> 12.4.0 (c)
++--- org.springframework.boot:spring-boot-starter-webmvc:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-starter-flyway:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-starter:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-starter-jackson:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-starter-tomcat:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-http-converter:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-webmvc:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-starter-jdbc:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-data-jpa:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-jdbc:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-flyway:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-starter-micrometer-metrics:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-actuator-autoconfigure:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-health:{strictly 4.1.3} -> 4.1.3 (c)
++--- io.micrometer:micrometer-observation:{strictly 1.17.3} -> 1.17.3 (c)
++--- io.micrometer:micrometer-jakarta9:{strictly 1.17.3} -> 1.17.3 (c)
++--- org.jspecify:jspecify:{strictly 1.0.1} -> 1.0.1 (c)
++--- org.flywaydb:flyway-core:{strictly 12.4.0} -> 12.4.0 (c)
++--- org.apache.httpcomponents.core5:httpcore5:{strictly 5.4.4} -> 5.4.4 (c)
++--- org.apache.httpcomponents.core5:httpcore5-h2:{strictly 5.4.4} -> 5.4.4 (c)
++--- org.slf4j:slf4j-api:{strictly 2.0.20} -> 2.0.20 (c)
++--- com.google.errorprone:error_prone_annotations:{strictly 2.49.0} -> 2.49.0 (c)
++--- io.github.resilience4j:resilience4j-core:{strictly 2.4.0} -> 2.4.0 (c)
++--- io.micrometer:micrometer-core:{strictly 1.17.3} -> 1.17.3 (c)
++--- io.prometheus:prometheus-metrics-core:{strictly 1.7.0} -> 1.7.0 (c)
++--- io.prometheus:prometheus-metrics-tracer-common:{strictly 1.7.0} -> 1.7.0 (c)
++--- io.prometheus:prometheus-metrics-exposition-formats:{strictly 1.7.0} -> 1.7.0 (c)
++--- org.springframework.boot:spring-boot-starter-logging:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-autoconfigure:{strictly 4.1.3} -> 4.1.3 (c)
++--- jakarta.annotation:jakarta.annotation-api:{strictly 3.0.0} -> 3.0.0 (c)
++--- org.yaml:snakeyaml:{strictly 2.6} -> 2.6 (c)
++--- org.springframework.boot:spring-boot-jackson:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-starter-tomcat-runtime:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-tomcat:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework:spring-web:{strictly 7.0.11} -> 7.0.11 (c)
++--- org.springframework.boot:spring-boot-servlet:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework:spring-webmvc:{strictly 7.0.11} -> 7.0.11 (c)
++--- com.zaxxer:HikariCP:{strictly 7.0.2} -> 7.0.2 (c)
++--- org.springframework.boot:spring-boot-data-commons:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-hibernate:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.data:spring-data-jpa:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework:spring-aspects:{strictly 7.0.11} -> 7.0.11 (c)
++--- org.springframework.boot:spring-boot-sql:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-transaction:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework:spring-jdbc:{strictly 7.0.11} -> 7.0.11 (c)
++--- org.springframework.boot:spring-boot-micrometer-metrics:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-actuator:{strictly 4.1.3} -> 4.1.3 (c)
++--- io.micrometer:micrometer-commons:{strictly 1.17.3} -> 1.17.3 (c)
++--- tools.jackson.core:jackson-databind:{strictly 3.1.8} -> 3.1.8 (c)
++--- org.hdrhistogram:HdrHistogram:{strictly 2.2.2} -> 2.2.2 (c)
++--- io.prometheus:prometheus-metrics-model:{strictly 1.7.0} -> 1.7.0 (c)
++--- io.prometheus:prometheus-metrics-config:{strictly 1.7.0} -> 1.7.0 (c)
++--- io.prometheus:prometheus-metrics-exposition-textformats:{strictly 1.7.0} -> 1.7.0 (c)
++--- ch.qos.logback:logback-classic:{strictly 1.5.38} -> 1.5.38 (c)
++--- org.apache.logging.log4j:log4j-to-slf4j:{strictly 2.25.5} -> 2.25.5 (c)
++--- org.slf4j:jul-to-slf4j:{strictly 2.0.20} -> 2.0.20 (c)
++--- org.springframework.boot:spring-boot-web-server:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.apache.tomcat.embed:tomcat-embed-core:{strictly 11.0.27} -> 11.0.27 (c)
++--- org.apache.tomcat.embed:tomcat-embed-el:{strictly 11.0.27} -> 11.0.27 (c)
++--- org.apache.tomcat.embed:tomcat-embed-websocket:{strictly 11.0.27} -> 11.0.27 (c)
++--- org.springframework:spring-core:{strictly 7.0.11} -> 7.0.11 (c)
++--- org.springframework:spring-context:{strictly 7.0.11} -> 7.0.11 (c)
++--- org.springframework:spring-beans:{strictly 7.0.11} -> 7.0.11 (c)
++--- org.springframework:spring-aop:{strictly 7.0.11} -> 7.0.11 (c)
++--- org.springframework:spring-expression:{strictly 7.0.11} -> 7.0.11 (c)
++--- org.springframework.boot:spring-boot-persistence:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.data:spring-data-commons:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.springframework.boot:spring-boot-jpa:{strictly 4.1.3} -> 4.1.3 (c)
++--- org.hibernate.orm:hibernate-core:{strictly 7.4.15.Final} -> 7.4.15.Final (c)
++--- org.springframework:spring-orm:{strictly 7.0.11} -> 7.0.11 (c)
++--- org.springframework:spring-tx:{strictly 7.0.11} -> 7.0.11 (c)
++--- org.antlr:antlr4-runtime:{strictly 4.13.2} -> 4.13.2 (c)
++--- org.aspectj:aspectjweaver:{strictly 1.9.27} -> 1.9.27 (c)
++--- org.springframework.boot:spring-boot-micrometer-observation:{strictly 4.1.3} -> 4.1.3 (c)
++--- com.fasterxml.jackson.core:jackson-annotations:{strictly 2.21} -> 2.21 (c)
++--- tools.jackson.core:jackson-core:{strictly 3.1.8} -> 3.1.8 (c)
++--- tools.jackson:jackson-bom:{strictly 3.1.8} -> 3.1.8 (c)
++--- ch.qos.logback:logback-core:{strictly 1.5.38} -> 1.5.38 (c)
++--- org.apache.logging.log4j:log4j-api:{strictly 2.25.5} -> 2.25.5 (c)
++--- commons-logging:commons-logging:{strictly 1.3.6} -> 1.3.6 (c)
++--- jakarta.persistence:jakarta.persistence-api:{strictly 3.2.0} -> 3.2.0 (c)
++--- org.jboss.logging:jboss-logging:{strictly 3.6.3.Final} -> 3.6.3.Final (c)
++--- org.hibernate.models:hibernate-models:{strictly 1.1.2} -> 1.1.2 (c)
++--- net.bytebuddy:byte-buddy:{strictly 1.18.17} -> 1.18.17 (c)
++--- jakarta.xml.bind:jakarta.xml.bind-api:{strictly 4.0.5} -> 4.0.5 (c)
++--- org.glassfish.jaxb:jaxb-runtime:{strictly 4.0.9} -> 4.0.9 (c)
++--- jakarta.inject:jakarta.inject-api:{strictly 2.0.1} -> 2.0.1 (c)
++--- org.hibernate.orm:hibernate-platform:{strictly 7.4.15.Final} -> 7.4.15.Final (c)
++--- jakarta.transaction:jakarta.transaction-api:{strictly 2.0.1} -> 2.0.1 (c)
++--- jakarta.activation:jakarta.activation-api:{strictly 2.1.4} -> 2.1.4 (c)
++--- org.glassfish.jaxb:jaxb-core:{strictly 4.0.9} -> 4.0.9 (c)
++--- org.eclipse.angus:angus-activation:{strictly 2.0.3} -> 2.0.3 (c)
++--- org.glassfish.jaxb:txw2:{strictly 4.0.9} -> 4.0.9 (c)
+\--- com.sun.istack:istack-commons-runtime:{strictly 4.1.2} -> 4.1.2 (c)
+
+(c) - A dependency constraint, not a dependency. The dependency affected by the constraint occurs elsewhere in the tree.
+(*) - Indicates repeated occurrences of a transitive dependency subtree. Gradle expands transitive dependency subtrees only once per project; repeat occurrences only display the root of the subtree, followed by this annotation.
+
+A web-based, searchable dependency report is available by adding the --scan option.

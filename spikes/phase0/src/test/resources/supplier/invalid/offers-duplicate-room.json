@@ -1,0 +1,1 @@
+{"status":"AVAILABLE","supplierStayId":"supplier-stay-42","checkIn":"2026-12-20","checkOut":"2026-12-22","guests":2,"rooms":[{"roomId":"room-1","rates":[{"rateId":"rate-1","available":true,"price":{"amount":"240000","currency":"KRW","basis":"TOTAL_INCL_TAX_FEES"}}]},{"roomId":"room-1","rates":[{"rateId":"rate-9","available":false}]}]}

@@ -1,0 +1,214 @@
+{
+  "reviewed": {
+    "by": "lyh",
+    "at": "2026-12-12",
+    "scope": "docs/*.md 9종, docs/adr/0001~0005, 이 manifest와 증거 목록",
+    "how": "AskUserQuestion 응답 '둘 다 완료'(문서·ADR·manifest 검토 승인)"
+  },
+  "experiment": "phase0-runtime-validation",
+  "reference": "PROJECT_PLAN 14.2, 14.4",
+  "spike": "spikes/phase0",
+  "summary": {
+    "tests": 84,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 28
+  },
+  "validations": {
+    "dependencies": {
+      "status": "VALIDATED",
+      "command": "cd spikes/phase0 && JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --console=plain clean test && ./gradlew dependencies dependencyInsight",
+      "exit_code": 0,
+      "environment": {
+        "os": "macOS 26.6.2 (arm64)",
+        "jdk": "Temurin 21.0.10+7 LTS",
+        "gradle": "8.14.5 wrapper (sha256 6f74b601422d6d6fc4e1f9a1ab6522f642c2fdcbc15ae33ebd30ba3d7198e854)",
+        "docker": "29.5.2 (API 1.54, linux/arm64, 10 CPU, 7.75 GiB)",
+        "mysql_image": "mysql:8.4.13@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378",
+        "jvm_timezone": "Asia/Seoul",
+        "executed_at": "2026-12-12",
+        "commit": "uncommitted working tree (repository has no commits)"
+      },
+      "adr": "docs/adr/0001-stack-and-version-pinning.md",
+      "resolved": {
+        "spring-boot": "4.1.3",
+        "spring-framework": "7.0.11",
+        "spring-modulith": "2.1.3",
+        "hibernate-core": "7.4.15.Final",
+        "mysql-connector-j": "26.10.0",
+        "HikariCP": "7.0.2",
+        "flyway-core": "12.4.0",
+        "flyway-mysql": "12.4.0",
+        "caffeine": "3.2.4",
+        "httpclient5": "5.6.5",
+        "micrometer-registry-prometheus": "1.17.3",
+        "jackson-databind": "3.1.8",
+        "resilience4j": "2.4.0",
+        "archunit": "1.4.2",
+        "testcontainers": "2.0.5",
+        "wiremock-standalone": "3.13.2",
+        "junit-jupiter": "6.0.3",
+        "k6": "2.0.0",
+        "mysql-image": "8.4.13",
+        "wiremock-image": "3.13.2"
+      },
+      "evidence": [
+        "docs/experiments/phase0/junit/TEST-com.triprush.spike.phase0.DependenciesContextTest.xml",
+        "docs/experiments/phase0/dependency-insight.txt",
+        "docs/experiments/phase0/dependencies-runtimeClasspath.txt",
+        "docs/experiments/phase0/checksum-tamper.txt",
+        "docs/experiments/phase0/osv-scan.json",
+        "docs/experiments/phase0/images.txt",
+        "spikes/phase0/gradle.lockfile",
+        "spikes/phase0/gradle/wrapper/gradle-wrapper.properties"
+      ],
+      "limits": "OSV 0건(173 좌표). 공식 Spring 보안 공지는 채택 직전·버전 변경 때 재확인.",
+      "verification_metadata": "spikes/phase0/gradle/verification-metadata.xml (305 components, SHA-256; tamper check in checksum-tamper.txt)"
+    },
+    "module-boundary": {
+      "status": "VALIDATED",
+      "command": "cd spikes/phase0 && JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --console=plain clean test --tests '*ModuleBoundaryTest'",
+      "exit_code": 0,
+      "environment": {
+        "os": "macOS 26.6.2 (arm64)",
+        "jdk": "Temurin 21.0.10+7 LTS",
+        "gradle": "8.14.5 wrapper (sha256 6f74b601422d6d6fc4e1f9a1ab6522f642c2fdcbc15ae33ebd30ba3d7198e854)",
+        "docker": "29.5.2 (API 1.54, linux/arm64, 10 CPU, 7.75 GiB)",
+        "mysql_image": "mysql:8.4.13@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378",
+        "jvm_timezone": "Asia/Seoul",
+        "executed_at": "2026-12-12",
+        "commit": "uncommitted working tree (repository has no commits)"
+      },
+      "adr": "docs/adr/0001-stack-and-version-pinning.md",
+      "evidence": [
+        "docs/experiments/phase0/junit/TEST-com.triprush.spike.phase0.ModuleBoundaryTest.xml"
+      ]
+    },
+    "mysql-jpa-flyway": {
+      "status": "VALIDATED_WITH_LIMITS",
+      "command": "cd spikes/phase0 && JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --console=plain clean test --tests '*MysqlJpaFlywayTest'",
+      "exit_code": 0,
+      "environment": {
+        "os": "macOS 26.6.2 (arm64)",
+        "jdk": "Temurin 21.0.10+7 LTS",
+        "gradle": "8.14.5 wrapper (sha256 6f74b601422d6d6fc4e1f9a1ab6522f642c2fdcbc15ae33ebd30ba3d7198e854)",
+        "docker": "29.5.2 (API 1.54, linux/arm64, 10 CPU, 7.75 GiB)",
+        "mysql_image": "mysql:8.4.13@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378",
+        "jvm_timezone": "Asia/Seoul",
+        "executed_at": "2026-12-12",
+        "commit": "uncommitted working tree (repository has no commits)"
+      },
+      "adr": "docs/adr/0003-database-limits-and-error-mapping.md",
+      "evidence": [
+        "docs/experiments/phase0/junit/TEST-com.triprush.spike.catalog.internal.MysqlJpaFlywayTest.xml",
+        "spikes/phase0/src/main/resources/db/migration/V1__create_catalog_and_review.sql"
+      ],
+      "limits": "socketTimeout 뒤 서버 쿼리는 계속 실행됨. 네트워크 단절 주입은 Phase 2·4."
+    },
+    "http-client": {
+      "status": "VALIDATED_WITH_LIMITS",
+      "command": "cd spikes/phase0 && JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --console=plain clean test --tests '*HttpClientLimitsTest'",
+      "exit_code": 0,
+      "environment": {
+        "os": "macOS 26.6.2 (arm64)",
+        "jdk": "Temurin 21.0.10+7 LTS",
+        "gradle": "8.14.5 wrapper (sha256 6f74b601422d6d6fc4e1f9a1ab6522f642c2fdcbc15ae33ebd30ba3d7198e854)",
+        "docker": "29.5.2 (API 1.54, linux/arm64, 10 CPU, 7.75 GiB)",
+        "mysql_image": "mysql:8.4.13@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378",
+        "jvm_timezone": "Asia/Seoul",
+        "executed_at": "2026-12-12",
+        "commit": "uncommitted working tree (repository has no commits)"
+      },
+      "adr": "docs/adr/0002-supplier-http-client-configuration.md",
+      "evidence": [
+        "docs/experiments/phase0/junit/TEST-com.triprush.spike.phase0.HttpClientLimitsTest.xml"
+      ],
+      "limits": "DNS·TLS·프록시 CONNECT 미검증. 비라우팅 주소 연결 실패 형태는 환경 의존."
+    },
+    "request-deadline": {
+      "status": "VALIDATED",
+      "command": "cd spikes/phase0 && JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --console=plain clean test --tests '*RequestDeadlineTest'",
+      "exit_code": 0,
+      "environment": {
+        "os": "macOS 26.6.2 (arm64)",
+        "jdk": "Temurin 21.0.10+7 LTS",
+        "gradle": "8.14.5 wrapper (sha256 6f74b601422d6d6fc4e1f9a1ab6522f642c2fdcbc15ae33ebd30ba3d7198e854)",
+        "docker": "29.5.2 (API 1.54, linux/arm64, 10 CPU, 7.75 GiB)",
+        "mysql_image": "mysql:8.4.13@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378",
+        "jvm_timezone": "Asia/Seoul",
+        "executed_at": "2026-12-12",
+        "commit": "uncommitted working tree (repository has no commits)"
+      },
+      "adr": "docs/adr/0004-resilience-composition-order.md",
+      "evidence": [
+        "docs/experiments/phase0/junit/TEST-com.triprush.spike.detail.internal.RequestDeadlineTest.xml",
+        "spikes/phase0/src/main/java/com/triprush/spike/detail/internal/RequestDeadline.java"
+      ]
+    },
+    "resilience-combination": {
+      "status": "VALIDATED",
+      "command": "cd spikes/phase0 && JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --console=plain clean test --tests '*ResilienceCombinationTest'",
+      "exit_code": 0,
+      "environment": {
+        "os": "macOS 26.6.2 (arm64)",
+        "jdk": "Temurin 21.0.10+7 LTS",
+        "gradle": "8.14.5 wrapper (sha256 6f74b601422d6d6fc4e1f9a1ab6522f642c2fdcbc15ae33ebd30ba3d7198e854)",
+        "docker": "29.5.2 (API 1.54, linux/arm64, 10 CPU, 7.75 GiB)",
+        "mysql_image": "mysql:8.4.13@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378",
+        "jvm_timezone": "Asia/Seoul",
+        "executed_at": "2026-12-12",
+        "commit": "uncommitted working tree (repository has no commits)"
+      },
+      "adr": "docs/adr/0004-resilience-composition-order.md",
+      "evidence": [
+        "docs/experiments/phase0/junit/TEST-com.triprush.spike.phase0.ResilienceCombinationTest.xml"
+      ]
+    },
+    "contract-fixture-cache": {
+      "status": "VALIDATED",
+      "command": "cd spikes/phase0 && JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --console=plain clean test --tests '*SupplierContractFixtureTest' --tests '*CaffeineLoadingTest'",
+      "exit_code": 0,
+      "environment": {
+        "os": "macOS 26.6.2 (arm64)",
+        "jdk": "Temurin 21.0.10+7 LTS",
+        "gradle": "8.14.5 wrapper (sha256 6f74b601422d6d6fc4e1f9a1ab6522f642c2fdcbc15ae33ebd30ba3d7198e854)",
+        "docker": "29.5.2 (API 1.54, linux/arm64, 10 CPU, 7.75 GiB)",
+        "mysql_image": "mysql:8.4.13@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378",
+        "jvm_timezone": "Asia/Seoul",
+        "executed_at": "2026-12-12",
+        "commit": "uncommitted working tree (repository has no commits)"
+      },
+      "adr": "docs/adr/0005-metrics-binding-and-load-generation.md",
+      "evidence": [
+        "docs/experiments/phase0/junit/TEST-com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest.xml",
+        "docs/experiments/phase0/junit/TEST-com.triprush.spike.catalog.internal.CaffeineLoadingTest.xml"
+      ]
+    },
+    "instrumentation": {
+      "status": "VALIDATED_WITH_LIMITS",
+      "command": "cd spikes/phase0 && JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --console=plain clean test --tests '*InstrumentationTest' && k6 run --summary-export docs/experiments/phase0/k6-summary.json spikes/phase0/k6/arrival-rate-smoke.js",
+      "exit_code": 0,
+      "environment": {
+        "os": "macOS 26.6.2 (arm64)",
+        "jdk": "Temurin 21.0.10+7 LTS",
+        "gradle": "8.14.5 wrapper (sha256 6f74b601422d6d6fc4e1f9a1ab6522f642c2fdcbc15ae33ebd30ba3d7198e854)",
+        "docker": "29.5.2 (API 1.54, linux/arm64, 10 CPU, 7.75 GiB)",
+        "mysql_image": "mysql:8.4.13@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378",
+        "jvm_timezone": "Asia/Seoul",
+        "executed_at": "2026-12-12",
+        "commit": "uncommitted working tree (repository has no commits)",
+        "k6": "v2.0.0",
+        "wiremock_container": "wiremock/wiremock:3.13.2@sha256:0d4ecb3e4dc8213fd7a4d37d6a78f6e6b553a6d2e15bd51b0999781282ac61b3, 1 vCPU / 512 MiB"
+      },
+      "adr": "docs/adr/0005-metrics-binding-and-load-generation.md",
+      "evidence": [
+        "docs/experiments/phase0/junit/TEST-com.triprush.spike.phase0.InstrumentationTest.xml",
+        "docs/experiments/phase0/k6-summary.json",
+        "docs/experiments/phase0/k6-run.txt",
+        "spikes/phase0/k6/arrival-rate-smoke.js"
+      ],
+      "limits": "CI 미구성으로 로컬 Docker에서만 실행. Prometheus·Grafana 서버 수집은 Phase 5."
+    }
+  }
+}

@@ -1,0 +1,79 @@
+### org.springframework:spring-core (runtimeClasspath)
+org.springframework:spring-core:7.0.11
+### org.springframework.boot:spring-boot (runtimeClasspath)
+org.springframework.boot:spring-boot:4.1.3
+### org.springframework.modulith:spring-modulith-core (runtimeClasspath)
+No dependencies matching given input were found in configuration ':runtimeClasspath'
+### org.hibernate.orm:hibernate-core (runtimeClasspath)
+org.hibernate.orm:hibernate-core:7.4.15.Final
+### com.mysql:mysql-connector-j (runtimeClasspath)
+com.mysql:mysql-connector-j:26.10.0
+### com.zaxxer:HikariCP (runtimeClasspath)
+com.zaxxer:HikariCP:7.0.2
+### org.flywaydb:flyway-core (runtimeClasspath)
+org.flywaydb:flyway-core:12.4.0
+### org.flywaydb:flyway-mysql (runtimeClasspath)
+org.flywaydb:flyway-mysql:12.4.0
+### com.github.ben-manes.caffeine:caffeine (runtimeClasspath)
+com.github.ben-manes.caffeine:caffeine:3.2.4
+### org.apache.httpcomponents.client5:httpclient5 (runtimeClasspath)
+org.apache.httpcomponents.client5:httpclient5:5.6.5
+### io.github.resilience4j:resilience4j-circuitbreaker (runtimeClasspath)
+io.github.resilience4j:resilience4j-circuitbreaker:2.4.0
+### io.micrometer:micrometer-registry-prometheus (runtimeClasspath)
+io.micrometer:micrometer-registry-prometheus:1.17.3
+### tools.jackson.core:jackson-databind (runtimeClasspath)
+tools.jackson.core:jackson-databind:3.1.8
+### com.tngtech.archunit:archunit (testRuntimeClasspath)
+com.tngtech.archunit:archunit:1.4.2
+   Selection reasons:
+      - By constraint: Dependency version enforced by Dependency Locking
+      - By ancestor
+
+   Selection reasons:
+      - By constraint: Dependency version enforced by Dependency Locking
+
+   Selection reasons:
+      - By constraint: Dependency version enforced by Dependency Locking
+      - By ancestor
+
+   Selection reasons:
+      - By constraint: Dependency version enforced by Dependency Locking
+      - By ancestor
+
+   Selection reasons:
+      - By constraint: Dependency version enforced by Dependency Locking
+      - By ancestor
+
+### org.testcontainers:testcontainers (testRuntimeClasspath)
+org.testcontainers:testcontainers:2.0.5
+   Selection reasons:
+      - By constraint: Dependency version enforced by Dependency Locking
+      - By ancestor
+
+   Selection reasons:
+      - By constraint: Dependency version enforced by Dependency Locking
+      - By ancestor
+
+   Selection reasons:
+      - By constraint: Dependency version enforced by Dependency Locking
+      - By ancestor
+
+   Selection reasons:
+      - By constraint: Dependency version enforced by Dependency Locking
+      - By ancestor
+
+   Selection reasons:
+      - By constraint: Dependency version enforced by Dependency Locking
+      - By ancestor
+
+### org.wiremock:wiremock-standalone (testRuntimeClasspath)
+org.wiremock:wiremock-standalone:3.13.2
+   Selection reasons:
+      - By constraint: Dependency version enforced by Dependency Locking
+
+### org.junit.jupiter:junit-jupiter-api (testRuntimeClasspath)
+org.junit.jupiter:junit-jupiter-api:6.0.3
+   Selection reasons:
+      - By constraint: Dependency version enforced by Dependency Locking
+      - By ancestor

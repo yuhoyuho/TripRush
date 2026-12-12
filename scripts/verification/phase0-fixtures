@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Phase 0 gate: runs the PROJECT_PLAN 14.2 spike suite in spikes/phase0 and hands its JUnit XML to the harness.
+# Pinned inputs: JDK 21 toolchain, Gradle 8.14.5 wrapper checksum, dependency locks, SHA-256 verification metadata.
+# Requires Docker (Testcontainers mysql:8.4.13). The harness rejects zero tests, failures and skips.
+set -euo pipefail
+
+if [[ -z "${TRIPRUSH_JUNIT_DIR:-}" || ! -d "${TRIPRUSH_JUNIT_DIR}" ]]; then
+    echo "phase0-fixtures: TRIPRUSH_JUNIT_DIR must name an existing directory" >&2
+    exit 2
+fi
+
+java21="${TRIPRUSH_JAVA21_HOME:-}"
+if [[ -z "$java21" && -x /usr/libexec/java_home ]]; then
+    java21="$(/usr/libexec/java_home -v 21 2>/dev/null || true)"
+fi
+if [[ -z "$java21" || ! -x "$java21/bin/java" ]]; then
+    echo "phase0-fixtures: JDK 21 not found (set TRIPRUSH_JAVA21_HOME)" >&2
+    exit 3
+fi
+if ! docker info >/dev/null 2>&1; then
+    echo "phase0-fixtures: Docker is not available" >&2
+    exit 4
+fi
+
+cd "$(dirname "$0")/../../spikes/phase0"
+export JAVA_HOME="$java21"
+./gradlew --console=plain --no-daemon clean test
+cp build/test-results/test/TEST-*.xml "$TRIPRUSH_JUNIT_DIR"/
