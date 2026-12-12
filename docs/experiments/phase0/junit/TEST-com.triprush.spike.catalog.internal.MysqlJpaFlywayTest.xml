@@ -34,7 +34,7 @@
   Operating System: Docker Desktop
   Total Memory: 7936 MB
   Labels:
-    com.docker.desktop.address=unix:///Users/lyh/Library/Containers/com.docker.docker/Data/docker-cli.sock
+    com.docker.desktop.address=unix://~/Library/Containers/com.docker.docker/Data/docker-cli.sock
 2026-12-12T18:06:57.251+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
 2026-12-12T18:06:57.378+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] o.t.utility.RegistryAuthLocator          : Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
 2026-12-12T18:06:57.436+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: 8a707595f41c8eb2f5fe328ee4b371ae299bb121490d13ea9079c0fd4789ea74
@@ -47,7 +47,7 @@
 2026-12-12T18:06:57.890+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Waiting for database connection to become available at jdbc:mysql://localhost:57043/test using query 'SELECT 1'
 2026-12-12T18:07:02.997+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Container mysql:8.4.13 started in PT5.349629S
 2026-12-12T18:07:02.999+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Container is started (JDBC URL: jdbc:mysql://localhost:57043/test)
-2026-12-12T18:07:03.018+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] c.t.s.c.internal.MysqlJpaFlywayTest      : Starting MysqlJpaFlywayTest using Java 21.0.10 with PID 92950 (started by lyh in /Users/lyh/orca/TripRush/spikes/phase0)
+2026-12-12T18:07:03.018+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] c.t.s.c.internal.MysqlJpaFlywayTest      : Starting MysqlJpaFlywayTest using Java 21.0.10 with PID 92950 (started by lyh in $REPO_ROOT/spikes/phase0)
 2026-12-12T18:07:03.021+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] c.t.s.c.internal.MysqlJpaFlywayTest      : No active profile set, falling back to 1 default profile: "default"
 2026-12-12T18:07:03.264+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
 2026-12-12T18:07:03.283+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 15 ms. Found 1 JPA repository interface.
@@ -248,7 +248,7 @@ server_sleep_queries_after_socket_timeout=1
 2026-12-12T18:07:07.533+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
 ]]></system-out>
   <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
-WARNING: A Java agent has been loaded dynamically (/Users/lyh/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.18.17/16c2b8827ef3d3bd0009885203ab81498b04b0a8/byte-buddy-agent-1.18.17.jar)
+WARNING: A Java agent has been loaded dynamically (~/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.18.17/16c2b8827ef3d3bd0009885203ab81498b04b0a8/byte-buddy-agent-1.18.17.jar)
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
 WARNING: Dynamic loading of agents will be disallowed by default in a future release
