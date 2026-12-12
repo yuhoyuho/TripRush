@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# phase1-baseline gate (PROJECT_PLAN 9.1-9.2, 11): validates docs/experiments/phase1 evidence produced by perf/baseline.py.
+# Reads recorded evidence only; it does not rerun the load experiment.
+set -euo pipefail
+source "$(dirname "$0")/app-test-lib.sh"
+run_app_tests phase1-baseline no -PincludeTags=baseline

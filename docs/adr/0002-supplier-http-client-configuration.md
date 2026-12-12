@@ -20,6 +20,12 @@
 5. 본문 상한 초과 시 남은 본문을 닫기 전에 요청을 `cancel()`한다. 스트림만 닫으면 연결 재사용을 위해 남은 청크를 끝까지 읽는다.
 6. 응답 제한은 읽기 비활동 제한이다. 본문 전체 소비 시간은 작업 채택 시한으로 따로 판정한다.
 
+## Phase 1 구현 보완 (2026-12-12)
+
+- 어댑터는 `RestClient` 대신 같은 HttpClient 5.6.5 Classic의 `executeOpen`을 직접 쓴다. 본문 상한 초과·상태 코드만으로 실패가 정해진 응답에서 닫기 전에 `cancel()`해야 하는데(결정 5), `RestClient`의 응답 닫기는 남은 본문을 소비한다. 풀·제한·재시도/리다이렉트/압축 비활성은 결정 1~3 그대로다.
+- Phase 1은 비교군 1의 안전 프로파일(임대 100ms, 연결 200ms, 응답 3s, 풀 50)을 기본값으로 쓰고 요청별 단축 없이 고정값 모드로 실행한다. 응답 후 단계 시한이 지났으면 결과를 채택하지 않는다(`budget_exhausted`). 목표 프로파일 비교는 Phase 2다.
+- 물리 시도 카운터 `triprush.supplier.http.attempts{operation,result}`의 result는 `success, invalid_selection, http_status, contract_violation, timeout, connect, pool_timeout, io, budget_exhausted`로 유한하다. 풀 게이지는 `triprush.supplier.http.pool{state}`.
+
 ## Alternatives
 
 - JDK `HttpClient` 기반 팩토리: 풀 임대 제한과 풀 지표가 없어 6.1절 책임을 분리할 수 없다.

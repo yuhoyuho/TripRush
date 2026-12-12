@@ -1,0 +1,191 @@
+{
+  "experiment": "phase1-baseline",
+  "comparison_group": "1. sequential safe baseline",
+  "R": 110,
+  "R_from_exploration": 110,
+  "exploration": "r-exploration/exploration.json",
+  "environment": "environment.json",
+  "seed_manifest": "seed-manifest.json",
+  "runs": [
+    {
+      "run": 1,
+      "rate": 110,
+      "warmup_seconds": 60,
+      "measure_seconds": 180,
+      "started_at": "2026-12-12T14:43:49+00:00",
+      "finished_at": "2026-12-12T14:47:49+00:00",
+      "k6_exit": 0,
+      "valid": true,
+      "reasons": [],
+      "k6": {
+        "requests": 19801,
+        "iterations": 19801,
+        "achieved_rate": 110.01,
+        "dropped": 0,
+        "failed_rate": 0,
+        "checks_rate": 1,
+        "partial_rate": 0,
+        "p50_ms": 54.996,
+        "p90_ms": 104.672,
+        "p95_ms": 201.701,
+        "p99_ms": 205.387,
+        "max_ms": 307.09
+      },
+      "saturation": {
+        "samples": 119,
+        "sample_errors": 0,
+        "hikari_pending_share": 0.008,
+        "hikari_active_peak": 10.0,
+        "supplier_pool_pending_share": 0.008,
+        "supplier_pool_leased_peak": 50.0,
+        "tomcat_busy_peak_ratio": 0.4,
+        "process_cpu_mean": 0.131,
+        "process_cpu_peak": 0.932,
+        "reasons": []
+      },
+      "counters_delta": {
+        "supplier_attempts": 26276.0,
+        "supplier_success": 26185.0,
+        "server_detail_requests": 26340.0,
+        "mysql_com_select": 52591
+      },
+      "k6_total_requests": 26340,
+      "per_request": {
+        "supplier_attempts": 0.9976,
+        "mysql_selects": 1.9966
+      },
+      "summary_file": "baseline/run-1-summary.json",
+      "summary_sha256": "71733aded73c8590542119f1f416a0ad36d8e59a902cf7f74a99260fb178c4d6"
+    },
+    {
+      "run": 2,
+      "rate": 110,
+      "warmup_seconds": 60,
+      "measure_seconds": 180,
+      "started_at": "2026-12-12T14:47:54+00:00",
+      "finished_at": "2026-12-12T14:51:55+00:00",
+      "k6_exit": 0,
+      "valid": true,
+      "reasons": [],
+      "k6": {
+        "requests": 19801,
+        "iterations": 19801,
+        "achieved_rate": 110.01,
+        "dropped": 0,
+        "failed_rate": 0,
+        "checks_rate": 1,
+        "partial_rate": 0,
+        "p50_ms": 55.31,
+        "p90_ms": 105.011,
+        "p95_ms": 130.974,
+        "p99_ms": 205.728,
+        "max_ms": 219.18
+      },
+      "saturation": {
+        "samples": 119,
+        "sample_errors": 0,
+        "hikari_pending_share": 0.0,
+        "hikari_active_peak": 1.0,
+        "supplier_pool_pending_share": 0.0,
+        "supplier_pool_leased_peak": 12.0,
+        "tomcat_busy_peak_ratio": 0.065,
+        "process_cpu_mean": 0.118,
+        "process_cpu_peak": 0.502,
+        "reasons": []
+      },
+      "counters_delta": {
+        "supplier_attempts": 26401.0,
+        "supplier_success": 26401.0,
+        "server_detail_requests": 26401.0,
+        "mysql_com_select": 52803
+      },
+      "k6_total_requests": 26401,
+      "per_request": {
+        "supplier_attempts": 1.0,
+        "mysql_selects": 2.0
+      },
+      "summary_file": "baseline/run-2-summary.json",
+      "summary_sha256": "2a1ec7aec53d0d7b350678f4325b0b36df732f5b72969d8db594fe2e7a4c9196"
+    },
+    {
+      "run": 3,
+      "rate": 110,
+      "warmup_seconds": 60,
+      "measure_seconds": 180,
+      "started_at": "2026-12-12T14:52:00+00:00",
+      "finished_at": "2026-12-12T14:56:00+00:00",
+      "k6_exit": 0,
+      "valid": true,
+      "reasons": [],
+      "k6": {
+        "requests": 19800,
+        "iterations": 19800,
+        "achieved_rate": 110.0,
+        "dropped": 0,
+        "failed_rate": 0,
+        "checks_rate": 1,
+        "partial_rate": 0,
+        "p50_ms": 55,
+        "p90_ms": 104.7432,
+        "p95_ms": 178.7804999999844,
+        "p99_ms": 205.49206999999998,
+        "max_ms": 243.314
+      },
+      "saturation": {
+        "samples": 119,
+        "sample_errors": 0,
+        "hikari_pending_share": 0.0,
+        "hikari_active_peak": 1.0,
+        "supplier_pool_pending_share": 0.0,
+        "supplier_pool_leased_peak": 11.0,
+        "tomcat_busy_peak_ratio": 0.055,
+        "process_cpu_mean": 0.121,
+        "process_cpu_peak": 0.552,
+        "reasons": []
+      },
+      "counters_delta": {
+        "supplier_attempts": 26401.0,
+        "supplier_success": 26401.0,
+        "server_detail_requests": 26401.0,
+        "mysql_com_select": 52803
+      },
+      "k6_total_requests": 26401,
+      "per_request": {
+        "supplier_attempts": 1.0,
+        "mysql_selects": 2.0
+      },
+      "summary_file": "baseline/run-3-summary.json",
+      "summary_sha256": "32965c607ac1cd99b80f98e9e2c15c5674cc87c4f6b39f828b07c000da84ff30"
+    }
+  ],
+  "rejected_attempts": [],
+  "aggregate": {
+    "note": "Per-run values; p95 is not averaged across runs.",
+    "p95_ms_per_run": [
+      201.701,
+      130.974,
+      178.7804999999844
+    ],
+    "p95_ms_median": 178.7804999999844,
+    "p95_ms_range": [
+      130.974,
+      201.701
+    ],
+    "p50_ms_per_run": [
+      54.996,
+      55.31,
+      55
+    ],
+    "p99_ms_per_run": [
+      205.387,
+      205.728,
+      205.49206999999998
+    ],
+    "throughput_per_run": [
+      110.01,
+      110.01,
+      110.0
+    ]
+  },
+  "valid": true
+}

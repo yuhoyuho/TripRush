@@ -24,7 +24,12 @@ JUnit Jupiter 6.0.3(Boot BOM), AssertJ, Spring Boot Test, Testcontainers 2.0.5 M
 | 게이트 | 내용 | 시작 |
 |---|---|---|
 | `phase0-fixtures` | `spikes/phase0` 전체 검증(84건). JUnit XML을 하네스가 판정, 0건·실패·Skip이면 불통과 | Phase 0 |
-| `unit`, `integration`, `critical` | 애플리케이션 테스트 스크립트(`scripts/verification/<gate>`) | Phase 1에서 등록 |
+| `unit` | JUnit 태그 `integration`·`baseline` 제외(Domain·Application·Architecture, 컨테이너 불필요) | Phase 1 등록 |
+| `integration` | 태그 `integration`(MySQL Testcontainers, JVM 내 WireMock, MockMvc API) | Phase 1 등록 |
+| `critical` | 태그 `critical`(모듈 경계, DB 계약, 금액·판단표, 캐시 우회·로컬 실패 미호출, 시한) | Phase 1 등록 |
+| `phase1-baseline` | 태그 `baseline`: `docs/experiments/phase1/`의 R 탐색·기준선 3회와 원본 k6 요약 대조 | Phase 1 완료 |
+
+공용 실행기 `scripts/verification/app-test-lib.sh`는 JDK 21·Docker를 확인하고 `cleanTest test -P{include,exclude}Tags=…`를 실행한 뒤 JUnit XML을 하네스에 넘긴다.
 
 ## 격리 규칙
 
@@ -45,6 +50,20 @@ JUnit Jupiter 6.0.3(Boot BOM), AssertJ, Spring Boot Test, Testcontainers 2.0.5 M
 | resilience-combination | `ResilienceCombinationTest`(7) | VALIDATED |
 | contract-fixture-cache | `SupplierContractFixtureTest`(37), `CaffeineLoadingTest`(5) | VALIDATED |
 | instrumentation | `InstrumentationTest`(2), k6 스모크 | VALIDATED_WITH_LIMITS(ADR-0005) |
+
+## Phase 1 테스트
+
+| 계층 | 테스트 |
+|---|---|
+| Domain Unit | `MoneyTest`(금액·통화·포함 기준 경계 25), `PriceComparisonTest` |
+| Application Unit | `OfferServiceTest`(Fake 포트, 판단표·매핑 누락·예산 부족 미호출), `RequestDeadlineTest`, `StayDetailServiceTest`(필수·리뷰 예산, 과거 체크인 현지 날짜, 재확인 미호출) |
+| Architecture | `ModularityTest`, `ArchitectureRulesTest` |
+| Persistence Integration | `StaySchemaContractTest`(판매 상태 정확 일치·NULL·UTC 왕복), `ReviewSummaryIntegrationTest`(평점 경계·FK·PK), `StayCatalogIntegrationTest`(캐시·우회·트랜잭션 종료·연결 반환) |
+| HTTP Adapter | `HttpSupplierOfferAdapterTest`(위반 픽스처 전체 거부, 상태 분류, 재시도·리다이렉트 없음, Timeout, 본문 상한 `cancel()`, 시한 소진, 연결 실패, 물리 시도 카운터) |
+| API Integration | `StayApiIntegrationTest`(5.3 예시 본문, 부분 응답, 404·503, 캐시 `ACTIVE`·DB `INACTIVE` 재확인 404, 로컬 실패 제휴사 0건, 제휴사 호출 시 트랜잭션 없음·활성 연결 0, 내부 정보 비노출) |
+| 성능 증거 | `Phase1BaselineEvidenceTest`(태그 `baseline`) |
+
+서킷·Bulkhead·HALF_OPEN과 장애 비교군은 Phase 2 범위다. Phase 1 실패 회귀 확인: 판매 상태 CHECK 약화 → `integration` 실패, 재확인 조회의 캐시 경유 → 2건 실패, `INACTIVE` 재확인 허용 → 3건 실패.
 
 ## 회귀 범위
 

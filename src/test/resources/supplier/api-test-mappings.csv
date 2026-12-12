@@ -1,0 +1,3 @@
+# API integration fixture: 42 and 44 are mapped, 45 is deliberately unmapped.
+42,supplier-stay-42
+44,supplier-stay-44

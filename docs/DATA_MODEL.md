@@ -1,6 +1,6 @@
 # Data Model
 
-PROJECT_PLAN 4절의 확정 모델을 DDL·Flyway·시드 기준으로 관리한다. 검증된 마이그레이션 원본은 `spikes/phase0/src/main/resources/db/migration/V1__create_catalog_and_review.sql`이며 Phase 1에서 애플리케이션 모듈로 옮긴다.
+PROJECT_PLAN 4절의 확정 모델을 DDL·Flyway·시드 기준으로 관리한다. 검증된 마이그레이션 원본(`spikes/phase0/.../V1__create_catalog_and_review.sql`)을 Phase 1에서 `src/main/resources/db/migration/`으로 그대로 옮겼다. 제약은 `StaySchemaContractTest`, `ReviewSummaryIntegrationTest`가 운영 후보 MySQL에서 다시 검증한다.
 
 ## 테이블
 
@@ -37,8 +37,8 @@ PROJECT_PLAN 4절의 확정 모델을 DDL·Flyway·시드 기준으로 관리한
 | 데이터셋 | 내용 | 관리 |
 |---|---|---|
 | 경계값 픽스처 | 판매 상태·리뷰 경계, 요약 없는 숙소, 비활성 숙소 | 통합 테스트가 테스트마다 정리 후 삽입 |
-| 성능 기본 데이터 | 활성 숙소 20,000건, 리뷰 요약 16,000건, 고정 seed | Phase 1 시드 스크립트, seed 값·ID 집합 기록 |
+| 성능 기본 데이터 | 활성 숙소 20,000건(ID 1~20,000), 리뷰 요약 16,000건(0건 153), seed 20261212 | `perf/seed/generate_seed.py` → `build/perf/`. seed·파일 SHA-256은 `docs/experiments/phase1/seed-manifest.json` |
 | 검증 전용 | 비활성·미등록 매핑·품절 숙소 | 성능 데이터와 분리 |
-| 제휴사 매핑 | `stayId → supplierStayId` 고정 픽스처, 두 ID는 서로 변환 불가 | `offer` 테스트 리소스 |
+| 제휴사 매핑 | `stayId → supplierStayId` 고정 CSV, 두 ID는 서로 변환 불가(성능 데이터는 무작위 48비트 ID + 지연 등급 접미사) | `triprush.supplier.mapping-location`. 기본 `classpath:supplier/stay-mappings.csv`, 테스트 `supplier/api-test-mappings.csv`, 성능 `build/perf/stay-mappings.csv`. 잘못된 행·중복은 기동 실패 |
 
 시드 변경 시 실행 전 캐시를 비우고, 실험 기록에 seed·규모·ID 집합을 남긴다.

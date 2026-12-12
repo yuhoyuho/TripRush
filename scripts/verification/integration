@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# integration gate (TEST_STRATEGY): MySQL(Testcontainers)/WireMock/API tests tagged integration.
+set -euo pipefail
+source "$(dirname "$0")/app-test-lib.sh"
+run_app_tests integration yes -PincludeTags=integration

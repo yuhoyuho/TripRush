@@ -1,0 +1,50 @@
+# Phase 1 baseline environment (PROJECT_PLAN 9.1, PERFORMANCE_PLAN 실행 환경 기준). Images pinned by digest (ADR-0001).
+# Run through perf/baseline.py, which generates build/perf (jar, seed, mappings) before starting the stack.
+name: triprush-perf
+services:
+  mysql:
+    image: mysql:8.4.13@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+    environment:
+      MYSQL_DATABASE: triprush
+      MYSQL_USER: triprush
+      MYSQL_PASSWORD: triprush-local-experiment
+      MYSQL_ROOT_PASSWORD: triprush-local-experiment-root
+    cpus: 1.0
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-ptriprush-local-experiment-root"]
+      interval: 2s
+      timeout: 2s
+      retries: 60
+  wiremock:
+    image: wiremock/wiremock:3.13.2@sha256:0d4ecb3e4dc8213fd7a4d37d6a78f6e6b553a6d2e15bd51b0999781282ac61b3
+    # Delays are scheduled asynchronously so Jetty threads are not held; the request journal is off for memory.
+    command: ["--port", "8080", "--async-response-enabled", "true", "--async-response-threads", "64",
+              "--container-threads", "200", "--no-request-journal", "--disable-banner"]
+    volumes:
+      - ./wiremock/mappings:/home/wiremock/mappings:ro
+    cpus: 1.0
+    mem_limit: 512m
+  app:
+    image: eclipse-temurin:21.0.10_7-jre@sha256:ff65ff0d43c73d2b675eb4b758665a5cb487e7df127436a9979f8172c144c819
+    command: ["java", "-XX:MaxRAMPercentage=60", "-jar", "/opt/triprush/app.jar"]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/triprush?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&connectTimeout=1000&socketTimeout=3000
+      SPRING_DATASOURCE_USERNAME: triprush
+      SPRING_DATASOURCE_PASSWORD: triprush-local-experiment
+      TRIPRUSH_SUPPLIER_BASE_URL: http://wiremock:8080
+      TRIPRUSH_SUPPLIER_MAPPING_LOCATION: file:/opt/triprush/stay-mappings.csv
+      # Comparison group 1 (9.3): cache OFF, safe HTTP profile, sequential, common experiment deadline (5s/4s).
+      TRIPRUSH_CATALOG_CACHE_ENABLED: "false"
+    volumes:
+      - ../build/perf/app.jar:/opt/triprush/app.jar:ro
+      - ../build/perf/stay-mappings.csv:/opt/triprush/stay-mappings.csv:ro
+    ports:
+      - "18080:8080"
+    cpus: 2.0
+    mem_limit: 1g
+    depends_on:
+      mysql:
+        condition: service_healthy
+      wiremock:
+        condition: service_started

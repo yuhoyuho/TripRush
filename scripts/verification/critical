@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# critical gate (TEST_STRATEGY): Core contract regressions tagged critical (module boundaries, DB contract, cache bypass, no supplier call on local failure).
+set -euo pipefail
+source "$(dirname "$0")/app-test-lib.sh"
+run_app_tests critical yes -PincludeTags=critical

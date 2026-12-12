@@ -15,11 +15,13 @@ PROJECT_PLAN 3절의 모듈 경계를 구현 단위로 확정한다. 정책의 �
 | `detail` | `{"catalog", "review", "offer"}` | 없음(HTTP 진입점만 제공) | Controller, 오케스트레이션, `RequestDeadline`, 오류 변환 |
 | `catalog` | `{}` | `StayCatalog`, `StaySummary`, `SaleState` | JPA Entity·Repository, Caffeine 캐시, 조회 서비스 |
 | `review` | `{}` | `ReviewSummaryQuery`, `ReviewSummary` | JDBC/JPA 조회 서비스 |
-| `offer` | `{}` | `OfferQuery`, `PriceCheck`, `OfferResult`, `PriceCheckResult`, 선택·가격 값 타입 | `application`(서비스, `SupplierOfferPort`), `domain`(가격·비교 규칙), `adapter/out/http`(DTO, RestClient, 복원력) |
+| `offer` | `{}` | `OfferQuery`, `PriceCheck`, `OfferResult`, `PriceCheckResult`, `Money`, `StayConditions`, `Selection`, `OfferItem` | `application`(`OfferService`, `SupplierOfferPort`, `SupplierStayMappings`), `domain`(`PriceComparison`), `adapter/out/http`(계약 검증, HttpClient 5 Classic), `adapter/out/mapping`(CSV 고정 매핑) |
 
 - `StayCatalog.findForDetail`은 캐시를 거치는 상세용 조회, `currentSaleState`는 캐시를 우회해 DB 프로젝션을 읽는 재확인용 조회다.
 - `offer`의 공개 포트는 남은 시간을 `java.util.function.LongSupplier`(나노초)로 받는다. `detail`의 내부 타입에 의존하지 않는다.
 - 공유 비즈니스 모듈(`sharedModules`)은 지정하지 않는다. 공통 유틸리티가 필요해도 비즈니스 규칙을 담지 않는다.
+- 루트 `TripRushApplication`은 벽시계 `java.time.Clock` 빈만 제공한다(달력 판단·`checkedAt`). 경과 시간은 `detail`의 단조 시계(`System::nanoTime`)로 잰다.
+- Phase 1 구현 위치: `src/main/java/com/triprush/{detail,catalog,review,offer}`. `detail.internal`에 `StayController`, `StayDetailService`(순차 오케스트레이션), `RequestDeadline`, `StayRequestParser`, `ApiErrorAdvice`, 진입 시각 필터가 있다.
 
 ## 트랜잭션과 외부 호출
 
@@ -37,6 +39,8 @@ PROJECT_PLAN 3절의 모듈 경계를 구현 단위로 확정한다. 정책의 �
 | 순환 | 두 모듈 상호 참조 | `Cycle` 위반 검출 |
 | 공개 경계 | 다른 모듈 `internal` 타입 참조 | `non-exposed` 위반 검출 |
 | `offer` 헥사고날 | ArchUnit 1.4.2: `domain`은 Spring·Jakarta·application·adapter 금지, `application`은 adapter 금지, 공개 타입은 adapter 금지 | 통과, DTO 노출 위반 픽스처 검출 |
+
+Phase 1 애플리케이션 테스트: `ModularityTest`(Modulith `verify()`·네 모듈), `ArchitectureRulesTest`(위 헥사고날 규칙과 `offer`·`catalog`·`review` 공개 타입의 `internal`·JPA·Spring Data·Jackson·HttpClient 비노출).
 
 - 위반 픽스처는 테스트 소스에 있으므로 `ApplicationModules.of(root, location -> true)`로 가져온다. 기본 import 옵션은 테스트 클래스를 제외한다.
 - `catalog`와 `review`에는 헥사고날 규칙을 적용하지 않는다.

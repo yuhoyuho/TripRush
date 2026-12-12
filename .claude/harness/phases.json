@@ -10,7 +10,11 @@
     {"id": 6, "name": "Portfolio Packaging", "scope": "새 환경에서 기능·장애·대표 부하 재현", "modules": [], "tech": ["Docker Compose", "k6"], "requires": [5], "risk": "재현성과 제출 증거", "gates": ["unit", "integration", "critical", "phase6-reproduction"], "skills": ["ecc:verification-loop"], "agents": [], "reference": "11절", "completion": "새 환경 Compose, 장애·대표 부하 재현"}
   ],
   "application_gates": {
-    "phase0-fixtures": {"script": "scripts/verification/phase0-fixtures", "reference": "PROJECT_PLAN 14.2, docs/experiments/phase0/validation.json", "requires": ["JDK 21", "Docker"]}
+    "phase0-fixtures": {"script": "scripts/verification/phase0-fixtures", "reference": "PROJECT_PLAN 14.2, docs/experiments/phase0/validation.json", "requires": ["JDK 21", "Docker"]},
+    "unit": {"script": "scripts/verification/unit", "reference": "docs/TEST_STRATEGY.md 계층(태그 integration·baseline 제외)", "requires": ["JDK 21"]},
+    "integration": {"script": "scripts/verification/integration", "reference": "docs/TEST_STRATEGY.md 계층(태그 integration)", "requires": ["JDK 21", "Docker"]},
+    "critical": {"script": "scripts/verification/critical", "reference": "PROJECT_PLAN 10절 핵심 회귀(태그 critical)", "requires": ["JDK 21", "Docker"]},
+    "phase1-baseline": {"script": "scripts/verification/phase1-baseline", "reference": "PROJECT_PLAN 9.1-9.2, 11 Phase 1; docs/experiments/phase1/", "requires": ["JDK 21"]}
   },
   "runtime_cases": [
     "docs",

@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/supplier/v1/stays/sup-[0-9a-f]{12}-l050/offers",
+    "queryParameters": {
+      "checkIn": {"matches": "[0-9]{4}-[0-9]{2}-[0-9]{2}"},
+      "checkOut": {"matches": "[0-9]{4}-[0-9]{2}-[0-9]{2}"},
+      "guests": {"matches": "[1-8]"}
+    }
+  },
+  "response": {
+    "status": 200,
+    "fixedDelayMilliseconds": 50,
+    "headers": {"Content-Type": "application/json"},
+    "body": "{\"status\":\"AVAILABLE\",\"supplierStayId\":\"{{request.path.[3]}}\",\"checkIn\":\"{{request.query.checkIn}}\",\"checkOut\":\"{{request.query.checkOut}}\",\"guests\":{{request.query.guests}},\"rooms\":[{\"roomId\":\"room-1\",\"rates\":[{\"rateId\":\"rate-1\",\"available\":true,\"price\":{\"amount\":\"240000\",\"currency\":\"KRW\",\"basis\":\"TOTAL_INCL_TAX_FEES\"}},{\"rateId\":\"rate-2\",\"available\":false}]}]}",
+    "transformers": ["response-template"]
+  }
+}

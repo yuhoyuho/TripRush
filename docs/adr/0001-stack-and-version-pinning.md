@@ -26,6 +26,7 @@
 | 테스트 | Testcontainers 2.0.5, WireMock 3.13.2 standalone, JUnit Jupiter 6.0.3 | BOM 또는 직접 좌표 |
 | 이미지 | `mysql:8.4.13@sha256:32e5836c…c378`, `wiremock/wiremock:3.13.2@sha256:0d4ecb3e…61b3` (linux/arm64) | 태그와 다이제스트 기록 |
 | k6 | v2.0.0 | 실행 환경 기록 |
+| 앱 실행 이미지(Phase 1 추가) | `eclipse-temurin:21.0.10_7-jre@sha256:ff65ff0d43c73d2b675eb4b758665a5cb487e7df127436a9979f8172c144c819` (linux/arm64) | 빌드 toolchain과 같은 Temurin 21.0.10+7. `perf/compose.yaml`에서 다이제스트로 고정 |
 
 모든 구성에 Gradle dependency locking(`gradle.lockfile`)과 SHA-256 dependency verification(`gradle/verification-metadata.xml`, 305 component)을 적용한다.
 

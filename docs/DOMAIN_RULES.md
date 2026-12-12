@@ -9,7 +9,7 @@
 | 날짜 | ISO `YYYY-MM-DD`, 연도 0001~9999, 숙소 현지 달력의 `[checkIn, checkOut)` | `400 INVALID_REQUEST` |
 | 기간 | 1~30박 | `400 INVALID_REQUEST` |
 | 인원 | 정수 1~8 | `400 INVALID_REQUEST` |
-| 과거 체크인 | 판매 가능 숙소의 `time_zone` 기준 오늘 이전 | `400 INVALID_REQUEST`(숙소 확인 후 판단) |
+| 과거 체크인 | 판매 가능 숙소의 `time_zone` 기준 오늘 이전 | `400 INVALID_REQUEST`, `CHECK_IN_IN_PAST`(숙소 확인 후 판단) |
 | 외부 ID | `[A-Za-z0-9_-]{1,128}`, 대소문자 구분 불투명 문자열 | `400 INVALID_REQUEST` 또는 제휴사 계약 위반 |
 
 ## 금액
@@ -59,8 +59,9 @@
 
 | 규칙 | Phase 0 검증 | Phase 1 필수 테스트 |
 |---|---|---|
-| 금액 형식·자릿수·통화·기준 | `SupplierContractFixtureTest.amountsWithinContract/OutsideContract/basisAndComparisonRules` | Domain Unit Test |
-| 응답 계약 전체 거부 | `SupplierContractFixtureTest.invalid*` | HTTP Adapter Test |
-| 판매 상태 정확 일치 | `MysqlJpaFlywayTest.generatedIdsArePositiveAndSaleStatusIsExact` | Persistence Integration Test |
-| 캐시 우회 판매 상태 | `MysqlJpaFlywayTest.saleStateProjectionReadsDbAndEndsTransaction` | API Integration Test(캐시 `ACTIVE`, DB `INACTIVE`) |
-| 단계·전체 시한 | `RequestDeadlineTest` | Application Unit Test |
+| 금액 형식·자릿수·통화·기준 | `SupplierContractFixtureTest.amountsWithinContract/OutsideContract/basisAndComparisonRules` | Domain Unit Test → `MoneyTest`, `PriceComparisonTest` |
+| 응답 계약 전체 거부 | `SupplierContractFixtureTest.invalid*` | HTTP Adapter Test → `HttpSupplierOfferAdapterTest` |
+| 가격 재확인 판단표 2~11 | — | `OfferServiceTest`, `StayDetailServiceTest`, `StayApiIntegrationTest` |
+| 판매 상태 정확 일치 | `MysqlJpaFlywayTest.generatedIdsArePositiveAndSaleStatusIsExact` | Persistence Integration Test → `StaySchemaContractTest` |
+| 캐시 우회 판매 상태 | `MysqlJpaFlywayTest.saleStateProjectionReadsDbAndEndsTransaction` | API Integration Test(캐시 `ACTIVE`, DB `INACTIVE`) → `StayApiIntegrationTest.recheckBypassesTheDetailCache…`, `StayCatalogIntegrationTest` |
+| 단계·전체 시한 | `RequestDeadlineTest` | Application Unit Test → `RequestDeadlineTest`, `StayDetailServiceTest` |

@@ -46,6 +46,8 @@
 | `503` | `STAY_DATA_UNAVAILABLE` | 필수 숙소 조회 실패·예산 소진(두 API 공통) |
 | `503` | `PRICE_CHECK_UNAVAILABLE` | 재확인 제휴사 단계 실패 |
 
+본문이 JSON 객체가 아니거나 파싱할 수 없으면 `violations[{field:"body", code:"INVALID_FORMAT"}]`이다. 통화가 미지원이면 통화별 소수 자릿수를 판단하지 않는다(형식 위반만 `INVALID_AMOUNT`). 예상하지 못한 내부 오류는 `500 {"code":"INTERNAL_ERROR"}`이며 상세를 넣지 않는다.
+
 `violations[].code`의 초기 값: `REQUIRED`, `INVALID_FORMAT`, `OUT_OF_RANGE`, `MUST_BE_AFTER_CHECK_IN`, `STAY_TOO_LONG`, `CHECK_IN_IN_PAST`, `UNSUPPORTED_CURRENCY`, `UNSUPPORTED_BASIS`, `INVALID_AMOUNT`. 원본 제휴사 메시지·예외·스택 트레이스·설정은 응답에 넣지 않는다.
 
 ## 소비자 호환성
