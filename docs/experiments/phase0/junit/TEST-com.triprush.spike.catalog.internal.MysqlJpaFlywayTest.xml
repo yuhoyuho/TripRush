@@ -47,7 +47,7 @@
 2026-12-12T18:06:57.890+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Waiting for database connection to become available at jdbc:mysql://localhost:57043/test using query 'SELECT 1'
 2026-12-12T18:07:02.997+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Container mysql:8.4.13 started in PT5.349629S
 2026-12-12T18:07:02.999+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Container is started (JDBC URL: jdbc:mysql://localhost:57043/test)
-2026-12-12T18:07:03.018+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] c.t.s.c.internal.MysqlJpaFlywayTest      : Starting MysqlJpaFlywayTest using Java 21.0.10 with PID 92950 (started by lyh in $REPO_ROOT/spikes/phase0)
+2026-12-12T18:07:03.018+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] c.t.s.c.internal.MysqlJpaFlywayTest      : Starting MysqlJpaFlywayTest using Java 21.0.10 with PID 92950 (started by $USER in $REPO_ROOT/spikes/phase0)
 2026-12-12T18:07:03.021+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] c.t.s.c.internal.MysqlJpaFlywayTest      : No active profile set, falling back to 1 default profile: "default"
 2026-12-12T18:07:03.264+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
 2026-12-12T18:07:03.283+09:00  INFO 92950 --- [triprush-phase0-spike] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 15 ms. Found 1 JPA repository interface.
