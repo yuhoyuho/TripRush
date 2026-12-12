@@ -42,7 +42,7 @@ public class OfferService implements OfferQuery, PriceCheck {
             case OffersReply.Rooms rooms when !rooms.sellable().isEmpty() -> new OfferResult.Available(rooms.sellable());
             case OffersReply.Rooms rooms -> new OfferResult.Unknown(OfferResult.Reason.SUPPLIER_FAILURE);
             case OffersReply.NoInventory none -> new OfferResult.SoldOut();
-            case OffersReply.Failed failed -> new OfferResult.Unknown(failed.kind() == FailureKind.BUDGET_EXHAUSTED
+            case OffersReply.Failed failed -> new OfferResult.Unknown(failed.kind().deadline()
                     ? OfferResult.Reason.BUDGET_EXHAUSTED : OfferResult.Reason.SUPPLIER_FAILURE);
         };
     }
@@ -65,7 +65,7 @@ public class OfferService implements OfferQuery, PriceCheck {
             case RecheckReply.RateRemoved removed ->
                     new PriceCheckResult.SoldOut(PriceCheckResult.SoldOutReason.RATE_REMOVED, clock.instant());
             case RecheckReply.InvalidSelection invalid -> new PriceCheckResult.InvalidSelection();
-            case RecheckReply.Failed failed -> new PriceCheckResult.Unavailable(failed.kind() == FailureKind.BUDGET_EXHAUSTED
+            case RecheckReply.Failed failed -> new PriceCheckResult.Unavailable(failed.kind().deadline()
                     ? PriceCheckResult.Reason.BUDGET_EXHAUSTED : PriceCheckResult.Reason.SUPPLIER_FAILURE);
         };
     }

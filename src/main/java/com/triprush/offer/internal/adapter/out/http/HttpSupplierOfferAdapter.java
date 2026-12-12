@@ -180,7 +180,8 @@ public final class HttpSupplierOfferAdapter implements SupplierOfferPort {
                 outcome = new Outcome<>(null, FailureKind.HTTP_STATUS);
                 result = "http_status";
             } else if (remainingNanos.getAsLong() <= 0) {
-                outcome = new Outcome<>(null, FailureKind.BUDGET_EXHAUSTED);
+                // Valid answer, but too late to adopt: the supplier behaved, the request deadline did not.
+                outcome = new Outcome<>(null, FailureKind.LATE_RESULT);
                 result = "budget_exhausted";
             } else {
                 outcome = new Outcome<>(value, null);

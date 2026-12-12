@@ -72,6 +72,23 @@ class OfferServiceTest {
     }
 
     @Test
+    void lateResultsAndResilienceRejectionsNeverCarryAPrice() {
+        port.offers = new OffersReply.Failed(FailureKind.LATE_RESULT);
+        assertThat(service.find(42L, STAY, PLENTY)).isEqualTo(new OfferResult.Unknown(OfferResult.Reason.BUDGET_EXHAUSTED));
+        port.recheck = new RecheckReply.Failed(FailureKind.LATE_RESULT);
+        assertThat(service.check(42L, STAY, SELECTION, krw("240000"), PLENTY))
+                .isEqualTo(new PriceCheckResult.Unavailable(PriceCheckResult.Reason.BUDGET_EXHAUSTED));
+        for (FailureKind rejected : List.of(FailureKind.CIRCUIT_OPEN, FailureKind.BULKHEAD_FULL)) {
+            port.offers = new OffersReply.Failed(rejected);
+            assertThat(service.find(42L, STAY, PLENTY))
+                    .isEqualTo(new OfferResult.Unknown(OfferResult.Reason.SUPPLIER_FAILURE));
+            port.recheck = new RecheckReply.Failed(rejected);
+            assertThat(service.check(42L, STAY, SELECTION, krw("240000"), PLENTY))
+                    .isEqualTo(new PriceCheckResult.Unavailable(PriceCheckResult.Reason.SUPPLIER_FAILURE));
+        }
+    }
+
+    @Test
     void recheckDecisionTable() {
         port.recheck = new RecheckReply.Available(krw("240000.00"));
         assertThat(service.check(42L, STAY, SELECTION, krw("240000"), PLENTY))

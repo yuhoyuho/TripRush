@@ -225,7 +225,7 @@ class HttpSupplierOfferAdapterTest {
             reads.incrementAndGet();
             return Math.max(0, end - System.nanoTime());
         };
-        assertThat(adapter.offers(QUERY, remaining)).isEqualTo(new OffersReply.Failed(FailureKind.BUDGET_EXHAUSTED));
+        assertThat(adapter.offers(QUERY, remaining)).isEqualTo(new OffersReply.Failed(FailureKind.LATE_RESULT));
         assertThat(attempts("offers", "budget_exhausted")).isEqualTo(1);
         assertThat(reads.get()).isGreaterThanOrEqualTo(2);
     }
