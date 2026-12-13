@@ -1,0 +1,48 @@
+[17:56:48] build jar (JDK 21)
+[17:56:49] generate seed
+[17:56:49] start stack from a clean state
+[17:57:03] load seed
+[17:57:04] smoke ok
+[17:57:04] 41 runs planned
+[17:57:04] [1/41] latency-g1-r1: already recorded, skipped
+[17:57:04] [2/41] latency-g2-r1: already recorded, skipped
+[17:57:04] [3/41] latency-g3-r1: already recorded, skipped
+[17:57:04] [4/41] latency-g4-r1: already recorded, skipped
+[17:57:04] [5/41] fail503-g1-r1: already recorded, skipped
+[17:57:04] [6/41] fail503-g2-r1: already recorded, skipped
+[17:57:04] [7/41] fail503-g3-r1: already recorded, skipped
+[17:57:04] [8/41] fail503-g4-r1: already recorded, skipped
+[17:57:04] [9/41] recovery-g3-r1: already recorded, skipped
+[17:57:04] [10/41] recovery-g4-r1: already recorded, skipped
+[17:57:04] [11/41] deadline-g1-r1: already recorded, skipped
+[17:57:04] [12/41] latency-g2-r2: already recorded, skipped
+[17:57:04] [13/41] latency-g3-r2: already recorded, skipped
+[17:57:04] [14/41] latency-g4-r2: already recorded, skipped
+[17:57:04] [15/41] latency-g1-r2: already recorded, skipped
+[17:57:04] [16/41] fail503-g2-r2
+[17:57:04] fail503-g2-r2: host load 6.54 > 6.0, waiting
+[17:57:38] fail503-g2-r2: group 2 (cg2, detail deadline 5s), 110 req/s, faults [(60, 'fail503')]
+[18:01:38] fail503-g2-r2: p50=2.5 p95=4.6 p99=6.1ms rate=110.0 dropped=0 unknown=19800 available=0 503=0 other=0 attempts=26401 rejections=0 drain=0.03s -> valid
+[18:01:38] [17/41] fail503-g3-r2: already recorded, skipped
+[18:01:38] [18/41] fail503-g4-r2: already recorded, skipped
+[18:01:38] [19/41] fail503-g1-r2: already recorded, skipped
+[18:01:38] [20/41] recovery-g3-r2: already recorded, skipped
+[18:01:38] [21/41] recovery-g4-r2: already recorded, skipped
+[18:01:38] [22/41] deadline-g1-r2: already recorded, skipped
+[18:01:38] [23/41] latency-g3-r3: already recorded, skipped
+[18:01:38] [24/41] latency-g4-r3: already recorded, skipped
+[18:01:38] [25/41] latency-g1-r3
+[18:01:43] latency-g1-r3: group 1 ((default), detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+[18:05:45] latency-g1-r3: p50=105.3 p95=2033.2 p99=2090.2ms rate=110.01 dropped=0 unknown=15312 available=4489 503=0 other=0 attempts=26402 rejections=0 drain=0.24s -> valid
+[18:05:45] [26/41] latency-g2-r3
+[18:05:50] latency-g2-r3: group 2 (cg2, detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+[18:09:50] latency-g2-r3: p50=428.8 p95=432.0 p99=446.9ms rate=110.01 dropped=0 unknown=19801 available=0 503=0 other=0 attempts=26402 rejections=0 drain=0.03s -> valid
+[18:09:50] [27/41] fail503-g3-r3
+[18:09:50] fail503-g3-r3: host load 7.39 > 6.0, waiting
+[18:10:24] fail503-g3-r3: group 3 (cg3, detail deadline 5s), 110 req/s, faults [(60, 'fail503')]
+[18:14:25] fail503-g3-r3: p50=2.8 p95=4.9 p99=10.2ms rate=110.01 dropped=0 unknown=19797 available=0 503=4 other=0 attempts=6638 rejections=19754 drain=0.03s -> valid
+[18:14:25] [28/41] fail503-g4-r3
+[18:14:30] fail503-g4-r3: group 4 (cg4, detail deadline 5s), 110 req/s, faults [(60, 'fail503')]
+[18:18:30] fail503-g4-r3: p50=2.9 p95=5.0 p99=11.1ms rate=110.01 dropped=0 unknown=19796 available=0 503=5 other=0 attempts=6606 rejections=19790 drain=0.01s -> valid
+[18:18:30] [29/41] fail503-g1-r3
+[18:18:35] fail503-g1-r3: group 1 ((default), detail deadline 5s), 110 req/s, faults [(60, 'fail503')]

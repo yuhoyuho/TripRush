@@ -23,6 +23,9 @@ services:
               "--container-threads", "200", "--no-request-journal", "--disable-banner"]
     volumes:
       - ./wiremock/mappings:/home/wiremock/mappings:ro
+    # Admin API for Phase 2 fault injection (perf/resilience.py); unused by the Phase 1 runner.
+    ports:
+      - "18089:8080"
     cpus: 1.0
     mem_limit: 512m
   app:
@@ -36,6 +39,11 @@ services:
       TRIPRUSH_SUPPLIER_MAPPING_LOCATION: file:/opt/triprush/stay-mappings.csv
       # Comparison group 1 (9.3): cache OFF, safe HTTP profile, sequential, common experiment deadline (5s/4s).
       TRIPRUSH_CATALOG_CACHE_ENABLED: "false"
+      # Phase 2 (perf/resilience.py) selects comparison groups 2-4 (profiles cg2..cg4) and the overall-deadline
+      # variant; unset values keep the Phase 1 group-1 configuration.
+      SPRING_PROFILES_ACTIVE: ${TRIPRUSH_PERF_PROFILE:-}
+      TRIPRUSH_DEADLINE_DETAIL_OVERALL: ${TRIPRUSH_PERF_DETAIL_OVERALL:-5s}
+      TRIPRUSH_DEADLINE_PRICE_CHECK_OVERALL: ${TRIPRUSH_PERF_PRICE_CHECK_OVERALL:-5s}
     volumes:
       - ../build/perf/app.jar:/opt/triprush/app.jar:ro
       - ../build/perf/stay-mappings.csv:/opt/triprush/stay-mappings.csv:ro

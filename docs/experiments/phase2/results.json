@@ -1,0 +1,1745 @@
+{
+  "experiment": "phase2-resilience",
+  "rate": 110,
+  "warmup_seconds": 60,
+  "measure_seconds": 180,
+  "note": "Per-run values in rep order; p95 is never averaged. Counter deltas include the warm-up (normal supplier) and the post-run drain.",
+  "environment": "environment.json",
+  "seed_manifest": "seed-manifest.json",
+  "runs": 41,
+  "valid_runs": 41,
+  "cells": {
+    "contract|g1": {
+      "runs": [
+        "contract-g1-r1"
+      ],
+      "valid_runs": 1,
+      "p50_ms": [
+        3.138
+      ],
+      "p95_ms": [
+        4.782
+      ],
+      "p99_ms": [
+        6.289
+      ],
+      "p95_ms_median_valid": 4.782,
+      "requests": [
+        19801
+      ],
+      "offers_available": [
+        0
+      ],
+      "offers_sold_out": [
+        0
+      ],
+      "offers_unknown": [
+        19801
+      ],
+      "reviews_unavailable": [
+        0
+      ],
+      "status_200": [
+        19801
+      ],
+      "status_503_stay": [
+        0
+      ],
+      "status_other": [
+        0
+      ],
+      "supplier_attempts": [
+        26402
+      ],
+      "rejections": [
+        {}
+      ],
+      "transitions": [
+        {}
+      ],
+      "supplier_pool_leased_peak": [
+        1.0
+      ],
+      "tomcat_busy_peak": [
+        2.0
+      ],
+      "drain_seconds": [
+        0.02
+      ],
+      "reasons": [
+        []
+      ]
+    },
+    "contract|g2": {
+      "runs": [
+        "contract-g2-r1"
+      ],
+      "valid_runs": 1,
+      "p50_ms": [
+        3.131
+      ],
+      "p95_ms": [
+        4.762
+      ],
+      "p99_ms": [
+        6.259
+      ],
+      "p95_ms_median_valid": 4.762,
+      "requests": [
+        19801
+      ],
+      "offers_available": [
+        0
+      ],
+      "offers_sold_out": [
+        0
+      ],
+      "offers_unknown": [
+        19801
+      ],
+      "reviews_unavailable": [
+        0
+      ],
+      "status_200": [
+        19801
+      ],
+      "status_503_stay": [
+        0
+      ],
+      "status_other": [
+        0
+      ],
+      "supplier_attempts": [
+        26401
+      ],
+      "rejections": [
+        {}
+      ],
+      "transitions": [
+        {}
+      ],
+      "supplier_pool_leased_peak": [
+        1.0
+      ],
+      "tomcat_busy_peak": [
+        2.0
+      ],
+      "drain_seconds": [
+        0.02
+      ],
+      "reasons": [
+        []
+      ]
+    },
+    "contract|g3": {
+      "runs": [
+        "contract-g3-r1"
+      ],
+      "valid_runs": 1,
+      "p50_ms": [
+        3.097
+      ],
+      "p95_ms": [
+        4.2
+      ],
+      "p99_ms": [
+        5.719
+      ],
+      "p95_ms_median_valid": 4.2,
+      "requests": [
+        19801
+      ],
+      "offers_available": [
+        0
+      ],
+      "offers_sold_out": [
+        0
+      ],
+      "offers_unknown": [
+        19801
+      ],
+      "reviews_unavailable": [
+        0
+      ],
+      "status_200": [
+        19801
+      ],
+      "status_503_stay": [
+        0
+      ],
+      "status_other": [
+        0
+      ],
+      "supplier_attempts": [
+        6652
+      ],
+      "rejections": [
+        {
+          "offers|circuit_open": 19750
+        }
+      ],
+      "transitions": [
+        {
+          "offers|CLOSED|OPEN": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 17
+        }
+      ],
+      "supplier_pool_leased_peak": [
+        0.0
+      ],
+      "tomcat_busy_peak": [
+        2.0
+      ],
+      "drain_seconds": [
+        0.03
+      ],
+      "reasons": [
+        []
+      ]
+    },
+    "contract|g4": {
+      "runs": [
+        "contract-g4-r1"
+      ],
+      "valid_runs": 1,
+      "p50_ms": [
+        2.966
+      ],
+      "p95_ms": [
+        4.378
+      ],
+      "p99_ms": [
+        7.692
+      ],
+      "p95_ms_median_valid": 4.378,
+      "requests": [
+        19801
+      ],
+      "offers_available": [
+        0
+      ],
+      "offers_sold_out": [
+        0
+      ],
+      "offers_unknown": [
+        19801
+      ],
+      "reviews_unavailable": [
+        0
+      ],
+      "status_200": [
+        19801
+      ],
+      "status_503_stay": [
+        0
+      ],
+      "status_other": [
+        0
+      ],
+      "supplier_attempts": [
+        6636
+      ],
+      "rejections": [
+        {
+          "offers|bulkhead_full": 17,
+          "offers|circuit_open": 19748
+        }
+      ],
+      "transitions": [
+        {
+          "offers|CLOSED|OPEN": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 17
+        }
+      ],
+      "supplier_pool_leased_peak": [
+        0.0
+      ],
+      "tomcat_busy_peak": [
+        2.0
+      ],
+      "drain_seconds": [
+        0.03
+      ],
+      "reasons": [
+        []
+      ]
+    },
+    "deadline|g1": {
+      "runs": [
+        "deadline-g1-r1",
+        "deadline-g1-r2",
+        "deadline-g1-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        106.024,
+        105.136,
+        105.363
+      ],
+      "p95_ms": [
+        2073.706,
+        2060.028,
+        2084.57355
+      ],
+      "p99_ms": [
+        2110.305,
+        2102.163,
+        2101.43518
+      ],
+      "p95_ms_median_valid": 2073.706,
+      "requests": [
+        19801,
+        19801,
+        19800
+      ],
+      "offers_available": [
+        0,
+        0,
+        0
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        19801,
+        19801,
+        19800
+      ],
+      "reviews_unavailable": [
+        1,
+        1,
+        1
+      ],
+      "status_200": [
+        19801,
+        19801,
+        19800
+      ],
+      "status_503_stay": [
+        0,
+        0,
+        0
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "supplier_attempts": [
+        26379,
+        26401,
+        26401
+      ],
+      "rejections": [
+        {},
+        {},
+        {}
+      ],
+      "transitions": [
+        {},
+        {},
+        {}
+      ],
+      "supplier_pool_leased_peak": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "tomcat_busy_peak": [
+        63.0,
+        65.0,
+        64.0
+      ],
+      "drain_seconds": [
+        0.04,
+        0.04,
+        0.02
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "fail429|g1": {
+      "runs": [
+        "fail429-g1-r1"
+      ],
+      "valid_runs": 1,
+      "p50_ms": [
+        2.958
+      ],
+      "p95_ms": [
+        4.999
+      ],
+      "p99_ms": [
+        6.689
+      ],
+      "p95_ms_median_valid": 4.999,
+      "requests": [
+        19801
+      ],
+      "offers_available": [
+        0
+      ],
+      "offers_sold_out": [
+        0
+      ],
+      "offers_unknown": [
+        19801
+      ],
+      "reviews_unavailable": [
+        0
+      ],
+      "status_200": [
+        19801
+      ],
+      "status_503_stay": [
+        0
+      ],
+      "status_other": [
+        0
+      ],
+      "supplier_attempts": [
+        26402
+      ],
+      "rejections": [
+        {}
+      ],
+      "transitions": [
+        {}
+      ],
+      "supplier_pool_leased_peak": [
+        1.0
+      ],
+      "tomcat_busy_peak": [
+        2.0
+      ],
+      "drain_seconds": [
+        0.02
+      ],
+      "reasons": [
+        []
+      ]
+    },
+    "fail429|g2": {
+      "runs": [
+        "fail429-g2-r1"
+      ],
+      "valid_runs": 1,
+      "p50_ms": [
+        2.848
+      ],
+      "p95_ms": [
+        4.983
+      ],
+      "p99_ms": [
+        7.350219999999996
+      ],
+      "p95_ms_median_valid": 4.983,
+      "requests": [
+        19800
+      ],
+      "offers_available": [
+        0
+      ],
+      "offers_sold_out": [
+        0
+      ],
+      "offers_unknown": [
+        19800
+      ],
+      "reviews_unavailable": [
+        0
+      ],
+      "status_200": [
+        19800
+      ],
+      "status_503_stay": [
+        0
+      ],
+      "status_other": [
+        0
+      ],
+      "supplier_attempts": [
+        26400
+      ],
+      "rejections": [
+        {}
+      ],
+      "transitions": [
+        {}
+      ],
+      "supplier_pool_leased_peak": [
+        8.0
+      ],
+      "tomcat_busy_peak": [
+        17.0
+      ],
+      "drain_seconds": [
+        0.02
+      ],
+      "reasons": [
+        []
+      ]
+    },
+    "fail429|g3": {
+      "runs": [
+        "fail429-g3-r1"
+      ],
+      "valid_runs": 1,
+      "p50_ms": [
+        3.135
+      ],
+      "p95_ms": [
+        4.288
+      ],
+      "p99_ms": [
+        6.071
+      ],
+      "p95_ms_median_valid": 4.288,
+      "requests": [
+        19801
+      ],
+      "offers_available": [
+        0
+      ],
+      "offers_sold_out": [
+        0
+      ],
+      "offers_unknown": [
+        19801
+      ],
+      "reviews_unavailable": [
+        0
+      ],
+      "status_200": [
+        19801
+      ],
+      "status_503_stay": [
+        0
+      ],
+      "status_other": [
+        0
+      ],
+      "supplier_attempts": [
+        6650
+      ],
+      "rejections": [
+        {
+          "offers|circuit_open": 19752
+        }
+      ],
+      "transitions": [
+        {
+          "offers|CLOSED|OPEN": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 17
+        }
+      ],
+      "supplier_pool_leased_peak": [
+        0.0
+      ],
+      "tomcat_busy_peak": [
+        2.0
+      ],
+      "drain_seconds": [
+        0.02
+      ],
+      "reasons": [
+        []
+      ]
+    },
+    "fail429|g4": {
+      "runs": [
+        "fail429-g4-r1"
+      ],
+      "valid_runs": 1,
+      "p50_ms": [
+        3.083
+      ],
+      "p95_ms": [
+        4.228
+      ],
+      "p99_ms": [
+        5.867
+      ],
+      "p95_ms_median_valid": 4.228,
+      "requests": [
+        19801
+      ],
+      "offers_available": [
+        0
+      ],
+      "offers_sold_out": [
+        0
+      ],
+      "offers_unknown": [
+        19801
+      ],
+      "reviews_unavailable": [
+        0
+      ],
+      "status_200": [
+        19801
+      ],
+      "status_503_stay": [
+        0
+      ],
+      "status_other": [
+        0
+      ],
+      "supplier_attempts": [
+        6630
+      ],
+      "rejections": [
+        {
+          "offers|bulkhead_full": 21,
+          "offers|circuit_open": 19751
+        }
+      ],
+      "transitions": [
+        {
+          "offers|CLOSED|OPEN": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 17
+        }
+      ],
+      "supplier_pool_leased_peak": [
+        0.0
+      ],
+      "tomcat_busy_peak": [
+        2.0
+      ],
+      "drain_seconds": [
+        0.02
+      ],
+      "reasons": [
+        []
+      ]
+    },
+    "fail503|g1": {
+      "runs": [
+        "fail503-g1-r1",
+        "fail503-g1-r2",
+        "fail503-g1-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        3.507,
+        2.543,
+        2.692
+      ],
+      "p95_ms": [
+        9.132,
+        5.133,
+        4.945049999999999
+      ],
+      "p99_ms": [
+        24.534,
+        8.062,
+        6.407
+      ],
+      "p95_ms_median_valid": 5.133,
+      "requests": [
+        19801,
+        19801,
+        19800
+      ],
+      "offers_available": [
+        0,
+        0,
+        0
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        19801,
+        19801,
+        19800
+      ],
+      "reviews_unavailable": [
+        0,
+        0,
+        0
+      ],
+      "status_200": [
+        19801,
+        19801,
+        19800
+      ],
+      "status_503_stay": [
+        0,
+        0,
+        0
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "supplier_attempts": [
+        26264,
+        26401,
+        26401
+      ],
+      "rejections": [
+        {},
+        {},
+        {}
+      ],
+      "transitions": [
+        {},
+        {},
+        {}
+      ],
+      "supplier_pool_leased_peak": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tomcat_busy_peak": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "drain_seconds": [
+        0.05,
+        0.03,
+        0.02
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "fail503|g2": {
+      "runs": [
+        "fail503-g2-r1",
+        "fail503-g2-r2",
+        "fail503-g2-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        3.332,
+        2.485,
+        2.788
+      ],
+      "p95_ms": [
+        8.775199999999996,
+        4.551,
+        4.956049999999999
+      ],
+      "p99_ms": [
+        24.47805,
+        6.139449999999992,
+        6.608149999999997
+      ],
+      "p95_ms_median_valid": 4.956049999999999,
+      "requests": [
+        19800,
+        19800,
+        19800
+      ],
+      "offers_available": [
+        0,
+        0,
+        0
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        19800,
+        19800,
+        19799
+      ],
+      "reviews_unavailable": [
+        0,
+        0,
+        0
+      ],
+      "status_200": [
+        19800,
+        19800,
+        19799
+      ],
+      "status_503_stay": [
+        0,
+        0,
+        1
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "supplier_attempts": [
+        26389,
+        26401,
+        26399
+      ],
+      "rejections": [
+        {},
+        {},
+        {}
+      ],
+      "transitions": [
+        {},
+        {},
+        {}
+      ],
+      "supplier_pool_leased_peak": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tomcat_busy_peak": [
+        3.0,
+        2.0,
+        2.0
+      ],
+      "drain_seconds": [
+        0.03,
+        0.03,
+        0.02
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "fail503|g3": {
+      "runs": [
+        "fail503-g3-r1",
+        "fail503-g3-r2",
+        "fail503-g3-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        3,
+        2.601,
+        2.79
+      ],
+      "p95_ms": [
+        7.372,
+        5.974,
+        4.923
+      ],
+      "p99_ms": [
+        22.615,
+        18.182,
+        10.222
+      ],
+      "p95_ms_median_valid": 5.974,
+      "requests": [
+        19801,
+        19801,
+        19801
+      ],
+      "offers_available": [
+        0,
+        0,
+        0
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        19801,
+        19801,
+        19797
+      ],
+      "reviews_unavailable": [
+        0,
+        0,
+        2
+      ],
+      "status_200": [
+        19801,
+        19801,
+        19797
+      ],
+      "status_503_stay": [
+        0,
+        0,
+        4
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "supplier_attempts": [
+        5352,
+        5449,
+        6638
+      ],
+      "rejections": [
+        {
+          "offers|circuit_open": 20890
+        },
+        {
+          "offers|circuit_open": 20873
+        },
+        {
+          "offers|circuit_open": 19754
+        }
+      ],
+      "transitions": [
+        {
+          "offers|CLOSED|OPEN": 2,
+          "offers|HALF_OPEN|CLOSED": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 18
+        },
+        {
+          "offers|CLOSED|OPEN": 2,
+          "offers|HALF_OPEN|CLOSED": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 18
+        },
+        {
+          "offers|CLOSED|OPEN": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 17
+        }
+      ],
+      "supplier_pool_leased_peak": [
+        2.0,
+        0.0,
+        0.0
+      ],
+      "tomcat_busy_peak": [
+        3.0,
+        4.0,
+        2.0
+      ],
+      "drain_seconds": [
+        0.02,
+        0.06,
+        0.03
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "fail503|g4": {
+      "runs": [
+        "fail503-g4-r1",
+        "fail503-g4-r2",
+        "fail503-g4-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        2.931,
+        2.489,
+        2.914
+      ],
+      "p95_ms": [
+        6.399,
+        5.865249999999996,
+        5.007
+      ],
+      "p99_ms": [
+        15.366,
+        13.603859999999967,
+        11.087
+      ],
+      "p95_ms_median_valid": 5.865249999999996,
+      "requests": [
+        19801,
+        19800,
+        19801
+      ],
+      "offers_available": [
+        0,
+        0,
+        0
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        19801,
+        19800,
+        19796
+      ],
+      "reviews_unavailable": [
+        0,
+        0,
+        0
+      ],
+      "status_200": [
+        19801,
+        19800,
+        19796
+      ],
+      "status_503_stay": [
+        0,
+        0,
+        5
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "supplier_attempts": [
+        6586,
+        6566,
+        6606
+      ],
+      "rejections": [
+        {
+          "offers|bulkhead_full": 50,
+          "offers|circuit_open": 19760
+        },
+        {
+          "offers|bulkhead_full": 84,
+          "offers|circuit_open": 19750
+        },
+        {
+          "offers|bulkhead_full": 43,
+          "offers|circuit_open": 19747
+        }
+      ],
+      "transitions": [
+        {
+          "offers|CLOSED|OPEN": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 17
+        },
+        {
+          "offers|CLOSED|OPEN": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 17
+        },
+        {
+          "offers|CLOSED|OPEN": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 17
+        }
+      ],
+      "supplier_pool_leased_peak": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tomcat_busy_peak": [
+        4.0,
+        2.0,
+        2.0
+      ],
+      "drain_seconds": [
+        0.02,
+        0.04,
+        0.01
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "latency|g1": {
+      "runs": [
+        "latency-g1-r1",
+        "latency-g1-r2",
+        "latency-g1-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        106.628,
+        105.086,
+        105.302
+      ],
+      "p95_ms": [
+        2109.372,
+        2054.8678999999997,
+        2033.211
+      ],
+      "p99_ms": [
+        2321.731,
+        2122.99559,
+        2090.206
+      ],
+      "p95_ms_median_valid": 2054.8678999999997,
+      "requests": [
+        19801,
+        19800,
+        19801
+      ],
+      "offers_available": [
+        4397,
+        4433,
+        4489
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        15304,
+        15366,
+        15312
+      ],
+      "reviews_unavailable": [
+        48,
+        0,
+        0
+      ],
+      "status_200": [
+        19701,
+        19799,
+        19801
+      ],
+      "status_503_stay": [
+        100,
+        1,
+        0
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "supplier_attempts": [
+        26293,
+        26400,
+        26402
+      ],
+      "rejections": [
+        {},
+        {},
+        {}
+      ],
+      "transitions": [
+        {},
+        {},
+        {}
+      ],
+      "supplier_pool_leased_peak": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "tomcat_busy_peak": [
+        74.0,
+        63.0,
+        63.0
+      ],
+      "drain_seconds": [
+        0.17,
+        0.02,
+        0.24
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "latency|g2": {
+      "runs": [
+        "latency-g2-r1",
+        "latency-g2-r2",
+        "latency-g2-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        432.6105,
+        429.757,
+        428.815
+      ],
+      "p95_ms": [
+        585.8776499999997,
+        438.37739999999997,
+        432.015
+      ],
+      "p99_ms": [
+        945.69945,
+        470.21701,
+        446.937
+      ],
+      "p95_ms_median_valid": 438.37739999999997,
+      "requests": [
+        19800,
+        19800,
+        19801
+      ],
+      "offers_available": [
+        0,
+        0,
+        0
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        19665,
+        19800,
+        19801
+      ],
+      "reviews_unavailable": [
+        52,
+        0,
+        0
+      ],
+      "status_200": [
+        19665,
+        19800,
+        19801
+      ],
+      "status_503_stay": [
+        135,
+        0,
+        0
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "supplier_attempts": [
+        25577,
+        26383,
+        26402
+      ],
+      "rejections": [
+        {},
+        {},
+        {}
+      ],
+      "transitions": [
+        {},
+        {},
+        {}
+      ],
+      "supplier_pool_leased_peak": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "tomcat_busy_peak": [
+        69.0,
+        54.0,
+        52.0
+      ],
+      "drain_seconds": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "latency|g3": {
+      "runs": [
+        "latency-g3-r1",
+        "latency-g3-r2",
+        "latency-g3-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        4.174,
+        2.925,
+        2.667
+      ],
+      "p95_ms": [
+        127.396,
+        7.003,
+        5.418149999999997
+      ],
+      "p99_ms": [
+        476.685,
+        21.771,
+        21.986259999999977
+      ],
+      "p95_ms_median_valid": 7.003,
+      "requests": [
+        19801,
+        19801,
+        19800
+      ],
+      "offers_available": [
+        0,
+        0,
+        0
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        19686,
+        19801,
+        19800
+      ],
+      "reviews_unavailable": [
+        42,
+        0,
+        1
+      ],
+      "status_200": [
+        19686,
+        19801,
+        19800
+      ],
+      "status_503_stay": [
+        115,
+        0,
+        0
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "supplier_attempts": [
+        4834,
+        5554,
+        6696
+      ],
+      "rejections": [
+        {
+          "offers|circuit_open": 20402
+        },
+        {
+          "offers|circuit_open": 20824
+        },
+        {
+          "offers|circuit_open": 19704
+        }
+      ],
+      "transitions": [
+        {
+          "offers|CLOSED|OPEN": 2,
+          "offers|HALF_OPEN|CLOSED": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 18
+        },
+        {
+          "offers|CLOSED|OPEN": 2,
+          "offers|HALF_OPEN|CLOSED": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 18
+        },
+        {
+          "offers|CLOSED|OPEN": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 17
+        }
+      ],
+      "supplier_pool_leased_peak": [
+        3.0,
+        3.0,
+        28.0
+      ],
+      "tomcat_busy_peak": [
+        34.0,
+        4.0,
+        29.0
+      ],
+      "drain_seconds": [
+        0.27,
+        0.02,
+        0.02
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "latency|g4": {
+      "runs": [
+        "latency-g4-r1",
+        "latency-g4-r2",
+        "latency-g4-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        4.259,
+        2.878,
+        2.837
+      ],
+      "p95_ms": [
+        41.252,
+        5.916,
+        8.073
+      ],
+      "p99_ms": [
+        327.014,
+        15.29905,
+        435.628
+      ],
+      "p95_ms_median_valid": 8.073,
+      "requests": [
+        19801,
+        19800,
+        19801
+      ],
+      "offers_available": [
+        0,
+        0,
+        0
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        19766,
+        19800,
+        19783
+      ],
+      "reviews_unavailable": [
+        23,
+        0,
+        2
+      ],
+      "status_200": [
+        19766,
+        19800,
+        19783
+      ],
+      "status_503_stay": [
+        35,
+        0,
+        18
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "supplier_attempts": [
+        2386,
+        5352,
+        6643
+      ],
+      "rejections": [
+        {
+          "offers|bulkhead_full": 625,
+          "offers|circuit_open": 20437
+        },
+        {
+          "offers|bulkhead_full": 176,
+          "offers|circuit_open": 20822
+        },
+        {
+          "offers|bulkhead_full": 56,
+          "offers|circuit_open": 19685
+        }
+      ],
+      "transitions": [
+        {
+          "offers|CLOSED|OPEN": 2,
+          "offers|HALF_OPEN|CLOSED": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 18
+        },
+        {
+          "offers|CLOSED|OPEN": 2,
+          "offers|HALF_OPEN|CLOSED": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 18
+        },
+        {
+          "offers|CLOSED|OPEN": 1,
+          "offers|HALF_OPEN|OPEN": 17,
+          "offers|OPEN|HALF_OPEN": 17
+        }
+      ],
+      "supplier_pool_leased_peak": [
+        10.0,
+        3.0,
+        6.0
+      ],
+      "tomcat_busy_peak": [
+        36.0,
+        5.0,
+        31.0
+      ],
+      "drain_seconds": [
+        0.25,
+        0.04,
+        0.03
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "recovery|g3": {
+      "runs": [
+        "recovery-g3-r1",
+        "recovery-g3-r2",
+        "recovery-g3-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        3.931,
+        3.7545,
+        3.644
+      ],
+      "p95_ms": [
+        104.03,
+        103.29025,
+        103.641
+      ],
+      "p99_ms": [
+        204.431,
+        203.36009,
+        203.778
+      ],
+      "p95_ms_median_valid": 103.641,
+      "requests": [
+        19801,
+        19800,
+        19801
+      ],
+      "offers_available": [
+        6562,
+        6562,
+        6556
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        13239,
+        13238,
+        13245
+      ],
+      "reviews_unavailable": [
+        0,
+        0,
+        0
+      ],
+      "status_200": [
+        19801,
+        19800,
+        19801
+      ],
+      "status_503_stay": [
+        0,
+        0,
+        0
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "supplier_attempts": [
+        11961,
+        13202,
+        13196
+      ],
+      "rejections": [
+        {
+          "offers|circuit_open": 14335
+        },
+        {
+          "offers|circuit_open": 13199
+        },
+        {
+          "offers|circuit_open": 13205
+        }
+      ],
+      "transitions": [
+        {
+          "offers|CLOSED|OPEN": 3,
+          "offers|HALF_OPEN|CLOSED": 2,
+          "offers|HALF_OPEN|OPEN": 10,
+          "offers|OPEN|HALF_OPEN": 12
+        },
+        {
+          "offers|CLOSED|OPEN": 2,
+          "offers|HALF_OPEN|CLOSED": 1,
+          "offers|HALF_OPEN|OPEN": 10,
+          "offers|OPEN|HALF_OPEN": 11
+        },
+        {
+          "offers|CLOSED|OPEN": 2,
+          "offers|HALF_OPEN|CLOSED": 1,
+          "offers|HALF_OPEN|OPEN": 10,
+          "offers|OPEN|HALF_OPEN": 11
+        }
+      ],
+      "supplier_pool_leased_peak": [
+        9.0,
+        12.0,
+        11.0
+      ],
+      "tomcat_busy_peak": [
+        10.0,
+        13.0,
+        12.0
+      ],
+      "drain_seconds": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "recovery|g4": {
+      "runs": [
+        "recovery-g4-r1",
+        "recovery-g4-r2",
+        "recovery-g4-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        4.03,
+        3.692,
+        3.639
+      ],
+      "p95_ms": [
+        104.151,
+        158.607,
+        103.586
+      ],
+      "p99_ms": [
+        204.604,
+        1293.467,
+        204.09720000000002
+      ],
+      "p95_ms_median_valid": 104.151,
+      "requests": [
+        19801,
+        19801,
+        19800
+      ],
+      "offers_available": [
+        6505,
+        6011,
+        6568
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        13295,
+        13685,
+        13232
+      ],
+      "reviews_unavailable": [
+        0,
+        61,
+        0
+      ],
+      "status_200": [
+        19800,
+        19696,
+        19800
+      ],
+      "status_503_stay": [
+        1,
+        105,
+        0
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "supplier_attempts": [
+        11926,
+        12583,
+        13193
+      ],
+      "rejections": [
+        {
+          "offers|bulkhead_full": 144,
+          "offers|circuit_open": 14314
+        },
+        {
+          "offers|bulkhead_full": 489,
+          "offers|circuit_open": 13210
+        },
+        {
+          "offers|bulkhead_full": 19,
+          "offers|circuit_open": 13188
+        }
+      ],
+      "transitions": [
+        {
+          "offers|CLOSED|OPEN": 3,
+          "offers|HALF_OPEN|CLOSED": 2,
+          "offers|HALF_OPEN|OPEN": 10,
+          "offers|OPEN|HALF_OPEN": 12
+        },
+        {
+          "offers|CLOSED|OPEN": 2,
+          "offers|HALF_OPEN|CLOSED": 1,
+          "offers|HALF_OPEN|OPEN": 10,
+          "offers|OPEN|HALF_OPEN": 11
+        },
+        {
+          "offers|CLOSED|OPEN": 2,
+          "offers|HALF_OPEN|CLOSED": 1,
+          "offers|HALF_OPEN|OPEN": 10,
+          "offers|OPEN|HALF_OPEN": 11
+        }
+      ],
+      "supplier_pool_leased_peak": [
+        11.0,
+        12.0,
+        11.0
+      ],
+      "tomcat_busy_peak": [
+        13.0,
+        83.0,
+        12.0
+      ],
+      "drain_seconds": [
+        0.05,
+        0.03,
+        0.03
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    }
+  }
+}

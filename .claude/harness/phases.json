@@ -14,7 +14,8 @@
     "unit": {"script": "scripts/verification/unit", "reference": "docs/TEST_STRATEGY.md 계층(태그 integration·baseline 제외)", "requires": ["JDK 21"]},
     "integration": {"script": "scripts/verification/integration", "reference": "docs/TEST_STRATEGY.md 계층(태그 integration)", "requires": ["JDK 21", "Docker"]},
     "critical": {"script": "scripts/verification/critical", "reference": "PROJECT_PLAN 10절 핵심 회귀(태그 critical)", "requires": ["JDK 21", "Docker"]},
-    "phase1-baseline": {"script": "scripts/verification/phase1-baseline", "reference": "PROJECT_PLAN 9.1-9.2, 11 Phase 1; docs/experiments/phase1/", "requires": ["JDK 21"]}
+    "phase1-baseline": {"script": "scripts/verification/phase1-baseline", "reference": "PROJECT_PLAN 9.1-9.2, 11 Phase 1; docs/experiments/phase1/", "requires": ["JDK 21"]},
+    "phase2-resilience": {"script": "scripts/verification/phase2-resilience", "reference": "PROJECT_PLAN 9.2-9.3, 11 Phase 2; docs/experiments/phase2/", "requires": ["JDK 21"]}
   },
   "runtime_cases": [
     "docs",

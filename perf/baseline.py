@@ -26,6 +26,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -276,9 +277,17 @@ def prepare():
     with open(WORK / "seed.sql", "rb") as seed:
         run(COMPOSE + ["exec", "-T", "mysql", "mysql", "-uroot", "-ptriprush-local-experiment-root", "triprush"],
             stdin=seed, capture_output=True)
-    status, body = http_get(APP + "/stays/1/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2")
-    smoke = json.loads(body)
-    if status != 200 or smoke["offers"]["status"] != "AVAILABLE" or smoke["partial"]:
+    # The first requests of a cold JVM can exceed the 200ms stay budget (503 STAY_DATA_UNAVAILABLE); retry briefly.
+    for attempt in range(10):
+        try:
+            status, body = http_get(APP + "/stays/1/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2")
+            smoke = json.loads(body)
+            if status == 200 and smoke["offers"]["status"] == "AVAILABLE" and not smoke["partial"]:
+                break
+        except urllib.error.HTTPError as error:
+            status, body = error.code, error.read().decode()
+        time.sleep(1)
+    else:
         raise SystemExit(f"smoke request failed: {status} {body}")
     log("smoke ok")
 

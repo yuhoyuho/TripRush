@@ -1,0 +1,102 @@
+[16:57:01] build jar (JDK 21)
+[16:57:02] generate seed
+[16:57:02] start stack from a clean state
+[16:57:16] load seed
+[16:57:16] smoke ok
+[16:57:17] 41 runs planned
+[16:57:17] [1/41] latency-g1-r1: already recorded, skipped
+[16:57:17] [2/41] latency-g2-r1: already recorded, skipped
+[16:57:17] [3/41] latency-g3-r1: already recorded, skipped
+[16:57:17] [4/41] latency-g4-r1: already recorded, skipped
+[16:57:17] [5/41] fail503-g1-r1: already recorded, skipped
+[16:57:17] [6/41] fail503-g2-r1: already recorded, skipped
+[16:57:17] [7/41] fail503-g3-r1: already recorded, skipped
+[16:57:17] [8/41] fail503-g4-r1: already recorded, skipped
+[16:57:17] [9/41] recovery-g3-r1: already recorded, skipped
+[16:57:17] [10/41] recovery-g4-r1: already recorded, skipped
+[16:57:17] [11/41] deadline-g1-r1: already recorded, skipped
+[16:57:17] [12/41] latency-g2-r2: already recorded, skipped
+[16:57:17] [13/41] latency-g3-r2: already recorded, skipped
+[16:57:17] [14/41] latency-g4-r2: already recorded, skipped
+[16:57:17] [15/41] latency-g1-r2
+[16:57:22] latency-g1-r2: group 1 ((default), detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+[17:01:23] latency-g1-r2: p50=105.1 p95=2054.9 p99=2123.0ms rate=110.0 dropped=0 unknown=15366 available=4433 503=1 other=0 attempts=26400 rejections=0 drain=0.02s -> valid
+[17:01:23] [16/41] fail503-g2-r2
+[17:01:30] fail503-g2-r2: group 2 (cg2, detail deadline 5s), 110 req/s, faults [(60, 'fail503')]
+[17:05:31] fail503-g2-r2: p50=2.9 p95=32.9 p99=505.0ms rate=110.01 dropped=0 unknown=19784 available=7 503=10 other=0 attempts=26322 rejections=0 drain=0.04s -> ['contract_checks']
+[17:05:31] [17/41] fail503-g3-r2
+[17:05:31] fail503-g3-r2: host load 6.97 > 6.0, waiting
+[17:06:36] fail503-g3-r2: group 3 (cg3, detail deadline 5s), 110 req/s, faults [(60, 'fail503')]
+[17:10:37] fail503-g3-r2: p50=2.6 p95=6.0 p99=18.2ms rate=110.01 dropped=0 unknown=19801 available=0 503=0 other=0 attempts=5449 rejections=20873 drain=0.06s -> valid
+[17:10:37] [18/41] fail503-g4-r2
+[17:10:43] fail503-g4-r2: group 4 (cg4, detail deadline 5s), 110 req/s, faults [(60, 'fail503')]
+[17:14:43] fail503-g4-r2: p50=2.5 p95=5.9 p99=13.6ms rate=110.0 dropped=0 unknown=19800 available=0 503=0 other=0 attempts=6566 rejections=19834 drain=0.04s -> valid
+[17:14:43] [19/41] fail503-g1-r2
+[17:14:49] fail503-g1-r2: group 1 ((default), detail deadline 5s), 110 req/s, faults [(60, 'fail503')]
+[17:18:49] fail503-g1-r2: p50=2.5 p95=5.1 p99=8.1ms rate=110.01 dropped=0 unknown=19801 available=0 503=0 other=0 attempts=26401 rejections=0 drain=0.03s -> valid
+[17:18:49] [20/41] recovery-g3-r2
+[17:18:54] recovery-g3-r2: group 3 (cg3, detail deadline 5s), 110 req/s, faults [(60, 'fail503'), (120, 'clear'), (180, 'fail503')]
+[17:22:54] recovery-g3-r2: p50=3.8 p95=103.3 p99=203.4ms rate=110.0 dropped=0 unknown=13238 available=6562 503=0 other=0 attempts=13202 rejections=13199 drain=0.02s -> valid
+[17:22:54] [21/41] recovery-g4-r2
+[17:23:00] recovery-g4-r2: group 4 (cg4, detail deadline 5s), 110 req/s, faults [(60, 'fail503'), (120, 'clear'), (180, 'fail503')]
+[17:27:01] recovery-g4-r2: p50=3.7 p95=158.6 p99=1293.5ms rate=110.01 dropped=0 unknown=13685 available=6011 503=105 other=0 attempts=12583 rejections=13699 drain=0.03s -> valid
+[17:27:01] [22/41] deadline-g1-r2
+[17:27:01] deadline-g1-r2: host load 6.72 > 6.0, waiting
+[17:27:21] deadline-g1-r2: group 1 ((default), detail deadline 1000ms), 110 req/s, faults [(60, 'latency')]
+[17:31:25] deadline-g1-r2: p50=105.1 p95=2060.0 p99=2102.2ms rate=110.01 dropped=0 unknown=19801 available=0 503=0 other=0 attempts=26401 rejections=0 drain=0.04s -> valid
+[17:31:25] [23/41] latency-g3-r3
+[17:31:30] latency-g3-r3: group 3 (cg3, detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+[17:35:30] latency-g3-r3: p50=2.7 p95=5.4 p99=22.0ms rate=110.0 dropped=0 unknown=19800 available=0 503=0 other=0 attempts=6696 rejections=19704 drain=0.02s -> valid
+[17:35:30] [24/41] latency-g4-r3
+[17:35:35] latency-g4-r3: group 4 (cg4, detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+[17:39:36] latency-g4-r3: p50=2.8 p95=8.1 p99=435.6ms rate=110.01 dropped=0 unknown=19783 available=0 503=18 other=0 attempts=6643 rejections=19741 drain=0.03s -> valid
+[17:39:36] [25/41] latency-g1-r3
+[17:39:36] latency-g1-r3: host load 7.34 > 6.0, waiting
+[17:40:58] latency-g1-r3: group 1 ((default), detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+Traceback (most recent call last):
+  File "<repo>/perf/resilience.py", line 522, in <module>
+    main()
+    ~~~~^^
+  File "<repo>/perf/resilience.py", line 514, in main
+    run_one(scenario, group, rep, overall)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/perf/resilience.py", line 360, in run_one
+    result = k6(scenario, summary_path)
+  File "<repo>/perf/resilience.py", line 275, in k6
+    after = counters()
+  File "<repo>/perf/resilience.py", line 144, in counters
+    m = bl.scrape()
+  File "<repo>/perf/baseline.py", line 82, in scrape
+    _, text = http_get(APP + "/actuator/prometheus")
+              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/perf/baseline.py", line 61, in http_get
+    with urllib.request.urlopen(url, timeout=timeout) as response:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 1364, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 1339, in do_open
+    r = h.getresponse()
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/client.py", line 1490, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/client.py", line 350, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/client.py", line 306, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 738, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out

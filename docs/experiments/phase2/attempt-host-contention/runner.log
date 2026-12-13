@@ -1,0 +1,25 @@
+[16:11:27] build jar (JDK 21)
+[16:11:36] generate seed
+[16:11:36] start stack from a clean state
+[16:12:08] load seed
+[16:12:09] smoke ok
+[16:12:09] 41 runs planned
+[16:12:09] [1/41] latency-g1-r1: already recorded, skipped
+[16:12:09] [2/41] latency-g2-r1: already recorded, skipped
+[16:12:09] [3/41] latency-g3-r1: already recorded, skipped
+[16:12:09] [4/41] latency-g4-r1: already recorded, skipped
+[16:12:09] [5/41] fail503-g1-r1: already recorded, skipped
+[16:12:09] [6/41] fail503-g2-r1: already recorded, skipped
+[16:12:09] [7/41] fail503-g3-r1: already recorded, skipped
+[16:12:09] [8/41] fail503-g4-r1: already recorded, skipped
+[16:12:09] [9/41] recovery-g3-r1: already recorded, skipped
+[16:12:09] [10/41] recovery-g4-r1: already recorded, skipped
+[16:12:09] [11/41] deadline-g1-r1: already recorded, skipped
+[16:12:09] [12/41] latency-g2-r2: already recorded, skipped
+[16:12:09] [13/41] latency-g3-r2: already recorded, skipped
+[16:12:09] [14/41] latency-g4-r2: already recorded, skipped
+[16:12:09] [15/41] latency-g1-r2
+[16:12:24] latency-g1-r2: group 1 ((default), detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+[16:16:27] latency-g1-r2: p50=2806.3 p95=6003.6 p99=6048.1ms rate=92.39 dropped=3171 unknown=4901 available=1829 503=4296 other=5604 attempts=10231 rejections=0 drain=0.05s -> ['k6_dropped', 'rate_not_reached', 'contract_checks']
+[16:16:27] [16/41] fail503-g2-r2
+[16:16:46] fail503-g2-r2: group 2 (cg2, detail deadline 5s), 110 req/s, faults [(60, 'fail503')]

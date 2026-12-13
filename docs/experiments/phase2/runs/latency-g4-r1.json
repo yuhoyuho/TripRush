@@ -1,0 +1,181 @@
+{
+  "run": "latency-g4-r1",
+  "scenario": "latency",
+  "group": 4,
+  "group_name": "4. timeout + circuit breaker + bulkhead",
+  "rep": 1,
+  "config": {
+    "profile": "cg4",
+    "detail_overall": "5s",
+    "price_check_overall": "5s",
+    "breaker_metrics": true,
+    "bulkhead_metrics": true
+  },
+  "rate": 110,
+  "warmup_seconds": 60,
+  "measure_seconds": 180,
+  "started_at": "2026-12-12T16:02:38+00:00",
+  "k6_exit": 0,
+  "k6_stderr_tail": ":18080/stays/19476/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2\\\": request timeout\"\ntime=\"2026-12-13T01:02:58+09:00\" level=warning msg=\"Request Failed\" error=\"Get \\\"http://localhost:18080/stays/17567/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2\\\": request timeout\"\ntime=\"2026-12-13T01:02:58+09:00\" level=warning msg=\"Request Failed\" error=\"Get \\\"http://localhost:18080/stays/2811/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2\\\": request timeout\"\ntime=\"2026-12-13T01:02:59+09:00\" level=warning msg=\"Request Failed\" error=\"Get \\\"http://localhost:18080/stays/15611/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2\\\": request timeout\"\ntime=\"2026-12-13T01:02:59+09:00\" level=warning msg=\"Request Failed\" error=\"Get \\\"http://localhost:18080/stays/16580/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2\\\": request timeout\"\ntime=\"2026-12-13T01:02:59+09:00\" level=warning msg=\"Request Failed\" error=\"Get \\\"http://localhost:18080/stays/12721/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2\\\": request timeout\"\ntime=\"2026-12-13T01:02:59+09:00\" level=warning msg=\"Request Failed\" error=\"Get \\\"http://localhost:18080/stays/4922/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2\\\": request timeout\"\ntime=\"2026-12-13T01:02:59+09:00\" level=warning msg=\"Request Failed\" error=\"Get \\\"http://localhost:18080/stays/19709/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2\\\": request timeout\"\ntime=\"2026-12-13T01:02:59+09:00\" level=warning msg=\"Request Failed\" error=\"Get \\\"http://localhost:18080/stays/4815/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2\\\": request timeout\"\ntime=\"2026-12-13T01:03:00+09:00\" level=warning msg=\"Request Failed\" error=\"Get \\\"http://localhost:18080/stays/10875/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2\\\": request timeout\"\ntime=\"2026-12-13T01:03:02+09:00\" level=warning msg=\"Request Failed\" error=\"Get \\\"http://localhost:18080/stays/8863/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2\\\": request timeout\"\n",
+  "valid": true,
+  "reasons": [],
+  "k6": {
+    "requests": 19801,
+    "iterations": 19801,
+    "achieved_rate": 110.01,
+    "dropped": 0,
+    "failed_rate": 0.0017675874955810312,
+    "checks_rate": 1,
+    "partial_rate": 1,
+    "p50_ms": 4.259,
+    "p90_ms": 16.847,
+    "p95_ms": 41.252,
+    "p99_ms": 327.014,
+    "max_ms": 1321.865,
+    "offers_available": 0,
+    "offers_sold_out": 0,
+    "offers_unknown": 19766,
+    "reviews_unavailable": 23,
+    "status_200": 19766,
+    "status_503_stay": 35,
+    "status_other": 0
+  },
+  "saturation": {
+    "samples": 102,
+    "measure_samples": 86,
+    "supplier_pool_leased_peak": 10.0,
+    "supplier_pool_pending_share": 0.0,
+    "tomcat_busy_peak": 36.0,
+    "tomcat_busy_median": 2.0,
+    "hikari_pending_share": 0.012,
+    "process_cpu_mean": 0.285,
+    "jvm_live_threads_peak": 225.0,
+    "bulkhead_min_available": 0.0
+  },
+  "fault_events": [
+    {
+      "offset_s": 60,
+      "action": "latency",
+      "at": 1797091418.463,
+      "lag_ms": 6.3,
+      "offset_actual_s": 60.01
+    }
+  ],
+  "circuit_offers_timeline": [
+    {
+      "offset_s": 0.0,
+      "state": "CLOSED"
+    },
+    {
+      "offset_s": 22.5,
+      "state": "OPEN"
+    },
+    {
+      "offset_s": 34.3,
+      "state": "CLOSED"
+    },
+    {
+      "offset_s": 62.2,
+      "state": "OPEN"
+    },
+    {
+      "offset_s": 70.9,
+      "state": "HALF_OPEN"
+    },
+    {
+      "offset_s": 73.0,
+      "state": "OPEN"
+    },
+    {
+      "offset_s": 143.4,
+      "state": "HALF_OPEN"
+    },
+    {
+      "offset_s": 147.0,
+      "state": "OPEN"
+    },
+    {
+      "offset_s": 176.6,
+      "state": "HALF_OPEN"
+    },
+    {
+      "offset_s": 178.8,
+      "state": "OPEN"
+    },
+    {
+      "offset_s": 187.0,
+      "state": "HALF_OPEN"
+    },
+    {
+      "offset_s": 189.1,
+      "state": "OPEN"
+    },
+    {
+      "offset_s": 197.4,
+      "state": "HALF_OPEN"
+    },
+    {
+      "offset_s": 199.5,
+      "state": "OPEN"
+    },
+    {
+      "offset_s": 207.7,
+      "state": "HALF_OPEN"
+    },
+    {
+      "offset_s": 209.8,
+      "state": "OPEN"
+    },
+    {
+      "offset_s": 218.1,
+      "state": "HALF_OPEN"
+    },
+    {
+      "offset_s": 220.2,
+      "state": "OPEN"
+    }
+  ],
+  "circuit_offers_at_measure_start": 0.0,
+  "drain": {
+    "idle": true,
+    "seconds_after_k6": 0.25,
+    "state": {
+      "hikari_active": 0.0,
+      "hikari_pending": 0.0,
+      "supplier_pool_leased": 0.0,
+      "supplier_pool_pending": 0.0,
+      "supplier_pool_max": 50.0,
+      "tomcat_busy": 1.0,
+      "tomcat_max": 200.0,
+      "process_cpu": 0.125,
+      "jvm_live_threads": 224.0,
+      "circuit_offers": 1.0,
+      "bulkhead_available": 12.0,
+      "bulkhead_max": 12.0,
+      "attempts_total": 2386.0,
+      "rejections_total": 21062.0
+    }
+  },
+  "counters_delta": {
+    "attempts": {
+      "offers|budget_exhausted": 12.0,
+      "offers|io": 4.0,
+      "offers|success": 2299.0,
+      "offers|timeout": 71.0
+    },
+    "rejections": {
+      "offers|bulkhead_full": 625.0,
+      "offers|circuit_open": 20437.0
+    },
+    "transitions": {
+      "offers|CLOSED|OPEN": 2.0,
+      "offers|HALF_OPEN|CLOSED": 1.0,
+      "offers|HALF_OPEN|OPEN": 17.0,
+      "offers|OPEN|HALF_OPEN": 18.0
+    },
+    "server_detail_requests": 26043.0
+  },
+  "summary_file": "runs/latency-g4-r1-summary.json",
+  "summary_sha256": "74ad6828df2a749cf3bb88c737fa0fbd04cb17675a647775d796a7b28161c1af",
+  "samples_file": "runs/latency-g4-r1-samples.json"
+}

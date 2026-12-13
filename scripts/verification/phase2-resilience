@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# phase2-resilience gate (PROJECT_PLAN 9.2-9.3, 11): validates docs/experiments/phase2 evidence produced by
+# perf/resilience.py (comparison groups 1-4, the separate overall-deadline comparison, recovery transitions).
+# Reads recorded evidence only; it does not rerun the load experiment.
+set -euo pipefail
+source "$(dirname "$0")/app-test-lib.sh"
+run_app_tests phase2-resilience no -PincludeTags=resilience-evidence

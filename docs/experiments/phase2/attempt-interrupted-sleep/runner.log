@@ -1,0 +1,50 @@
+[00:48:19] build jar (JDK 21)
+[00:48:26] generate seed
+[00:48:26] start stack from a clean state
+[00:48:59] load seed
+[00:49:01] smoke ok
+[00:49:04] 41 runs planned
+[00:49:04] [1/41] latency-g1-r1
+[00:49:19] latency-g1-r1: group 1 ((default), detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+[00:53:22] latency-g1-r1: p50=106.6 p95=2109.4 p99=2321.7ms rate=110.01 dropped=0 unknown=15304 available=4397 503=100 other=0 attempts=26293 rejections=0 drain=0.17s -> valid
+[00:53:22] [2/41] latency-g2-r1
+[00:53:43] latency-g2-r1: group 2 (cg2, detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+[00:57:44] latency-g2-r1: p50=432.6 p95=585.9 p99=945.7ms rate=110.0 dropped=0 unknown=19665 available=0 503=135 other=0 attempts=25577 rejections=0 drain=0.03s -> valid
+[00:57:44] [3/41] latency-g3-r1
+[00:57:59] latency-g3-r1: group 3 (cg3, detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+[01:02:00] latency-g3-r1: p50=4.2 p95=127.4 p99=476.7ms rate=110.01 dropped=0 unknown=19686 available=0 503=115 other=0 attempts=4834 rejections=20402 drain=0.27s -> valid
+[01:02:00] [4/41] latency-g4-r1
+[01:02:38] latency-g4-r1: group 4 (cg4, detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+[01:06:39] latency-g4-r1: p50=4.3 p95=41.3 p99=327.0ms rate=110.01 dropped=0 unknown=19766 available=0 503=35 other=0 attempts=2386 rejections=21062 drain=0.25s -> valid
+[01:06:39] [5/41] fail503-g1-r1
+[01:06:51] fail503-g1-r1: group 1 ((default), detail deadline 5s), 110 req/s, faults [(60, 'fail503')]
+[01:10:51] fail503-g1-r1: p50=3.5 p95=9.1 p99=24.5ms rate=110.01 dropped=0 unknown=19801 available=0 503=0 other=0 attempts=26264 rejections=0 drain=0.05s -> valid
+[01:10:51] [6/41] fail503-g2-r1
+[01:11:01] fail503-g2-r1: group 2 (cg2, detail deadline 5s), 110 req/s, faults [(60, 'fail503')]
+[01:15:02] fail503-g2-r1: p50=3.3 p95=8.8 p99=24.5ms rate=110.0 dropped=0 unknown=19800 available=0 503=0 other=0 attempts=26389 rejections=0 drain=0.03s -> valid
+[01:15:02] [7/41] fail503-g3-r1
+[01:15:10] fail503-g3-r1: group 3 (cg3, detail deadline 5s), 110 req/s, faults [(60, 'fail503')]
+[01:19:11] fail503-g3-r1: p50=3.0 p95=7.4 p99=22.6ms rate=110.01 dropped=0 unknown=19801 available=0 503=0 other=0 attempts=5352 rejections=20890 drain=0.02s -> valid
+[01:19:11] [8/41] fail503-g4-r1
+[01:19:21] fail503-g4-r1: group 4 (cg4, detail deadline 5s), 110 req/s, faults [(60, 'fail503')]
+[01:23:22] fail503-g4-r1: p50=2.9 p95=6.4 p99=15.4ms rate=110.01 dropped=0 unknown=19801 available=0 503=0 other=0 attempts=6586 rejections=19810 drain=0.02s -> valid
+[01:23:22] [9/41] recovery-g3-r1
+[01:23:32] recovery-g3-r1: group 3 (cg3, detail deadline 5s), 110 req/s, faults [(60, 'fail503'), (120, 'clear'), (180, 'fail503')]
+[01:27:33] recovery-g3-r1: p50=3.9 p95=104.0 p99=204.4ms rate=110.01 dropped=0 unknown=13239 available=6562 503=0 other=0 attempts=11961 rejections=14335 drain=0.02s -> valid
+[01:27:33] [10/41] recovery-g4-r1
+[01:27:42] recovery-g4-r1: group 4 (cg4, detail deadline 5s), 110 req/s, faults [(60, 'fail503'), (120, 'clear'), (180, 'fail503')]
+[01:31:43] recovery-g4-r1: p50=4.0 p95=104.2 p99=204.6ms rate=110.01 dropped=0 unknown=13295 available=6505 503=1 other=0 attempts=11926 rejections=14458 drain=0.05s -> valid
+[01:31:43] [11/41] deadline-g1-r1
+[01:31:55] deadline-g1-r1: group 1 ((default), detail deadline 1000ms), 110 req/s, faults [(60, 'latency')]
+[01:35:58] deadline-g1-r1: p50=106.0 p95=2073.7 p99=2110.3ms rate=110.01 dropped=0 unknown=19801 available=0 503=0 other=0 attempts=26379 rejections=0 drain=0.04s -> valid
+[01:35:58] [12/41] latency-g2-r2
+[01:36:05] latency-g2-r2: group 2 (cg2, detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+[01:40:06] latency-g2-r2: p50=429.8 p95=438.4 p99=470.2ms rate=110.0 dropped=0 unknown=19800 available=0 503=0 other=0 attempts=26383 rejections=0 drain=0.03s -> valid
+[01:40:06] [13/41] latency-g3-r2
+[01:40:21] latency-g3-r2: group 3 (cg3, detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+[01:44:22] latency-g3-r2: p50=2.9 p95=7.0 p99=21.8ms rate=110.01 dropped=0 unknown=19801 available=0 503=0 other=0 attempts=5554 rejections=20824 drain=0.02s -> valid
+[01:44:22] [14/41] latency-g4-r2
+[01:44:30] latency-g4-r2: group 4 (cg4, detail deadline 5s), 110 req/s, faults [(60, 'latency')]
+[01:48:31] latency-g4-r2: p50=2.9 p95=5.9 p99=15.3ms rate=110.0 dropped=0 unknown=19800 available=0 503=0 other=0 attempts=5352 rejections=20998 drain=0.04s -> valid
+[01:48:31] [15/41] latency-g1-r2
+[01:48:41] latency-g1-r2: group 1 ((default), detail deadline 5s), 110 req/s, faults [(60, 'latency')]

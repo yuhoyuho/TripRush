@@ -1,0 +1,12 @@
+# recorded 2026-12-13 17:46:15 +0900 after the crash
+loadavg { 26.48 18.30 10.91 }
+ %CPU COMM
+ 85.7 next-server (v16.4.3)
+ 63.0 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent
+ 32.0 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 26.4 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualiz
+ 22.7 /Applications/ego lite.app/Contents/Frameworks/ego Framework.framework/Versions/0.6.4.33/Helpe
+ 22.3 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions
+ 22.0 /opt/homebrew/Cellar/node@24/24.22.1/bin/node
+ 21.9 /Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/MacOS/Docker Desktop
+ 16.2 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome

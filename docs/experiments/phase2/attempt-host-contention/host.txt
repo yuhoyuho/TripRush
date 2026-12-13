@@ -1,0 +1,16 @@
+# recorded 2026-12-13 16:17:57 +0900 after the run
+Battery Power:
+ lowpowermode         1
+AC Power:
+ lowpowermode         1
+Now drawing from 'Battery Power'
+ -InternalBattery-0 (id=7209059)	26%; discharging; (no estimate) present: true
+loadavg { 11.32 12.48 8.97 }
+ %CPU COMM
+ 33.2 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+ 33.1 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 32.4 /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/Contents/MacOS/Safari
+ 15.9 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+ 14.1 claude
+ 14.1 /Applications/ego lite.app/Contents/Frameworks/ego Framework.framework/Versions/0.6.4.33/Helpers/ego Helper (Aperitif).app/Contents/MacOS/ego Helper (Aperitif)
+ 10.9 /Applications/Orca.app/Contents/Frameworks/Orca Helper (Renderer).app/Contents/MacOS/Orca Helper (Renderer)

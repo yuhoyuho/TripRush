@@ -37,13 +37,22 @@
 | 결과 | 표본 |
 |---|---|
 | 정상·정상 품절·요금제 삭제 | 성공(느리면 slow) |
+| 유효 응답이 요청 시한 뒤 도착(`LATE_RESULT`) | 성공(느리면 slow). 응답에는 쓰지 않고 `UNKNOWN`/`UNAVAILABLE` |
 | Timeout·연결 실패·5xx·429·401/403·미확인 4xx·계약 위반 | 실패 |
 | 계약상 선택 오류, 허가 후 예산 소진 | 제외(허가 반환) |
 | 서킷 차단·Bulkhead 거부·호출 전 매핑 누락·예산 부족 | 서킷에 들어가지 않음 |
 
+OPEN → HALF_OPEN은 자동 전환 없이 다음 유입 요청에서 일어난다. Resilience4j 2.4.0은 `clock.instant()`가 OPEN 시각 + 10초보다 **엄격히 뒤**일 때만 시험 호출을 허가한다(정확히 10초에는 OPEN 유지). 앱 재시작 직후 JIT 컴파일 중에는 정상 제휴사 호출도 425ms를 넘을 수 있어 서킷이 워밍업 몇 초 안에 열릴 수 있다(Phase 2 실험에서 관찰, 약 10초 뒤 시험 호출로 회복). 비교 실험은 측정 시작 시 CLOSED인 실행만 유효로 본다.
+
 ## Bulkhead와 조합 순서
 
 `사전 확인(매핑·예산) → SemaphoreBulkhead(대기 0, 제휴사 공유) → Circuit Breaker → 시한 재확인 → HTTP → 계약 검증 → 기록 → finally Bulkhead 반환`. 상한은 min(제휴사 안전 동시성, 제휴사 HTTP 풀, 배정 가능 작업 스레드)으로 정하고 Phase 2 기록으로 확정한다. Phase 0에서 확인한 불변식은 ADR-0004에 있다.
+
+## 구현과 관측
+
+- `offer.internal.adapter.out.resilience.ResilientSupplierOfferPort`가 HTTP 어댑터를 감싼다. 거부(`CIRCUIT_OPEN`, `BULKHEAD_FULL`)는 HTTP·서킷 표본 없이 `UNKNOWN`/`PRICE_CHECK_UNAVAILABLE`로 변환된다.
+- 설정: 기본(`application.properties`)은 가드 OFF(비교군 1·2 공통 기준). 프로파일 `cg2`(목표 HTTP 제한), `cg3`(+ 서킷), `cg4`(+ Bulkhead 12)가 9.3절 비교군 2~4다. Bulkhead 상한 12는 6.3절 예시값이며 실험 결과로 확정한다.
+- 지표: `triprush.supplier.resilience.rejections{operation,reason}`, `triprush.supplier.circuit.state{operation}`(0 CLOSED, 1 OPEN, 2 HALF_OPEN), `triprush.supplier.circuit.transitions{operation,from,to}`, `triprush.supplier.circuit.buffered`, `triprush.supplier.bulkhead.available`·`max`. 물리 시도는 기존 `triprush.supplier.http.attempts`다.
 
 ## Fallback과 Retry
 
@@ -51,6 +60,8 @@
 - 확인되지 않은 가격·재고는 반환하지 않는다(`UNKNOWN`, `PRICE_CHECK_UNAVAILABLE`).
 - Retry는 비활성이다. HttpClient 기본 재시도도 반드시 끈다(기본값은 503·429를 다시 보냄).
 
-## Phase 2로 넘기는 검증
+## Phase 2 검증 상태
 
-OPEN 10초 실값과 HALF_OPEN 표본, 동시 전이 경합 반복, 비교군 1~4와 Deadline 분리 비교, 응답 후 잔여 I/O·풀·허용권 반환 시각 기록.
+- 완료(커밋 54d3bf5): 가짜 시계로 OPEN 10초 실값과 경계, HALF_OPEN 시험 3건·동시 4번째 거부·복구·재장애, 무시 결과와 HALF_OPEN 허용권, 늦은 정상 응답의 slow 성공, 동시 과부하 20건 5회 반복의 허용권 반환. WireMock에서 OPEN 동안 물리 요청 0건과 HTTP 연결 반환.
+- 완료: 9.3절 비교군 1~4와 Deadline 분리 비교, 41/41 유효(`docs/experiments/phase2/README.md`, gate `phase2-resilience`). 2초 지연 p95 중앙값 2055 → 438 → 7.0 → 8.1ms, 503 지속에서 서킷이 물리 요청을 약 75~80% 줄였다. 전체 시한 1s는 지연을 줄이지 못하고 늦은 결과만 버렸다(취소는 Phase 4). 장애 중 가격·품절 응답 0건, 종료 뒤 풀·허용권·Tomcat은 0.3s 안에 반환됐다.
+- 남음: 가격 재확인 경로 부하 복구 실험, 80:20 혼합 부하의 공유 Bulkhead 상한 검증.

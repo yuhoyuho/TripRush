@@ -1,0 +1,99 @@
+{
+  "run": "latency-g1-r1",
+  "scenario": "latency",
+  "group": 1,
+  "group_name": "1. sequential safe baseline",
+  "rep": 1,
+  "config": {
+    "profile": "(default)",
+    "detail_overall": "5s",
+    "price_check_overall": "5s",
+    "breaker_metrics": false,
+    "bulkhead_metrics": false
+  },
+  "rate": 110,
+  "warmup_seconds": 60,
+  "measure_seconds": 180,
+  "started_at": "2026-12-12T15:49:19+00:00",
+  "k6_exit": 0,
+  "k6_stderr_tail": "",
+  "valid": true,
+  "reasons": [],
+  "k6": {
+    "requests": 19801,
+    "iterations": 19801,
+    "achieved_rate": 110.01,
+    "dropped": 0,
+    "failed_rate": 0.005050249987374375,
+    "checks_rate": 1,
+    "partial_rate": 0.7779808131566925,
+    "p50_ms": 106.628,
+    "p90_ms": 2059.695,
+    "p95_ms": 2109.372,
+    "p99_ms": 2321.731,
+    "max_ms": 4804.901,
+    "offers_available": 4397,
+    "offers_sold_out": 0,
+    "offers_unknown": 15304,
+    "reviews_unavailable": 48,
+    "status_200": 19701,
+    "status_503_stay": 100,
+    "status_other": 0
+  },
+  "saturation": {
+    "samples": 116,
+    "measure_samples": 87,
+    "supplier_pool_leased_peak": 50.0,
+    "supplier_pool_pending_share": 0.793,
+    "tomcat_busy_peak": 74.0,
+    "tomcat_busy_median": 62.0,
+    "hikari_pending_share": 0.0,
+    "process_cpu_mean": 0.224,
+    "jvm_live_threads_peak": 173.0,
+    "bulkhead_min_available": null
+  },
+  "fault_events": [
+    {
+      "offset_s": 60,
+      "action": "latency",
+      "at": 1797090619.379,
+      "lag_ms": 3.5,
+      "offset_actual_s": 60.0
+    }
+  ],
+  "circuit_offers_timeline": [],
+  "circuit_offers_at_measure_start": null,
+  "drain": {
+    "idle": true,
+    "seconds_after_k6": 0.17,
+    "state": {
+      "hikari_active": 0.0,
+      "hikari_pending": 0.0,
+      "supplier_pool_leased": 0.0,
+      "supplier_pool_pending": 0.0,
+      "supplier_pool_max": 50.0,
+      "tomcat_busy": 1.0,
+      "tomcat_max": 200.0,
+      "process_cpu": 0.6833333333333333,
+      "jvm_live_threads": 174.0,
+      "circuit_offers": null,
+      "bulkhead_available": null,
+      "bulkhead_max": null,
+      "attempts_total": 26293.0,
+      "rejections_total": 0.0
+    }
+  },
+  "counters_delta": {
+    "attempts": {
+      "offers|io": 71.0,
+      "offers|pool_timeout": 15235.0,
+      "offers|success": 10987.0
+    },
+    "rejections": {},
+    "transitions": {},
+    "server_detail_requests": 26401.0
+  },
+  "summary_file": "runs/latency-g1-r1-summary.json",
+  "summary_sha256": "8a12a115d9c75273f2cd49476642c6105faa24050ff5d77eb7c8ef323a6f8a59",
+  "samples_file": "runs/latency-g1-r1-samples.json"
+}

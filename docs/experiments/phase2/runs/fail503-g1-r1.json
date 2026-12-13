@@ -1,0 +1,100 @@
+{
+  "run": "fail503-g1-r1",
+  "scenario": "fail503",
+  "group": 1,
+  "group_name": "1. sequential safe baseline",
+  "rep": 1,
+  "config": {
+    "profile": "(default)",
+    "detail_overall": "5s",
+    "price_check_overall": "5s",
+    "breaker_metrics": false,
+    "bulkhead_metrics": false
+  },
+  "rate": 110,
+  "warmup_seconds": 60,
+  "measure_seconds": 180,
+  "started_at": "2026-12-12T16:06:51+00:00",
+  "k6_exit": 0,
+  "k6_stderr_tail": "",
+  "valid": true,
+  "reasons": [],
+  "k6": {
+    "requests": 19801,
+    "iterations": 19801,
+    "achieved_rate": 110.01,
+    "dropped": 0,
+    "failed_rate": 0,
+    "checks_rate": 1,
+    "partial_rate": 1,
+    "p50_ms": 3.507,
+    "p90_ms": 6.949,
+    "p95_ms": 9.132,
+    "p99_ms": 24.534,
+    "max_ms": 294.572,
+    "offers_available": 0,
+    "offers_sold_out": 0,
+    "offers_unknown": 19801,
+    "reviews_unavailable": 0,
+    "status_200": 19801,
+    "status_503_stay": 0,
+    "status_other": 0
+  },
+  "saturation": {
+    "samples": 117,
+    "measure_samples": 88,
+    "supplier_pool_leased_peak": 1.0,
+    "supplier_pool_pending_share": 0.0,
+    "tomcat_busy_peak": 2.0,
+    "tomcat_busy_median": 1.0,
+    "hikari_pending_share": 0.0,
+    "process_cpu_mean": 0.148,
+    "jvm_live_threads_peak": 184.0,
+    "bulkhead_min_available": null
+  },
+  "fault_events": [
+    {
+      "offset_s": 60,
+      "action": "fail503",
+      "at": 1797091671.158,
+      "lag_ms": 4.6,
+      "offset_actual_s": 60.0
+    }
+  ],
+  "circuit_offers_timeline": [],
+  "circuit_offers_at_measure_start": null,
+  "drain": {
+    "idle": true,
+    "seconds_after_k6": 0.05,
+    "state": {
+      "hikari_active": 0.0,
+      "hikari_pending": 0.0,
+      "supplier_pool_leased": 0.0,
+      "supplier_pool_pending": 0.0,
+      "supplier_pool_max": 50.0,
+      "tomcat_busy": 1.0,
+      "tomcat_max": 200.0,
+      "process_cpu": 0.14,
+      "jvm_live_threads": 183.0,
+      "circuit_offers": null,
+      "bulkhead_available": null,
+      "bulkhead_max": null,
+      "attempts_total": 26264.0,
+      "rejections_total": 0.0
+    }
+  },
+  "counters_delta": {
+    "attempts": {
+      "offers|http_status": 19829.0,
+      "offers|io": 71.0,
+      "offers|pool_timeout": 111.0,
+      "offers|success": 6253.0
+    },
+    "rejections": {},
+    "transitions": {},
+    "server_detail_requests": 26401.0
+  },
+  "summary_file": "runs/fail503-g1-r1-summary.json",
+  "summary_sha256": "1283a75b4c40731a83a905cc2846bcfe92bb999d47f2531541e916268495dd8b",
+  "samples_file": "runs/fail503-g1-r1-samples.json"
+}
