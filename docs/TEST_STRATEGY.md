@@ -24,10 +24,12 @@ JUnit Jupiter 6.0.3(Boot BOM), AssertJ, Spring Boot Test, Testcontainers 2.0.5 M
 | 게이트 | 내용 | 시작 |
 |---|---|---|
 | `phase0-fixtures` | `spikes/phase0` 전체 검증(84건). JUnit XML을 하네스가 판정, 0건·실패·Skip이면 불통과 | Phase 0 |
-| `unit` | JUnit 태그 `integration`·`baseline` 제외(Domain·Application·Architecture, 컨테이너 불필요) | Phase 1 등록 |
+| `unit` | JUnit 태그 `integration`·`baseline`·`resilience-evidence`·`cache-evidence` 제외(Domain·Application·Architecture, 컨테이너 불필요) | Phase 1 등록 |
 | `integration` | 태그 `integration`(MySQL Testcontainers, JVM 내 WireMock, MockMvc API) | Phase 1 등록 |
 | `critical` | 태그 `critical`(모듈 경계, DB 계약, 금액·판단표, 캐시 우회·로컬 실패 미호출, 시한) | Phase 1 등록 |
 | `phase1-baseline` | 태그 `baseline`: `docs/experiments/phase1/`의 R 탐색·기준선 3회와 원본 k6 요약 대조 | Phase 1 완료 |
+| `phase2-resilience` | 태그 `resilience-evidence`: `docs/experiments/phase2/`의 비교군 1–4·Deadline 비교·회복 전이와 원본 k6 요약 대조 | Phase 2 완료 |
+| `phase3-cache` | 태그 `cache`(실제 MySQL로 동일 키 로딩·실패 재로딩·다른 키·우회 SQL 수, 만료 실험 불변식)와 `cache-evidence`(`docs/experiments/phase3/`의 Hot Key OFF↔ON 3회씩·만료 기록과 원본 k6 요약 대조) | Phase 3 |
 
 공용 실행기 `scripts/verification/app-test-lib.sh`는 JDK 21·Docker를 확인하고 `cleanTest test -P{include,exclude}Tags=…`를 실행한 뒤 JUnit XML을 하네스에 넘긴다.
 
@@ -64,6 +66,16 @@ JUnit Jupiter 6.0.3(Boot BOM), AssertJ, Spring Boot Test, Testcontainers 2.0.5 M
 | 성능 증거 | `Phase1BaselineEvidenceTest`(태그 `baseline`) |
 
 서킷·Bulkhead·HALF_OPEN과 장애 비교군은 Phase 2 범위다. Phase 1 실패 회귀 확인: 판매 상태 CHECK 약화 → `integration` 실패, 재확인 조회의 캐시 경유 → 2건 실패, `INACTIVE` 재확인 허용 → 3건 실패.
+
+## Phase 3 테스트
+
+| 계층 | 테스트 |
+|---|---|
+| Cache Integration | `StayCacheLoadingIntegrationTest`(태그 `integration`·`cache`): 제어 ticker 만료 뒤 같은 키 30건 → 로더·SQL 1, `getIfPresent → put` 비교군 → 중복, 실패 30건은 값 없음·대기자 순차 재시도 후 다음 요청 재로딩, 미존재·비활성 매번 재조회, 다른 키 4개 독립·동시 로딩, 재확인 우회 SQL·통계 불변, 만료 전 낡은 상세 값 |
+| Cache Experiment | `CacheExpirationExperimentTest`(태그 `integration`·`cache`): 원자적 ↔ 중복 로딩 20회 교차, 실패 계열 3회 + 복구 1회. `-PexperimentOut=<파일>`이면 회차 기록 작성 |
+| 성능 증거 | `Phase3CacheEvidenceTest`(태그 `cache-evidence`) |
+
+SQL 수는 서버 전역 `Com_select` 증분으로 센다. 측정 전 애플리케이션 풀이 최대 연결 수를 채울 때까지 기다리고(드라이버 초기화 SELECT 배제), 시작값은 100ms 간격 두 번의 값이 같을 때 잡는다(다른 캐시된 테스트 컨텍스트의 백그라운드 SELECT 배제). Phase 3 게이트 첫 실행에서 `integration`이 한 번 실패했고 12회 재실행에서 재현되지 않아 원인 후보인 이 경로를 보강했다. `performance_schema` 문장 digest 요약은 같은 문장 30건 동시 실행에서 1–3건 적게 집계돼(15회 중 7회) 쓰지 않는다.
 
 ## 회귀 범위
 

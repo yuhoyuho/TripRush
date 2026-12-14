@@ -1,0 +1,107 @@
+{
+  "run": "hotkey-off-r1",
+  "group": "off",
+  "rep": 1,
+  "config": {
+    "profile": "cg4",
+    "detail_cache": "OFF",
+    "cache_metrics": false
+  },
+  "rate": 110,
+  "warmup_seconds": 60,
+  "measure_seconds": 180,
+  "hot_id": 1,
+  "hot_share": 0.95,
+  "host": {
+    "before": {
+      "power": "AC",
+      "low_power_mode": "0",
+      "loadavg_1m": 5.32,
+      "at": 1797259246.8,
+      "waited_s": 0
+    },
+    "after": {
+      "power": "AC",
+      "low_power_mode": "0",
+      "loadavg_1m": 3.84,
+      "at": 1797259492.2
+    }
+  },
+  "started_at": "2026-12-14T14:40:51+00:00",
+  "k6_exit": 0,
+  "k6_stderr_tail": "",
+  "valid": true,
+  "reasons": [],
+  "k6": {
+    "requests": 19801,
+    "iterations": 19801,
+    "achieved_rate": 110.01,
+    "dropped": 0,
+    "failed_rate": 0,
+    "checks_rate": 1,
+    "partial_rate": 0,
+    "p50_ms": 54.552,
+    "p90_ms": 56.54,
+    "p95_ms": 57.807,
+    "p99_ms": 101.553,
+    "max_ms": 207.741,
+    "hot_requests": 18811
+  },
+  "cache": {
+    "hits": 0,
+    "misses": 0,
+    "hit_rate": null,
+    "evictions": null,
+    "db_loads": {
+      "found": 19812
+    },
+    "db_loads_total": 19812,
+    "com_select": 39579,
+    "max_concurrent_loads_since_start": 7.0
+  },
+  "snapshot_offset_s": 60.0,
+  "saturation": {
+    "samples": 120,
+    "measure_samples": 90,
+    "supplier_pool_leased_peak": 7.0,
+    "supplier_pool_pending_share": 0.0,
+    "tomcat_busy_peak": 8.0,
+    "tomcat_busy_median": 7.0,
+    "hikari_pending_share": 0.0,
+    "process_cpu_mean": 0.091,
+    "jvm_live_threads_peak": 47.0,
+    "bulkhead_min_available": 5.0
+  },
+  "drain": {
+    "idle": true,
+    "seconds_after_k6": 0.23,
+    "state": {
+      "hikari_active": 0.0,
+      "hikari_pending": 0.0,
+      "supplier_pool_leased": 0.0,
+      "supplier_pool_pending": 0.0,
+      "supplier_pool_max": 50.0,
+      "tomcat_busy": 1.0,
+      "tomcat_max": 200.0,
+      "process_cpu": 0.0,
+      "jvm_live_threads": 49.0,
+      "circuit_offers": 0.0,
+      "bulkhead_available": 12.0,
+      "bulkhead_max": 12.0,
+      "attempts_total": 26379.0,
+      "rejections_total": 23.0
+    }
+  },
+  "counters_delta": {
+    "loads": {
+      "found": 19812.0
+    },
+    "cache_gets": {},
+    "server_detail_requests": 19819.0,
+    "com_select": 39579,
+    "max_concurrent_loads_since_start": 7.0
+  },
+  "summary_file": "hotkey/hotkey-off-r1-summary.json",
+  "summary_sha256": "4b5716782229826e51d4579882fd86114bbc1abda94726a473b1f4592f9b8631",
+  "samples_file": "hotkey/hotkey-off-r1-samples.json"
+}

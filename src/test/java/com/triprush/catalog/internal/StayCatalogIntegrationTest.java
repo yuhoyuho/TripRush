@@ -63,7 +63,7 @@ class StayCatalogIntegrationTest {
     }
 
     double loads() {
-        return registry.get("triprush.catalog.stay.loads").counter().count();
+        return registry.get(StayCatalogService.LOADS).counters().stream().mapToDouble(c -> c.count()).sum();
     }
 
     @Test

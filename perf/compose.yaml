@@ -38,7 +38,8 @@ services:
       TRIPRUSH_SUPPLIER_BASE_URL: http://wiremock:8080
       TRIPRUSH_SUPPLIER_MAPPING_LOCATION: file:/opt/triprush/stay-mappings.csv
       # Comparison group 1 (9.3): cache OFF, safe HTTP profile, sequential, common experiment deadline (5s/4s).
-      TRIPRUSH_CATALOG_CACHE_ENABLED: "false"
+      # Phase 3 (perf/cache.py) switches only the detail cache for the Caffeine OFF <-> ON comparison.
+      TRIPRUSH_CATALOG_CACHE_ENABLED: ${TRIPRUSH_PERF_CACHE_ENABLED:-false}
       # Phase 2 (perf/resilience.py) selects comparison groups 2-4 (profiles cg2..cg4) and the overall-deadline
       # variant; unset values keep the Phase 1 group-1 configuration.
       SPRING_PROFILES_ACTIVE: ${TRIPRUSH_PERF_PROFILE:-}

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# phase3-cache gate (PROJECT_PLAN 7, 9.2-9.3, 11 Phase 3): tests tagged cache run against MySQL (Testcontainers) and
+# count the SELECTs the server executed (same-key loading, reload after failure, independent keys, re-check bypass,
+# controlled-expiry atomic vs getIfPresent-put); tests tagged cache-evidence check docs/experiments/phase3 (hot-key
+# cache OFF/ON runs from perf/cache.py against the raw k6 summaries, and the expiration record).
+set -euo pipefail
+source "$(dirname "$0")/app-test-lib.sh"
+run_app_tests phase3-cache yes -PincludeTags=cache,cache-evidence

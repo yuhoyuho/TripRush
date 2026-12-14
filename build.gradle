@@ -64,6 +64,10 @@ tasks.named('test') {
         }
     }
     systemProperty 'triprush.mysql.image', 'mysql:8.4.13'
+    // Phase 3 cache expiration experiment: -PexperimentOut=<file> also writes its per-round record.
+    if (project.hasProperty('experimentOut')) {
+        systemProperty 'triprush.experiment.out', file(project.property('experimentOut')).absolutePath
+    }
     // A non-UTC JVM zone proves the UTC storage semantics of PROJECT_PLAN 4.3.
     systemProperty 'user.timezone', 'Asia/Seoul'
     testLogging { events 'failed'; exceptionFormat 'full' }

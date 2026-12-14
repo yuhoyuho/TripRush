@@ -1,0 +1,147 @@
+{
+  "experiment": "phase3-hotkey",
+  "rate": 110,
+  "warmup_seconds": 60,
+  "measure_seconds": 180,
+  "hot_id": 1,
+  "hot_share": 0.95,
+  "resilience_profile": "cg4",
+  "execution": "sequential",
+  "note": "Per-run values in rep order; p95 is never averaged. Cache and SQL deltas run from the measure start snapshot to k6 exit.",
+  "environment": "environment.json",
+  "seed_manifest": "seed-manifest.json",
+  "runs": 6,
+  "valid_runs": 6,
+  "cells": {
+    "off": {
+      "runs": [
+        "hotkey-off-r1",
+        "hotkey-off-r2",
+        "hotkey-off-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        54.552,
+        54.611,
+        54.511
+      ],
+      "p95_ms": [
+        57.807,
+        57.741,
+        58.17
+      ],
+      "p99_ms": [
+        101.553,
+        101.979,
+        102.353
+      ],
+      "p95_ms_median_valid": 57.807,
+      "p99_ms_median_valid": 101.979,
+      "requests": [
+        19801,
+        19801,
+        19801
+      ],
+      "hit_rate": [
+        null,
+        null,
+        null
+      ],
+      "db_loads": [
+        19812,
+        19806,
+        19809
+      ],
+      "com_select": [
+        39579,
+        39579,
+        39569
+      ],
+      "evictions": [
+        null,
+        null,
+        null
+      ],
+      "max_concurrent_loads_since_start": [
+        7.0,
+        12.0,
+        17.0
+      ],
+      "partial_rate": [
+        0,
+        0,
+        0.0006565324983586687
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "on": {
+      "runs": [
+        "hotkey-on-r1",
+        "hotkey-on-r2",
+        "hotkey-on-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        54.181,
+        54.255,
+        54.031
+      ],
+      "p95_ms": [
+        57.252,
+        57.131,
+        57.870149999999995
+      ],
+      "p99_ms": [
+        102.481,
+        101.542,
+        102.29523999999999
+      ],
+      "p95_ms_median_valid": 57.252,
+      "p99_ms_median_valid": 102.29523999999999,
+      "requests": [
+        19801,
+        19801,
+        19800
+      ],
+      "hit_rate": [
+        0.9666,
+        0.9666,
+        0.9666
+      ],
+      "db_loads": [
+        661,
+        661,
+        661
+      ],
+      "com_select": [
+        20448,
+        20449,
+        20449
+      ],
+      "evictions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_concurrent_loads_since_start": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "partial_rate": [
+        0.00040401999898995,
+        0,
+        0.0006060606060606061
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    }
+  }
+}

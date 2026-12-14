@@ -2,4 +2,4 @@
 # unit gate (TEST_STRATEGY): Domain/Application/Architecture tests without containers (everything not tagged integration or baseline).
 set -euo pipefail
 source "$(dirname "$0")/app-test-lib.sh"
-run_app_tests unit no -PexcludeTags=integration,baseline,resilience-evidence
+run_app_tests unit no -PexcludeTags=integration,baseline,resilience-evidence,cache-evidence
