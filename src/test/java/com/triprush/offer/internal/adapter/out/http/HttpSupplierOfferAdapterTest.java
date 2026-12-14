@@ -28,6 +28,7 @@ import java.net.ServerSocket;
 import java.net.URI;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.LongSupplier;
@@ -233,12 +234,50 @@ class HttpSupplierOfferAdapterTest {
         long end = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(120);
         long start = System.nanoTime();
         assertThat(adapter.offers(QUERY, () -> Math.max(0, end - System.nanoTime())))
-                .isEqualTo(new OffersReply.Failed(FailureKind.BUDGET_EXHAUSTED));
+                .isEqualTo(new OffersReply.Failed(FailureKind.DEADLINE_CUT));
         assertThat(TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start)).isBetween(100L, 250L);
         assertThat(attempts("offers", "deadline_cut")).isEqualTo(1);
         assertThat(attempts("offers", "timeout")).isZero();
         wiremock.verify(1, getRequestedFor(urlPathEqualTo(OFFERS_PATH)));
         assertThat(http.poolStats().getLeased()).isZero();
+    }
+
+    /** Rebuilds the client and adapter with other limits (the setUp pair is closed first). */
+    void useProfile(SupplierHttpProfile profile) throws IOException {
+        http.close();
+        http = SupplierHttpClient.create(profile, registry);
+        adapter = new HttpSupplierOfferAdapter(http, URI.create(wiremock.baseUrl()), registry);
+    }
+
+    @Test
+    void configuredLeaseTimeoutStaysAPoolTimeoutWhenOnlyTheResponseLimitWasShortened() throws Exception {
+        // Lease 100ms, response 300ms, one connection. With 200ms left only the response limit is shortened; the
+        // second call waits for the held connection and the configured 100ms lease fires: a pool fault, not a cut.
+        useProfile(new SupplierHttpProfile(100, 200, 300, 1, 1));
+        serveOffers(json(200, fixture("valid/offers-available.json")).withFixedDelay(250));
+        CompletableFuture<OffersReply> holder = CompletableFuture.supplyAsync(() -> adapter.offers(QUERY, PLENTY));
+        long waitUntil = System.nanoTime() + TimeUnit.SECONDS.toNanos(2);
+        while (http.poolStats().getLeased() == 0 && System.nanoTime() < waitUntil) {
+            Thread.onSpinWait();
+        }
+        assertThat(http.poolStats().getLeased()).isEqualTo(1);
+        assertThat(adapter.offers(QUERY, () -> TimeUnit.MILLISECONDS.toNanos(200)))
+                .isEqualTo(new OffersReply.Failed(FailureKind.POOL_TIMEOUT));
+        assertThat(attempts("offers", "pool_timeout")).isEqualTo(1);
+        assertThat(attempts("offers", "deadline_cut")).isZero();
+        holder.get(2, TimeUnit.SECONDS);
+    }
+
+    @Test
+    void configuredResponseTimeoutStaysATimeoutWhenOnlyTheLeaseLimitWasShortened() throws IOException {
+        // Lease 500ms, response 100ms. With 300ms left only the lease limit is shortened; the supplier is silent
+        // past the configured 100ms response limit: a supplier timeout, not a cut.
+        useProfile(new SupplierHttpProfile(500, 200, 100, 4, 4));
+        serveOffers(json(200, fixture("valid/offers-available.json")).withFixedDelay(800));
+        assertThat(adapter.offers(QUERY, () -> TimeUnit.MILLISECONDS.toNanos(300)))
+                .isEqualTo(new OffersReply.Failed(FailureKind.TIMEOUT));
+        assertThat(attempts("offers", "timeout")).isEqualTo(1);
+        assertThat(attempts("offers", "deadline_cut")).isZero();
     }
 
     @Test

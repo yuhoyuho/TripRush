@@ -174,7 +174,7 @@ public final class HttpSupplierOfferAdapter implements SupplierOfferPort {
             response = http.client().executeOpen(null, request, null);
         } catch (IOException e) {
             if (cutByBudget(budget, e)) {
-                return record(operation, "deadline_cut", new Outcome<>(null, FailureKind.BUDGET_EXHAUSTED));
+                return record(operation, "deadline_cut", new Outcome<>(null, FailureKind.DEADLINE_CUT));
             }
             return record(operation, classify(e), new Outcome<>(null, kind(e)));
         }
@@ -204,7 +204,7 @@ public final class HttpSupplierOfferAdapter implements SupplierOfferPort {
             request.cancel();
             IOException cause = (IOException) e.getCause();
             if (cutByBudget(budget, cause)) {
-                outcome = new Outcome<>(null, FailureKind.BUDGET_EXHAUSTED);
+                outcome = new Outcome<>(null, FailureKind.DEADLINE_CUT);
                 result = "deadline_cut";
             } else {
                 outcome = new Outcome<>(null, kind(cause));

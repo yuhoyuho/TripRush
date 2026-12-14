@@ -135,8 +135,9 @@ public final class ResilientSupplierOfferPort implements SupplierOfferPort {
 
     private static Verdict verdict(FailureKind kind) {
         return switch (kind) {
-            // Nothing was sent, or our deadline cut the exchange: the breaker permit goes back without a sample.
-            case BUDGET_EXHAUSTED -> Verdict.IGNORED;
+            // Nothing was sent, or our deadline cut the exchange: the breaker permit goes back without a sample
+            // (a cut that outlasted the slow-call threshold is turned into a slow sample in guard()).
+            case BUDGET_EXHAUSTED, DEADLINE_CUT -> Verdict.IGNORED;
             // The supplier answered validly; only the request deadline dropped it.
             case LATE_RESULT -> Verdict.SUCCESS;
             // Rejections from an inner guard cannot happen here, but must never count against the supplier.
@@ -170,10 +171,12 @@ public final class ResilientSupplierOfferPort implements SupplierOfferPort {
             }
             long elapsed = nanoTime.getAsLong() - start;
             Verdict decided = verdict.apply(reply);
-            if (decided == Verdict.IGNORED && isBudgetCut(reply)
-                    && elapsed >= breaker.getCircuitBreakerConfig().getSlowCallDurationThreshold().toNanos()) {
-                // A deadline-cut exchange that already outlasted the slow-call threshold proves the supplier is at
-                // least slow: record a slow sample (never a failure), so cut budgets cannot keep the circuit closed.
+            if (decided == Verdict.IGNORED && isDeadlineCut(reply)
+                    && elapsed > breaker.getCircuitBreakerConfig().getSlowCallDurationThreshold().toNanos()) {
+                // A sent exchange that the deadline cut after it outlasted the slow-call threshold proves the supplier
+                // is at least slow: record a slow sample (never a failure), so cut budgets cannot keep the circuit
+                // closed. "Outlasted" is strict, matching Resilience4j's own slow test (duration > threshold); an
+                // unsent BUDGET_EXHAUSTED is never a sample, however long the caller was delayed.
                 decided = Verdict.SUCCESS;
             }
             switch (decided) {
@@ -189,10 +192,10 @@ public final class ResilientSupplierOfferPort implements SupplierOfferPort {
         }
     }
 
-    private static boolean isBudgetCut(Object reply) {
+    private static boolean isDeadlineCut(Object reply) {
         return switch (reply) {
-            case OffersReply.Failed failed -> failed.kind() == FailureKind.BUDGET_EXHAUSTED;
-            case RecheckReply.Failed failed -> failed.kind() == FailureKind.BUDGET_EXHAUSTED;
+            case OffersReply.Failed failed -> failed.kind() == FailureKind.DEADLINE_CUT;
+            case RecheckReply.Failed failed -> failed.kind() == FailureKind.DEADLINE_CUT;
             default -> false;
         };
     }

@@ -283,29 +283,44 @@ class ResilientSupplierOfferPortTest {
     }
 
     /**
-     * A deadline-cut exchange (BUDGET_EXHAUSTED after I/O) is excluded only while it stayed under the slow-call
-     * threshold (400ms); past it, it is a slow sample, so a slow supplier behind cut budgets still opens the circuit.
+     * A sent exchange cut by the deadline (DEADLINE_CUT) is excluded while it lasted at most the slow-call threshold
+     * (400ms; Resilience4j counts slow only when strictly above it); past it, it is a slow sample, so a slow supplier
+     * behind cut budgets still opens the circuit.
      */
     @Test
     void deadlineCutPastTheSlowThresholdIsASlowSampleSoTheCircuitStillOpens() {
-        port.offers = () -> {
-            nanos.addAndGet(TimeUnit.MILLISECONDS.toNanos(120));
-            return new OffersReply.Failed(FailureKind.BUDGET_EXHAUSTED);
-        };
+        replyAfter(120, FailureKind.DEADLINE_CUT);
+        guard.offers(QUERY, PLENTY);
+        replyAfter(400, FailureKind.DEADLINE_CUT);
         guard.offers(QUERY, PLENTY);
         assertThat(offers().getMetrics().getNumberOfBufferedCalls()).isZero();
 
-        port.offers = () -> {
-            nanos.addAndGet(TimeUnit.MILLISECONDS.toNanos(410));
-            return new OffersReply.Failed(FailureKind.BUDGET_EXHAUSTED);
-        };
+        replyAfter(401, FailureKind.DEADLINE_CUT);
         for (int i = 0; i < 10; i++) {
-            assertThat(guard.offers(QUERY, PLENTY)).isEqualTo(new OffersReply.Failed(FailureKind.BUDGET_EXHAUSTED));
+            assertThat(guard.offers(QUERY, PLENTY)).isEqualTo(new OffersReply.Failed(FailureKind.DEADLINE_CUT));
         }
         var metrics = offers().getMetrics();
         assertThat(metrics.getNumberOfFailedCalls()).isZero();
         assertThat(metrics.getNumberOfSlowSuccessfulCalls()).isEqualTo(10);
         assertThat(offers().getState()).isEqualTo(CircuitBreaker.State.OPEN);
+    }
+
+    /** Nothing was sent (BUDGET_EXHAUSTED): never a sample, however long the caller was delayed after the permit. */
+    @Test
+    void unsentBudgetExhaustionIsNeverASampleEvenAfterALongDelay() {
+        replyAfter(900, FailureKind.BUDGET_EXHAUSTED);
+        for (int i = 0; i < 10; i++) {
+            guard.offers(QUERY, PLENTY);
+        }
+        assertThat(offers().getMetrics().getNumberOfBufferedCalls()).isZero();
+        assertThat(offers().getState()).isEqualTo(CircuitBreaker.State.CLOSED);
+    }
+
+    void replyAfter(long millis, FailureKind kind) {
+        port.offers = () -> {
+            nanos.addAndGet(TimeUnit.MILLISECONDS.toNanos(millis));
+            return new OffersReply.Failed(kind);
+        };
     }
 
     @Test
