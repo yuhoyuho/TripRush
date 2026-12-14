@@ -28,7 +28,8 @@ import java.util.function.Supplier;
  * <li>A bulkhead rejection never enters the breaker, so HALF_OPEN trial permits and samples stay untouched.</li>
  * <li>An OPEN breaker never reaches the adapter; the bulkhead permit is released in {@code finally}.</li>
  * <li>The physical result is recorded exactly once: supplier failures as errors; normal, sold-out, rate-removed and
- * late-but-valid answers as successes (slow by duration); no-I/O budget exhaustion and the contractual
+ * late-but-valid answers as successes (slow by duration); budget exhaustion (no I/O, or a deadline-shortened client
+ * limit that expired before the slow-call threshold; past it, a slow success sample) and the contractual
  * INVALID_SELECTION as ignored outcomes, which return the breaker permit without a sample.</li>
  * <li>The bulkhead permit is returned exactly once at the call boundary.</li>
  * </ol>
@@ -134,7 +135,7 @@ public final class ResilientSupplierOfferPort implements SupplierOfferPort {
 
     private static Verdict verdict(FailureKind kind) {
         return switch (kind) {
-            // Nothing was sent: the breaker permit goes back without a sample.
+            // Nothing was sent, or our deadline cut the exchange: the breaker permit goes back without a sample.
             case BUDGET_EXHAUSTED -> Verdict.IGNORED;
             // The supplier answered validly; only the request deadline dropped it.
             case LATE_RESULT -> Verdict.SUCCESS;
@@ -168,7 +169,14 @@ public final class ResilientSupplierOfferPort implements SupplierOfferPort {
                 throw e;
             }
             long elapsed = nanoTime.getAsLong() - start;
-            switch (verdict.apply(reply)) {
+            Verdict decided = verdict.apply(reply);
+            if (decided == Verdict.IGNORED && isBudgetCut(reply)
+                    && elapsed >= breaker.getCircuitBreakerConfig().getSlowCallDurationThreshold().toNanos()) {
+                // A deadline-cut exchange that already outlasted the slow-call threshold proves the supplier is at
+                // least slow: record a slow sample (never a failure), so cut budgets cannot keep the circuit closed.
+                decided = Verdict.SUCCESS;
+            }
+            switch (decided) {
                 case SUCCESS -> breaker.onSuccess(elapsed, TimeUnit.NANOSECONDS);
                 case FAILURE -> breaker.onError(elapsed, TimeUnit.NANOSECONDS, new SupplierFailure(failureKind(reply)));
                 case IGNORED -> breaker.onError(elapsed, TimeUnit.NANOSECONDS, new ExcludedOutcome(operation));
@@ -179,6 +187,14 @@ public final class ResilientSupplierOfferPort implements SupplierOfferPort {
                 bulkhead.onComplete();
             }
         }
+    }
+
+    private static boolean isBudgetCut(Object reply) {
+        return switch (reply) {
+            case OffersReply.Failed failed -> failed.kind() == FailureKind.BUDGET_EXHAUSTED;
+            case RecheckReply.Failed failed -> failed.kind() == FailureKind.BUDGET_EXHAUSTED;
+            default -> false;
+        };
     }
 
     private static FailureKind failureKind(Object reply) {

@@ -9,3 +9,4 @@
 | [0003](0003-database-limits-and-error-mapping.md) | DB 시간 제한·UTC 왕복과 제약 오류 매핑 | Accepted | 2026-12-12 | mysql-jpa-flyway |
 | [0004](0004-resilience-composition-order.md) | Bulkhead → Circuit Breaker 조합과 표본 분류 | Accepted | 2026-12-12 | resilience-combination, request-deadline |
 | [0005](0005-metrics-binding-and-load-generation.md) | 자동·직접 계측 경계와 부하 생성 조건 | Accepted | 2026-12-12 | instrumentation, contract-fixture-cache |
+| [0006](0006-parallel-optional-areas.md) | 상세 선택 영역의 병렬 실행과 기본 순차 유지 | Accepted | 2026-12-15 | phase4-concurrency |

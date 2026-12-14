@@ -1,0 +1,176 @@
+{
+  "run": "latency-g5-r1",
+  "scenario": "latency",
+  "group": 5,
+  "group_name": "5. group 4 + parallel reviews/offers (bounded executors)",
+  "rep": 1,
+  "config": {
+    "profile": "cg4,cg5",
+    "execution": "parallel",
+    "review_delay": "0ms",
+    "detail_overall": "5s",
+    "detail_cache": "OFF"
+  },
+  "rate": 110,
+  "warmup_seconds": 60,
+  "measure_seconds": 180,
+  "host": {
+    "before": {
+      "power": "AC",
+      "low_power_mode": "0",
+      "loadavg_1m": 2.18,
+      "at": 1797267042.7,
+      "waited_s": 0
+    },
+    "after": {
+      "power": "AC",
+      "low_power_mode": "0",
+      "loadavg_1m": 2.13,
+      "at": 1797267286.8
+    }
+  },
+  "started_at": "2026-12-14T16:50:46+00:00",
+  "k6_exit": 0,
+  "k6_stderr_tail": "",
+  "valid": true,
+  "reasons": [],
+  "k6": {
+    "requests": 19801,
+    "iterations": 19801,
+    "achieved_rate": 110.01,
+    "dropped": 0,
+    "failed_rate": 0,
+    "checks_rate": 1,
+    "partial_rate": 1,
+    "p50_ms": 3.038,
+    "p90_ms": 3.778,
+    "p95_ms": 3.998,
+    "p99_ms": 5.949,
+    "max_ms": 779.281,
+    "offers_available": 0,
+    "offers_sold_out": 0,
+    "offers_unknown": 19801,
+    "reviews_unavailable": 0,
+    "status_200": 19801,
+    "status_503_stay": 0,
+    "status_other": 0
+  },
+  "saturation": {
+    "samples": 120,
+    "measure_samples": 90,
+    "supplier_pool_leased_peak": 9.0,
+    "supplier_pool_pending_share": 0.0,
+    "tomcat_busy_peak": 25.0,
+    "tomcat_busy_median": 1.0,
+    "hikari_pending_share": 0.0,
+    "process_cpu_mean": 0.087,
+    "jvm_live_threads_peak": 89.0,
+    "bulkhead_min_available": 0.0,
+    "executor_review_active_peak": 1.0,
+    "executor_review_queued_peak": 0.0,
+    "executor_supplier_active_peak": 12.0,
+    "executor_supplier_queued_peak": 12.0
+  },
+  "fault_events": [
+    {
+      "offset_s": 60,
+      "action": "latency",
+      "at": 1797267106.33,
+      "lag_ms": 5.6,
+      "offset_actual_s": 60.01
+    }
+  ],
+  "circuit_offers_timeline": [
+    {
+      "offset_s": -0.0,
+      "state": "CLOSED"
+    },
+    {
+      "offset_s": 62.5,
+      "state": "OPEN"
+    },
+    {
+      "offset_s": 123.0,
+      "state": "HALF_OPEN"
+    },
+    {
+      "offset_s": 125.0,
+      "state": "OPEN"
+    },
+    {
+      "offset_s": 175.4,
+      "state": "HALF_OPEN"
+    },
+    {
+      "offset_s": 177.4,
+      "state": "OPEN"
+    },
+    {
+      "offset_s": 237.9,
+      "state": "HALF_OPEN"
+    },
+    {
+      "offset_s": 239.9,
+      "state": "OPEN"
+    }
+  ],
+  "circuit_offers_at_measure_start": 0.0,
+  "snapshot_offset_s": 60.01,
+  "drain": {
+    "idle": true,
+    "seconds_after_k6": 0.02,
+    "state": {
+      "hikari_active": 0.0,
+      "hikari_pending": 0.0,
+      "supplier_pool_leased": 0.0,
+      "supplier_pool_pending": 0.0,
+      "supplier_pool_max": 50.0,
+      "tomcat_busy": 1.0,
+      "tomcat_max": 200.0,
+      "process_cpu": 0.0,
+      "jvm_live_threads": 101.0,
+      "circuit_offers": 1.0,
+      "bulkhead_available": 12.0,
+      "bulkhead_max": 12.0,
+      "attempts_total": 6661.0,
+      "rejections_total": 19711.0,
+      "executor_review_active": 0.0,
+      "executor_review_queued": 0.0,
+      "executor_supplier_active": 0.0,
+      "executor_supplier_queued": 0.0
+    }
+  },
+  "counters_delta": {
+    "attempts": {
+      "offers|success": 8.0,
+      "offers|timeout": 72.0
+    },
+    "rejections": {
+      "offers|circuit_open": 19711.0
+    },
+    "transitions": {
+      "offers|CLOSED|OPEN": 1.0,
+      "offers|HALF_OPEN|OPEN": 17.0,
+      "offers|OPEN|HALF_OPEN": 17.0
+    },
+    "lookups": {
+      "review|adopted": 19811.0,
+      "supplier|adopted": 19792.0,
+      "supplier|rejected": 27.0
+    },
+    "server_detail_requests": 19817.0,
+    "queue_wait": {
+      "review": {
+        "tasks": 19810,
+        "mean_ms": 0.052
+      },
+      "supplier": {
+        "tasks": 19783,
+        "mean_ms": 0.265
+      }
+    }
+  },
+  "summary_file": "runs/latency-g5-r1-summary.json",
+  "summary_sha256": "45be5490811d53afe7636904448513d84bd0e89c4657815186d332d9060e4470",
+  "samples_file": "runs/latency-g5-r1-samples.json"
+}

@@ -45,6 +45,8 @@ services:
       SPRING_PROFILES_ACTIVE: ${TRIPRUSH_PERF_PROFILE:-}
       TRIPRUSH_DEADLINE_DETAIL_OVERALL: ${TRIPRUSH_PERF_DETAIL_OVERALL:-5s}
       TRIPRUSH_DEADLINE_PRICE_CHECK_OVERALL: ${TRIPRUSH_PERF_PRICE_CHECK_OVERALL:-5s}
+      # Phase 4 (perf/concurrency.py): experiment-only review latency for the delayed Parallel Query Test.
+      TRIPRUSH_EXPERIMENT_REVIEW_DELAY: ${TRIPRUSH_PERF_REVIEW_DELAY:-0ms}
     volumes:
       - ../build/perf/app.jar:/opt/triprush/app.jar:ro
       - ../build/perf/stay-mappings.csv:/opt/triprush/stay-mappings.csv:ro

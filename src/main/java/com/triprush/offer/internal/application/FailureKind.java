@@ -3,7 +3,9 @@ package com.triprush.offer.internal.application;
 /**
  * Why a supplier call produced no usable answer.
  * <ul>
- * <li>BUDGET_EXHAUSTED: the deadline passed before any I/O; nothing was sent.</li>
+ * <li>BUDGET_EXHAUSTED: the deadline passed before any I/O (nothing was sent), or a lease/response limit that the
+ * remaining budget had shortened below its configured value expired (the deadline cut the exchange; the supplier
+ * was not proven faulty within its own limits).</li>
  * <li>LATE_RESULT: a physical attempt returned a valid answer after the deadline; the answer is dropped, but the
  * supplier itself behaved (the circuit records it as a success, possibly slow).</li>
  * <li>CIRCUIT_OPEN, BULKHEAD_FULL: rejected by the resilience guard; nothing was sent and no circuit sample exists.</li>

@@ -217,9 +217,45 @@ class HttpSupplierOfferAdapterTest {
     }
 
     @Test
+    void budgetBelowOneMillisecondMakesNoRequest() {
+        // A 0ms client timeout would mean "infinite"; a sub-millisecond budget therefore starts nothing.
+        serveOffers(json(200, new byte[0]));
+        assertThat(adapter.offers(QUERY, () -> TimeUnit.MICROSECONDS.toNanos(500)))
+                .isEqualTo(new OffersReply.Failed(FailureKind.BUDGET_EXHAUSTED));
+        wiremock.verify(0, getRequestedFor(urlPathEqualTo(OFFERS_PATH)));
+    }
+
+    @Test
+    void remainingBudgetBoundsAnInFlightExchangeBelowTheConfiguredLimit() throws IOException {
+        // Configured response limit 300ms; the stage has 120ms left. The exchange ends near 120ms, is counted as a
+        // deadline cut (not a supplier timeout) and the connection goes back to the pool.
+        serveOffers(json(200, fixture("valid/offers-available.json")).withFixedDelay(800));
+        long end = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(120);
+        long start = System.nanoTime();
+        assertThat(adapter.offers(QUERY, () -> Math.max(0, end - System.nanoTime())))
+                .isEqualTo(new OffersReply.Failed(FailureKind.BUDGET_EXHAUSTED));
+        assertThat(TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start)).isBetween(100L, 250L);
+        assertThat(attempts("offers", "deadline_cut")).isEqualTo(1);
+        assertThat(attempts("offers", "timeout")).isZero();
+        wiremock.verify(1, getRequestedFor(urlPathEqualTo(OFFERS_PATH)));
+        assertThat(http.poolStats().getLeased()).isZero();
+    }
+
+    @Test
+    void budgetAboveTheConfiguredLimitKeepsTheSupplierTimeout() throws IOException {
+        serveOffers(json(200, fixture("valid/offers-available.json")).withFixedDelay(800));
+        assertThat(adapter.offers(QUERY, () -> TimeUnit.MILLISECONDS.toNanos(2_000)))
+                .isEqualTo(new OffersReply.Failed(FailureKind.TIMEOUT));
+        assertThat(attempts("offers", "timeout")).isEqualTo(1);
+        assertThat(attempts("offers", "deadline_cut")).isZero();
+    }
+
+    @Test
     void budgetExhaustedDuringTheCallDropsTheResult() throws IOException {
-        serveOffers(json(200, fixture("valid/offers-available.json")).withFixedDelay(100));
-        long end = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(50);
+        // Body chunks arrive every ~40ms (each read within the 80ms inactivity limit) but the whole body takes ~200ms,
+        // so the valid answer is complete only after the stage end: LATE_RESULT, not a timeout.
+        serveOffers(json(200, fixture("valid/offers-available.json")).withChunkedDribbleDelay(5, 200));
+        long end = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(80);
         AtomicLong reads = new AtomicLong();
         LongSupplier remaining = () -> {
             reads.incrementAndGet();

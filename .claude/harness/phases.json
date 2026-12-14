@@ -16,7 +16,8 @@
     "critical": {"script": "scripts/verification/critical", "reference": "PROJECT_PLAN 10절 핵심 회귀(태그 critical)", "requires": ["JDK 21", "Docker"]},
     "phase1-baseline": {"script": "scripts/verification/phase1-baseline", "reference": "PROJECT_PLAN 9.1-9.2, 11 Phase 1; docs/experiments/phase1/", "requires": ["JDK 21"]},
     "phase2-resilience": {"script": "scripts/verification/phase2-resilience", "reference": "PROJECT_PLAN 9.2-9.3, 11 Phase 2; docs/experiments/phase2/", "requires": ["JDK 21"]},
-    "phase3-cache": {"script": "scripts/verification/phase3-cache", "reference": "PROJECT_PLAN 7, 9.2-9.3, 11 Phase 3; docs/experiments/phase3/", "requires": ["JDK 21", "Docker"]}
+    "phase3-cache": {"script": "scripts/verification/phase3-cache", "reference": "PROJECT_PLAN 7, 9.2-9.3, 11 Phase 3; docs/experiments/phase3/", "requires": ["JDK 21", "Docker"]},
+    "phase4-concurrency": {"script": "scripts/verification/phase4-concurrency", "reference": "PROJECT_PLAN 8, 9.2-9.3, 10, 11 Phase 4; docs/experiments/phase4/", "requires": ["JDK 21", "Docker"]}
   },
   "runtime_cases": [
     "docs",

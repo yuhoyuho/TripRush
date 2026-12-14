@@ -282,6 +282,32 @@ class ResilientSupplierOfferPortTest {
         assertThat(metrics.getNumberOfFailedCalls()).isEqualTo(6);
     }
 
+    /**
+     * A deadline-cut exchange (BUDGET_EXHAUSTED after I/O) is excluded only while it stayed under the slow-call
+     * threshold (400ms); past it, it is a slow sample, so a slow supplier behind cut budgets still opens the circuit.
+     */
+    @Test
+    void deadlineCutPastTheSlowThresholdIsASlowSampleSoTheCircuitStillOpens() {
+        port.offers = () -> {
+            nanos.addAndGet(TimeUnit.MILLISECONDS.toNanos(120));
+            return new OffersReply.Failed(FailureKind.BUDGET_EXHAUSTED);
+        };
+        guard.offers(QUERY, PLENTY);
+        assertThat(offers().getMetrics().getNumberOfBufferedCalls()).isZero();
+
+        port.offers = () -> {
+            nanos.addAndGet(TimeUnit.MILLISECONDS.toNanos(410));
+            return new OffersReply.Failed(FailureKind.BUDGET_EXHAUSTED);
+        };
+        for (int i = 0; i < 10; i++) {
+            assertThat(guard.offers(QUERY, PLENTY)).isEqualTo(new OffersReply.Failed(FailureKind.BUDGET_EXHAUSTED));
+        }
+        var metrics = offers().getMetrics();
+        assertThat(metrics.getNumberOfFailedCalls()).isZero();
+        assertThat(metrics.getNumberOfSlowSuccessfulCalls()).isEqualTo(10);
+        assertThat(offers().getState()).isEqualTo(CircuitBreaker.State.OPEN);
+    }
+
     @Test
     void lateValidAnswerIsASlowSuccessNotAFailure() {
         port.offers = () -> {

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# phase4-concurrency gate (PROJECT_PLAN 8, 9.2 Parallel Query Test, 9.3 groups 4 <-> 5, 10 Concurrency, 11 Phase 4):
+# tests tagged concurrency check the parallel detail composition with real threads (overlap, partial failure,
+# per-area deadlines, discarded late results, queue rejection, expired queued work without I/O, MDC propagation) and,
+# against MySQL (Testcontainers) and WireMock, the unchanged API contract plus the return of HTTP connections,
+# bulkhead permits, executor threads and DB connections after an in-flight call cut at its stage end; tests tagged
+# concurrency-evidence check docs/experiments/phase4 (perf/concurrency.py runs against the raw k6 summaries).
+set -euo pipefail
+source "$(dirname "$0")/app-test-lib.sh"
+run_app_tests phase4-concurrency yes -PincludeTags=concurrency,concurrency-evidence

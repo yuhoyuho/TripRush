@@ -15,6 +15,7 @@ import java.net.ConnectException;
 import java.net.SocketTimeoutException;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.TimeUnit;
 import java.util.function.LongSupplier;
 import org.apache.hc.client5.http.ConnectTimeoutException;
 import org.apache.hc.client5.http.classic.methods.HttpGet;
@@ -32,7 +33,8 @@ import tools.jackson.databind.node.ObjectNode;
 /**
  * Supplier HTTP adapter (PROJECT_PLAN 5.4, ADR-0002). One physical attempt per call, counted by
  * {@code triprush.supplier.http.attempts{operation,result}}. The budget is checked right before I/O (no attempt when
- * exhausted) and again after validation (result dropped when the stage deadline passed meanwhile).
+ * under 1ms), bounds the lease and response timeouts of the exchange, and is checked again after validation (result
+ * dropped when the stage deadline passed meanwhile).
  */
 public final class HttpSupplierOfferAdapter implements SupplierOfferPort {
     private static final JsonMapper JSON = JsonMapper.builder().build();
@@ -160,13 +162,20 @@ public final class HttpSupplierOfferAdapter implements SupplierOfferPort {
 
     private <T> Outcome<T> execute(String operation, HttpUriRequestBase request, LongSupplier remainingNanos,
             Reader<T> reader) {
-        if (remainingNanos.getAsLong() <= 0) {
+        long remainingMillis = TimeUnit.NANOSECONDS.toMillis(remainingNanos.getAsLong());
+        if (remainingMillis < 1) {
+            // Below the smallest positive client limit: a 0ms timeout would mean "infinite", so nothing is sent.
             return new Outcome<>(null, FailureKind.BUDGET_EXHAUSTED);
         }
+        // In-flight limit (PROJECT_PLAN 8): the exchange cannot outlive the stage, also when the caller stopped waiting.
+        SupplierHttpClient.Budget budget = http.applyBudget(request, remainingMillis);
         ClassicHttpResponse response;
         try {
             response = http.client().executeOpen(null, request, null);
         } catch (IOException e) {
+            if (cutByBudget(budget, e)) {
+                return record(operation, "deadline_cut", new Outcome<>(null, FailureKind.BUDGET_EXHAUSTED));
+            }
             return record(operation, classify(e), new Outcome<>(null, kind(e)));
         }
         // The classification is decided before cleanup; closing a cancelled exchange may throw and is ignored.
@@ -194,8 +203,13 @@ public final class HttpSupplierOfferAdapter implements SupplierOfferPort {
         } catch (BodyReadFailure e) {
             request.cancel();
             IOException cause = (IOException) e.getCause();
-            outcome = new Outcome<>(null, kind(cause));
-            result = classify(cause);
+            if (cutByBudget(budget, cause)) {
+                outcome = new Outcome<>(null, FailureKind.BUDGET_EXHAUSTED);
+                result = "deadline_cut";
+            } else {
+                outcome = new Outcome<>(null, kind(cause));
+                result = classify(cause);
+            }
         } finally {
             try {
                 response.close();
@@ -214,6 +228,20 @@ public final class HttpSupplierOfferAdapter implements SupplierOfferPort {
                 .register(registry)
                 .increment();
         return outcome;
+    }
+
+    /**
+     * The request deadline, not the supplier, ended the exchange: the limit that expired is one the remaining budget
+     * had shortened (lease → pool timeout, response → read timeout). Counted as {@code deadline_cut}. The resilience
+     * guard still records a slow-call sample when the exchange lasted past the slow-call threshold, so a slow supplier
+     * cannot hide behind cut budgets (RESILIENCE_POLICY 허가 후 예산 소진).
+     */
+    private static boolean cutByBudget(SupplierHttpClient.Budget budget, IOException e) {
+        return switch (kind(e)) {
+            case POOL_TIMEOUT -> budget.leaseShortened();
+            case TIMEOUT -> budget.responseShortened();
+            default -> false;
+        };
     }
 
     private static FailureKind kind(IOException e) {

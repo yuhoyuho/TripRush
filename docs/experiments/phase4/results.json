@@ -1,0 +1,890 @@
+{
+  "experiment": "phase4-concurrency",
+  "rate": 110,
+  "warmup_seconds": 60,
+  "measure_seconds": 180,
+  "groups": {
+    "4": "4. timeout + circuit breaker + bulkhead, sequential",
+    "5": "5. group 4 + parallel reviews/offers (bounded executors)"
+  },
+  "resilience_profile": "cg4",
+  "detail_cache": "OFF",
+  "review_delay": {
+    "normal": "0ms",
+    "review-delay": "100ms",
+    "latency": "0ms"
+  },
+  "note": "Per-run values in rep order; p95 is never averaged. Counter deltas run from the measure-start snapshot to k6 exit.",
+  "environment": "environment.json",
+  "seed_manifest": "seed-manifest.json",
+  "runs": 14,
+  "valid_runs": 14,
+  "cells": {
+    "normal|g4": {
+      "runs": [
+        "normal-g4-r1",
+        "normal-g4-r2",
+        "normal-g4-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        55.098,
+        55.625,
+        55.394
+      ],
+      "p95_ms": [
+        119.304,
+        202.14,
+        125.445
+      ],
+      "p99_ms": [
+        205.32,
+        206.289,
+        205.751
+      ],
+      "p50_ms_median_valid": 55.394,
+      "p95_ms_median_valid": 125.445,
+      "p99_ms_median_valid": 205.751,
+      "requests": [
+        19801,
+        19801,
+        19801
+      ],
+      "partial_rate": [
+        0.00015150749962123124,
+        0.0014645724963385687,
+        0.0002525124993687188
+      ],
+      "offers_available": [
+        19798,
+        19772,
+        19796
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        3,
+        29,
+        5
+      ],
+      "reviews_unavailable": [
+        0,
+        0,
+        0
+      ],
+      "status_200": [
+        19801,
+        19801,
+        19801
+      ],
+      "status_503_stay": [
+        0,
+        0,
+        0
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "lookups": [
+        {},
+        {},
+        {}
+      ],
+      "queue_wait": [
+        {
+          "review": null,
+          "supplier": null
+        },
+        {
+          "review": null,
+          "supplier": null
+        },
+        {
+          "review": null,
+          "supplier": null
+        }
+      ],
+      "supplier_attempts": [
+        {
+          "offers|success": 19819
+        },
+        {
+          "offers|success": 19791
+        },
+        {
+          "offers|success": 19817
+        }
+      ],
+      "rejections": [
+        {
+          "offers|bulkhead_full": 3
+        },
+        {
+          "offers|bulkhead_full": 29
+        },
+        {
+          "offers|bulkhead_full": 5
+        }
+      ],
+      "process_cpu_mean": [
+        0.094,
+        0.105,
+        0.094
+      ],
+      "jvm_live_threads_peak": [
+        62.0,
+        67.0,
+        60.0
+      ],
+      "tomcat_busy_peak": [
+        12.0,
+        12.0,
+        12.0
+      ],
+      "executor_peaks": [
+        {
+          "executor_review_active_peak": null,
+          "executor_review_queued_peak": null,
+          "executor_supplier_active_peak": null,
+          "executor_supplier_queued_peak": null
+        },
+        {
+          "executor_review_active_peak": null,
+          "executor_review_queued_peak": null,
+          "executor_supplier_active_peak": null,
+          "executor_supplier_queued_peak": null
+        },
+        {
+          "executor_review_active_peak": null,
+          "executor_review_queued_peak": null,
+          "executor_supplier_active_peak": null,
+          "executor_supplier_queued_peak": null
+        }
+      ],
+      "drain_seconds": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "normal|g5": {
+      "runs": [
+        "normal-g5-r1",
+        "normal-g5-r2",
+        "normal-g5-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        54.667,
+        55.249,
+        54.993
+      ],
+      "p95_ms": [
+        201.31295,
+        201.695,
+        201.514
+      ],
+      "p99_ms": [
+        204.58901,
+        205.677,
+        205.018
+      ],
+      "p50_ms_median_valid": 54.993,
+      "p95_ms_median_valid": 201.514,
+      "p99_ms_median_valid": 205.018,
+      "requests": [
+        19800,
+        19801,
+        19801
+      ],
+      "partial_rate": [
+        0,
+        0.000202009999494975,
+        0.000202009999494975
+      ],
+      "offers_available": [
+        19800,
+        19797,
+        19798
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        0,
+        4,
+        3
+      ],
+      "reviews_unavailable": [
+        0,
+        0,
+        1
+      ],
+      "status_200": [
+        19800,
+        19801,
+        19801
+      ],
+      "status_503_stay": [
+        0,
+        0,
+        0
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "lookups": [
+        {
+          "review|adopted": 19810,
+          "supplier|adopted": 19817
+        },
+        {
+          "review|adopted": 19813,
+          "supplier|adopted": 19816,
+          "supplier|rejected": 4
+        },
+        {
+          "review|adopted": 19820,
+          "review|timeout": 1,
+          "supplier|adopted": 19825,
+          "supplier|rejected": 3
+        }
+      ],
+      "queue_wait": [
+        {
+          "review": {
+            "tasks": 19810,
+            "mean_ms": 0.048
+          },
+          "supplier": {
+            "tasks": 19810,
+            "mean_ms": 0.089
+          }
+        },
+        {
+          "review": {
+            "tasks": 19813,
+            "mean_ms": 0.048
+          },
+          "supplier": {
+            "tasks": 19809,
+            "mean_ms": 0.094
+          }
+        },
+        {
+          "review": {
+            "tasks": 19820,
+            "mean_ms": 0.04
+          },
+          "supplier": {
+            "tasks": 19817,
+            "mean_ms": 0.1
+          }
+        }
+      ],
+      "supplier_attempts": [
+        {
+          "offers|success": 19817
+        },
+        {
+          "offers|success": 19816
+        },
+        {
+          "offers|success": 19824
+        }
+      ],
+      "rejections": [
+        {},
+        {},
+        {}
+      ],
+      "process_cpu_mean": [
+        0.113,
+        0.123,
+        0.109
+      ],
+      "jvm_live_threads_peak": [
+        91.0,
+        89.0,
+        91.0
+      ],
+      "tomcat_busy_peak": [
+        11.0,
+        12.0,
+        12.0
+      ],
+      "executor_peaks": [
+        {
+          "executor_review_active_peak": 1.0,
+          "executor_review_queued_peak": 1.0,
+          "executor_supplier_active_peak": 10.0,
+          "executor_supplier_queued_peak": 1.0
+        },
+        {
+          "executor_review_active_peak": 1.0,
+          "executor_review_queued_peak": 1.0,
+          "executor_supplier_active_peak": 11.0,
+          "executor_supplier_queued_peak": 0.0
+        },
+        {
+          "executor_review_active_peak": 1.0,
+          "executor_review_queued_peak": 1.0,
+          "executor_supplier_active_peak": 11.0,
+          "executor_supplier_queued_peak": 0.0
+        }
+      ],
+      "drain_seconds": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "review-delay|g4": {
+      "runs": [
+        "review-delay-g4-r1",
+        "review-delay-g4-r2",
+        "review-delay-g4-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        156.737,
+        157.243,
+        156.804
+      ],
+      "p95_ms": [
+        302.41,
+        303.692,
+        222.442
+      ],
+      "p99_ms": [
+        307.867,
+        309.171,
+        308.095
+      ],
+      "p50_ms_median_valid": 156.804,
+      "p95_ms_median_valid": 302.41,
+      "p99_ms_median_valid": 308.095,
+      "requests": [
+        19801,
+        19801,
+        19801
+      ],
+      "partial_rate": [
+        0.0024241199939397,
+        0.00363617999090955,
+        0.0002525124993687188
+      ],
+      "offers_available": [
+        19768,
+        19752,
+        19796
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        33,
+        49,
+        5
+      ],
+      "reviews_unavailable": [
+        15,
+        23,
+        0
+      ],
+      "status_200": [
+        19801,
+        19801,
+        19801
+      ],
+      "status_503_stay": [
+        0,
+        0,
+        0
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "lookups": [
+        {},
+        {},
+        {}
+      ],
+      "queue_wait": [
+        {
+          "review": null,
+          "supplier": null
+        },
+        {
+          "review": null,
+          "supplier": null
+        },
+        {
+          "review": null,
+          "supplier": null
+        }
+      ],
+      "supplier_attempts": [
+        {
+          "offers|success": 19797
+        },
+        {
+          "offers|success": 19782
+        },
+        {
+          "offers|success": 19832
+        }
+      ],
+      "rejections": [
+        {
+          "offers|bulkhead_full": 33
+        },
+        {
+          "offers|bulkhead_full": 49
+        },
+        {
+          "offers|bulkhead_full": 5
+        }
+      ],
+      "process_cpu_mean": [
+        0.116,
+        0.12,
+        0.103
+      ],
+      "jvm_live_threads_peak": [
+        70.0,
+        79.0,
+        68.0
+      ],
+      "tomcat_busy_peak": [
+        28.0,
+        23.0,
+        23.0
+      ],
+      "executor_peaks": [
+        {
+          "executor_review_active_peak": null,
+          "executor_review_queued_peak": null,
+          "executor_supplier_active_peak": null,
+          "executor_supplier_queued_peak": null
+        },
+        {
+          "executor_review_active_peak": null,
+          "executor_review_queued_peak": null,
+          "executor_supplier_active_peak": null,
+          "executor_supplier_queued_peak": null
+        },
+        {
+          "executor_review_active_peak": null,
+          "executor_review_queued_peak": null,
+          "executor_supplier_active_peak": null,
+          "executor_supplier_queued_peak": null
+        }
+      ],
+      "drain_seconds": [
+        0.46,
+        0.02,
+        0.03
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "review-delay|g5": {
+      "runs": [
+        "review-delay-g5-r1",
+        "review-delay-g5-r2",
+        "review-delay-g5-r3"
+      ],
+      "valid_runs": 3,
+      "p50_ms": [
+        103.925,
+        104.192,
+        103.811
+      ],
+      "p95_ms": [
+        201.759,
+        201.931,
+        201.455
+      ],
+      "p99_ms": [
+        205.075,
+        205.173,
+        204.28
+      ],
+      "p50_ms_median_valid": 103.925,
+      "p95_ms_median_valid": 201.759,
+      "p99_ms_median_valid": 205.075,
+      "requests": [
+        19801,
+        19801,
+        19801
+      ],
+      "partial_rate": [
+        0.0020706024948234938,
+        0.0020200999949497502,
+        0.0017675874955810312
+      ],
+      "offers_available": [
+        19795,
+        19795,
+        19797
+      ],
+      "offers_sold_out": [
+        0,
+        0,
+        0
+      ],
+      "offers_unknown": [
+        6,
+        6,
+        4
+      ],
+      "reviews_unavailable": [
+        41,
+        40,
+        35
+      ],
+      "status_200": [
+        19801,
+        19801,
+        19801
+      ],
+      "status_503_stay": [
+        0,
+        0,
+        0
+      ],
+      "status_other": [
+        0,
+        0,
+        0
+      ],
+      "lookups": [
+        {
+          "review|adopted": 19785,
+          "review|timeout": 39,
+          "supplier|adopted": 19819,
+          "supplier|rejected": 6
+        },
+        {
+          "review|adopted": 19785,
+          "review|timeout": 40,
+          "supplier|adopted": 19820,
+          "supplier|rejected": 6
+        },
+        {
+          "review|adopted": 19787,
+          "review|timeout": 35,
+          "supplier|adopted": 19818,
+          "supplier|rejected": 4
+        }
+      ],
+      "queue_wait": [
+        {
+          "review": {
+            "tasks": 19813,
+            "mean_ms": 0.198
+          },
+          "supplier": {
+            "tasks": 19807,
+            "mean_ms": 0.099
+          }
+        },
+        {
+          "review": {
+            "tasks": 19814,
+            "mean_ms": 0.195
+          },
+          "supplier": {
+            "tasks": 19808,
+            "mean_ms": 0.124
+          }
+        },
+        {
+          "review": {
+            "tasks": 19811,
+            "mean_ms": 0.166
+          },
+          "supplier": {
+            "tasks": 19807,
+            "mean_ms": 0.095
+          }
+        }
+      ],
+      "supplier_attempts": [
+        {
+          "offers|success": 19814
+        },
+        {
+          "offers|success": 19815
+        },
+        {
+          "offers|success": 19813
+        }
+      ],
+      "rejections": [
+        {},
+        {},
+        {}
+      ],
+      "process_cpu_mean": [
+        0.116,
+        0.119,
+        0.101
+      ],
+      "jvm_live_threads_peak": [
+        94.0,
+        107.0,
+        94.0
+      ],
+      "tomcat_busy_peak": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "executor_peaks": [
+        {
+          "executor_review_active_peak": 12.0,
+          "executor_review_queued_peak": 1.0,
+          "executor_supplier_active_peak": 11.0,
+          "executor_supplier_queued_peak": 1.0
+        },
+        {
+          "executor_review_active_peak": 12.0,
+          "executor_review_queued_peak": 0.0,
+          "executor_supplier_active_peak": 11.0,
+          "executor_supplier_queued_peak": 0.0
+        },
+        {
+          "executor_review_active_peak": 12.0,
+          "executor_review_queued_peak": 1.0,
+          "executor_supplier_active_peak": 11.0,
+          "executor_supplier_queued_peak": 0.0
+        }
+      ],
+      "drain_seconds": [
+        0.03,
+        0.05,
+        0.69
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ]
+    },
+    "latency|g4": {
+      "runs": [
+        "latency-g4-r1"
+      ],
+      "valid_runs": 1,
+      "p50_ms": [
+        2.93
+      ],
+      "p95_ms": [
+        3.836
+      ],
+      "p99_ms": [
+        5.402
+      ],
+      "p50_ms_median_valid": 2.93,
+      "p95_ms_median_valid": 3.836,
+      "p99_ms_median_valid": 5.402,
+      "requests": [
+        19801
+      ],
+      "partial_rate": [
+        1
+      ],
+      "offers_available": [
+        0
+      ],
+      "offers_sold_out": [
+        0
+      ],
+      "offers_unknown": [
+        19801
+      ],
+      "reviews_unavailable": [
+        0
+      ],
+      "status_200": [
+        19801
+      ],
+      "status_503_stay": [
+        0
+      ],
+      "status_other": [
+        0
+      ],
+      "lookups": [
+        {}
+      ],
+      "queue_wait": [
+        {
+          "review": null,
+          "supplier": null
+        }
+      ],
+      "supplier_attempts": [
+        {
+          "offers|success": 9,
+          "offers|timeout": 69
+        }
+      ],
+      "rejections": [
+        {
+          "offers|bulkhead_full": 38,
+          "offers|circuit_open": 19702
+        }
+      ],
+      "process_cpu_mean": [
+        0.08
+      ],
+      "jvm_live_threads_peak": [
+        55.0
+      ],
+      "tomcat_busy_peak": [
+        13.0
+      ],
+      "executor_peaks": [
+        {
+          "executor_review_active_peak": null,
+          "executor_review_queued_peak": null,
+          "executor_supplier_active_peak": null,
+          "executor_supplier_queued_peak": null
+        }
+      ],
+      "drain_seconds": [
+        0.01
+      ],
+      "reasons": [
+        []
+      ]
+    },
+    "latency|g5": {
+      "runs": [
+        "latency-g5-r1"
+      ],
+      "valid_runs": 1,
+      "p50_ms": [
+        3.038
+      ],
+      "p95_ms": [
+        3.998
+      ],
+      "p99_ms": [
+        5.949
+      ],
+      "p50_ms_median_valid": 3.038,
+      "p95_ms_median_valid": 3.998,
+      "p99_ms_median_valid": 5.949,
+      "requests": [
+        19801
+      ],
+      "partial_rate": [
+        1
+      ],
+      "offers_available": [
+        0
+      ],
+      "offers_sold_out": [
+        0
+      ],
+      "offers_unknown": [
+        19801
+      ],
+      "reviews_unavailable": [
+        0
+      ],
+      "status_200": [
+        19801
+      ],
+      "status_503_stay": [
+        0
+      ],
+      "status_other": [
+        0
+      ],
+      "lookups": [
+        {
+          "review|adopted": 19811,
+          "supplier|adopted": 19792,
+          "supplier|rejected": 27
+        }
+      ],
+      "queue_wait": [
+        {
+          "review": {
+            "tasks": 19810,
+            "mean_ms": 0.052
+          },
+          "supplier": {
+            "tasks": 19783,
+            "mean_ms": 0.265
+          }
+        }
+      ],
+      "supplier_attempts": [
+        {
+          "offers|success": 8,
+          "offers|timeout": 72
+        }
+      ],
+      "rejections": [
+        {
+          "offers|circuit_open": 19711
+        }
+      ],
+      "process_cpu_mean": [
+        0.087
+      ],
+      "jvm_live_threads_peak": [
+        89.0
+      ],
+      "tomcat_busy_peak": [
+        25.0
+      ],
+      "executor_peaks": [
+        {
+          "executor_review_active_peak": 1.0,
+          "executor_review_queued_peak": 0.0,
+          "executor_supplier_active_peak": 12.0,
+          "executor_supplier_queued_peak": 12.0
+        }
+      ],
+      "drain_seconds": [
+        0.02
+      ],
+      "reasons": [
+        []
+      ]
+    }
+  }
+}

@@ -20,9 +20,11 @@ import java.util.Optional;
 import java.util.function.LongSupplier;
 
 /**
- * Sequential orchestration (comparison group 1): required stay lookup, then reviews, then the supplier. detail opens no
- * transaction; each module's read transaction ends before the next step, so the supplier call runs outside any.
- * Local failures stop before the supplier (DOMAIN_RULES 판단표 2~4).
+ * Detail orchestration. The required stay lookup always runs first on the request thread; local failures stop before
+ * any optional work (DOMAIN_RULES 판단표 2~4). The optional areas then run either sequentially (comparison groups 1-4:
+ * reviews, then the supplier, on the request thread) or in parallel (group 5: both submitted to {@link ParallelLookups}
+ * at once under the same {@link RequestDeadline}). Price re-check stays sequential in both modes. detail opens no
+ * transaction; each module's read transaction ends inside its own call, so the supplier call runs outside any.
  */
 class StayDetailService {
     private final StayCatalog catalog;
@@ -32,9 +34,16 @@ class StayDetailService {
     private final Clock clock;
     private final LongSupplier nanoClock;
     private final DeadlineProfile profile;
+    private final ParallelLookups parallel;
 
     StayDetailService(StayCatalog catalog, ReviewSummaryQuery reviews, OfferQuery offers, PriceCheck priceCheck,
             Clock clock, LongSupplier nanoClock, DeadlineProfile profile) {
+        this(catalog, reviews, offers, priceCheck, clock, nanoClock, profile, null);
+    }
+
+    /** {@code parallel == null} selects sequential execution of the optional areas. */
+    StayDetailService(StayCatalog catalog, ReviewSummaryQuery reviews, OfferQuery offers, PriceCheck priceCheck,
+            Clock clock, LongSupplier nanoClock, DeadlineProfile profile, ParallelLookups parallel) {
         this.catalog = catalog;
         this.reviews = reviews;
         this.offers = offers;
@@ -42,6 +51,7 @@ class StayDetailService {
         this.clock = clock;
         this.nanoClock = nanoClock;
         this.profile = profile;
+        this.parallel = parallel;
     }
 
     sealed interface Reviews {
@@ -105,10 +115,39 @@ class StayDetailService {
         if (isPast(conditions.checkIn(), stay.get().timeZone())) {
             return new DetailOutcome.PastCheckIn();
         }
+        if (parallel != null) {
+            return parallelOptionalAreas(stay.get(), stayId, conditions, deadline);
+        }
         Reviews reviewState = reviews(stayId, deadline.startStage(profile.review().toNanos()));
         RequestDeadline.Stage supplierStage = deadline.startStage(profile.supplier().toNanos());
         OfferResult offerResult = offers.find(stayId, conditions, supplierStage::remainingNanos);
         return new DetailOutcome.Found(stay.get(), offerResult, reviewState);
+    }
+
+    /**
+     * Group 5: both stages start at submission, each against the shared overall end. Each area falls back on its own:
+     * reviews to UNAVAILABLE, offers to UNKNOWN (BUDGET_EXHAUSTED when time ran out, SUPPLIER_FAILURE when the
+     * executor rejected or the work failed). Waiting for reviews first never extends the supplier stage, which
+     * keeps its own absolute end.
+     */
+    private DetailOutcome parallelOptionalAreas(StaySummary stay, long stayId, StayConditions conditions,
+            RequestDeadline deadline) {
+        RequestDeadline.Stage supplierStage = deadline.startStage(profile.supplier().toNanos());
+        ParallelLookups.Lookup<OfferResult> offerLookup = parallel.submit(ParallelLookups.Area.SUPPLIER, supplierStage,
+                () -> offers.find(stayId, conditions, supplierStage::remainingNanos), StayDetailService::offerMiss);
+        RequestDeadline.Stage reviewStage = deadline.startStage(profile.review().toNanos());
+        ParallelLookups.Lookup<Reviews> reviewLookup = parallel.submit(ParallelLookups.Area.REVIEW, reviewStage,
+                () -> reviews(stayId, reviewStage), miss -> new Reviews.Unavailable());
+        Reviews reviewState = reviewLookup.await();
+        OfferResult offerResult = offerLookup.await();
+        return new DetailOutcome.Found(stay, offerResult, reviewState);
+    }
+
+    private static OfferResult offerMiss(ParallelLookups.Miss miss) {
+        return new OfferResult.Unknown(switch (miss) {
+            case EXPIRED_BEFORE_START, TIMEOUT, INTERRUPTED -> OfferResult.Reason.BUDGET_EXHAUSTED;
+            case REJECTED, FAILED -> OfferResult.Reason.SUPPLIER_FAILURE;
+        });
     }
 
     PriceCheckOutcome priceCheck(long stayId, StayConditions conditions, Selection selection, Money displayedPrice,

@@ -30,6 +30,7 @@ JUnit Jupiter 6.0.3(Boot BOM), AssertJ, Spring Boot Test, Testcontainers 2.0.5 M
 | `phase1-baseline` | 태그 `baseline`: `docs/experiments/phase1/`의 R 탐색·기준선 3회와 원본 k6 요약 대조 | Phase 1 완료 |
 | `phase2-resilience` | 태그 `resilience-evidence`: `docs/experiments/phase2/`의 비교군 1–4·Deadline 비교·회복 전이와 원본 k6 요약 대조 | Phase 2 완료 |
 | `phase3-cache` | 태그 `cache`(실제 MySQL로 동일 키 로딩·실패 재로딩·다른 키·우회 SQL 수, 만료 실험 불변식)와 `cache-evidence`(`docs/experiments/phase3/`의 Hot Key OFF↔ON 3회씩·만료 기록과 원본 k6 요약 대조) | Phase 3 |
+| `phase4-concurrency` | 태그 `concurrency`(실제 스레드로 병렬 조합의 겹침·영역별 실패·단계 시한 비연장·늦은 결과 폐기·큐 거부·만료 큐 작업 I/O 미시작·MDC 전달과 정리, MySQL·WireMock으로 병렬 모드 API 계약과 진행 중 호출의 시한 절단 뒤 HTTP 연결·Bulkhead·Executor·DB 연결 반환)와 `concurrency-evidence`(`docs/experiments/phase4/`의 비교군 4↔5 기록과 원본 k6 요약 대조) | Phase 4 |
 
 공용 실행기 `scripts/verification/app-test-lib.sh`는 JDK 21·Docker를 확인하고 `cleanTest test -P{include,exclude}Tags=…`를 실행한 뒤 JUnit XML을 하네스에 넘긴다.
 
@@ -76,6 +77,15 @@ JUnit Jupiter 6.0.3(Boot BOM), AssertJ, Spring Boot Test, Testcontainers 2.0.5 M
 | 성능 증거 | `Phase3CacheEvidenceTest`(태그 `cache-evidence`) |
 
 SQL 수는 서버 전역 `Com_select` 증분으로 센다. 측정 전 애플리케이션 풀이 최대 연결 수를 채울 때까지 기다리고(드라이버 초기화 SELECT 배제), 시작값은 100ms 간격 두 번의 값이 같을 때 잡는다(다른 캐시된 테스트 컨텍스트의 백그라운드 SELECT 배제). Phase 3 게이트 첫 실행에서 `integration`이 한 번 실패했고 12회 재실행에서 재현되지 않아 원인 후보인 이 경로를 보강했다. `performance_schema` 문장 digest 요약은 같은 문장 30건 동시 실행에서 1–3건 적게 집계돼(15회 중 7회) 쓰지 않는다.
+
+## Phase 4 테스트
+
+| 계층 | 테스트 |
+|---|---|
+| Concurrency Unit | `ParallelDetailServiceTest`(태그 `critical`·`concurrency`): 두 영역이 서로의 시작을 기다리는 래치로 실제 겹침 확인, 리뷰·제휴사 각각·동시 실패, 느린 리뷰(150ms) 동안 준비된 제휴사 결과 유지, 느린 제휴사는 제출 + 550ms에 `UNKNOWN`(리뷰 대기 100ms를 더하지 않음)·늦은 결과 폐기·스레드 반환, 큐 포화 시 해당 영역만 즉시 거부·모듈 미호출, 큐 대기 중 시한 경과 시 제거·미호출, 시한 뒤 꺼낸 작업은 `EXPIRED_BEFORE_START`, MDC 요청 ID 전달·작업 뒤 비움, 순차 모드는 요청 스레드 |
+| HTTP Adapter | `HttpSupplierOfferAdapterTest` 추가분: 1ms 미만 잔여 예산은 요청 없음, 잔여 120ms < 설정 300ms면 약 120ms에 `deadline_cut`(서킷 표본 제외)·연결 반환, 잔여 ≥ 설정이면 기존 `timeout`, 본문이 예산을 넘겨 끝나면 `LATE_RESULT` |
+| API Integration | `ParallelDetailApiIntegrationTest`(태그 `integration`·`critical`·`concurrency`): 병렬 모드에서 5.3 예시 본문 동일, 영역별·동시 실패, 미존재 숙소는 작업 미제출·제휴사 0건, 2초 지연 제휴사가 공급사 단계 550ms에 잘리고(설정 응답 제한 3초) 300ms 안에 HTTP 임대·Bulkhead 허용권·Executor·Hikari 반환 |
+| 성능 증거 | `Phase4ConcurrencyEvidenceTest`(태그 `concurrency-evidence`) |
 
 ## 회귀 범위
 
