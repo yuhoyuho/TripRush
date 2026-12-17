@@ -27,6 +27,7 @@
 | 이미지 | `mysql:8.4.13@sha256:32e5836c…c378`, `wiremock/wiremock:3.13.2@sha256:0d4ecb3e…61b3` (linux/arm64) | 태그와 다이제스트 기록 |
 | k6 | v2.0.0 | 실행 환경 기록 |
 | 앱 실행 이미지(Phase 1 추가) | `eclipse-temurin:21.0.10_7-jre@sha256:ff65ff0d43c73d2b675eb4b758665a5cb487e7df127436a9979f8172c144c819` (linux/arm64) | 빌드 toolchain과 같은 Temurin 21.0.10+7. `perf/compose.yaml`에서 다이제스트로 고정 |
+| 관측 이미지(Phase 5 추가) | `prom/prometheus:v3.13.7@sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9`, `grafana/grafana:13.3.3@sha256:0446304a3080a17bd1a795e37471547791d04ca3a72f40279013202e04a61e64` (linux/arm64) | 2026-12-16 GitHub 공식 릴리스 확인. Prometheus는 패치가 이어지는 3.13 계열(최신 3.17.0은 2026-12-11 출시), Grafana는 13.4.0(2026-12-08 출시) 대신 패치 누적된 13.3.3. 실험 스택 전용, `perf/compose.yaml`에서 다이제스트로 고정 |
 
 모든 구성에 Gradle dependency locking(`gradle.lockfile`)과 SHA-256 dependency verification(`gradle/verification-metadata.xml`, 305 component)을 적용한다.
 

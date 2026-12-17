@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPathPattern": "/supplier/v1/stays/sup-[0-9a-f]{12}-l200/price-check",
+    "bodyPatterns": [{"matchesJsonPath": "$[?(@.roomId == 'room-1' && @.rateId == 'rate-1')]"}]
+  },
+  "response": {
+    "status": 200,
+    "fixedDelayMilliseconds": 200,
+    "headers": {"Content-Type": "application/json"},
+    "body": "{\"status\":\"AVAILABLE\",\"supplierStayId\":\"{{request.path.[3]}}\",\"roomId\":\"room-1\",\"rateId\":\"rate-1\",\"checkIn\":\"{{jsonPath request.body '$.checkIn'}}\",\"checkOut\":\"{{jsonPath request.body '$.checkOut'}}\",\"guests\":{{jsonPath request.body '$.guests'}},\"available\":true,\"price\":{\"amount\":\"240000.00\",\"currency\":\"KRW\",\"basis\":\"TOTAL_INCL_TAX_FEES\"}}",
+    "transformers": ["response-template"]
+  }
+}

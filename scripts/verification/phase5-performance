@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# phase5-performance gate (PROJECT_PLAN 9.1-9.5, 10 Performance Test, 11 Phase 5, 14.4): the test tagged performance
+# checks the app outcome counters behind the 9.4 denominators (finite tags, sold-out apart from unavailable); tests
+# tagged performance-evidence check docs/experiments/phase5 (perf/performance.py runs: raw k6 summaries and
+# Prometheus answers by SHA-256, fixed validity rules, per-state denominators, app counters vs k6, recovery
+# transitions, resource return, Grafana panel queries and the recorded verdicts).
+set -euo pipefail
+source "$(dirname "$0")/app-test-lib.sh"
+run_app_tests phase5-performance no -PincludeTags=performance,performance-evidence

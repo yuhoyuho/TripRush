@@ -28,4 +28,4 @@
 - 교차 검증에서 기본 `RestClient.create()`는 논리 3회가 WireMock 6회 도달이었고, 재시도를 끈 클라이언트는 카운터 3 = 도달 3이었다(ADR-0002).
 - k6 v2.0.0 15초 실행: 목표 20 iterations/s, 반복 300·요청 300·WireMock 도달 300, 드롭 0, 실패 0, p95 62.5ms. WireMock 컨테이너는 1 vCPU / 512 MiB로 실행했다.
 - 같은 키 동시 미스 30건에서 `Cache.get(key, loader)`는 DB 로딩 1회, `getIfPresent → put` 비교군은 30회였다. 실패·null 로딩은 캐시에 남지 않았다.
-- 한계(`VALIDATED_WITH_LIMITS`): CI 컨테이너 실행은 CI가 아직 없어 로컬 Docker(29.5.2, linux/arm64)에서만 확인했다. Prometheus·Grafana 서버 수집과 대시보드 조회는 Phase 5에서 확인한다.
+- 한계(`VALIDATED_WITH_LIMITS`): CI 컨테이너 실행은 CI가 아직 없어 로컬 Docker(29.5.2, linux/arm64)에서만 확인했다. Prometheus·Grafana 서버 수집과 대시보드 조회는 Phase 5에서 확인했다. Prometheus v3.13.7이 5초 간격으로 수집했고(실행마다 측정 구간 `up` = 1, 원본 `docs/experiments/phase5/runs/*-prometheus.json`), Grafana 13.3.3 프로비저닝 대시보드의 20개 패널 쿼리가 오류 없이 응답했다(`docs/experiments/phase5/dashboard-check.json`).

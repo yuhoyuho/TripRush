@@ -45,6 +45,8 @@ services:
       SPRING_PROFILES_ACTIVE: ${TRIPRUSH_PERF_PROFILE:-}
       TRIPRUSH_DEADLINE_DETAIL_OVERALL: ${TRIPRUSH_PERF_DETAIL_OVERALL:-5s}
       TRIPRUSH_DEADLINE_PRICE_CHECK_OVERALL: ${TRIPRUSH_PERF_PRICE_CHECK_OVERALL:-5s}
+      # Phase 5 (perf/performance.py): 6.1 target combination uses the 550ms supplier stage.
+      TRIPRUSH_DEADLINE_SUPPLIER: ${TRIPRUSH_PERF_SUPPLIER_STAGE:-4s}
       # Phase 4 (perf/concurrency.py): experiment-only review latency for the delayed Parallel Query Test.
       TRIPRUSH_EXPERIMENT_REVIEW_DELAY: ${TRIPRUSH_PERF_REVIEW_DELAY:-0ms}
     volumes:
@@ -59,3 +61,39 @@ services:
         condition: service_healthy
       wiremock:
         condition: service_started
+  # Phase 5 observability (PROJECT_PLAN 9.4, ADR-0005). Images pinned by digest (ADR-0001 addendum, Phase 5).
+  # They only read the app; runners still take exact counter deltas from /actuator/prometheus directly.
+  prometheus:
+    image: prom/prometheus:v3.13.7@sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus",
+              "--storage.tsdb.retention.time=2d", "--web.enable-lifecycle"]
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:19090:9090"
+    cpus: 0.5
+    mem_limit: 512m
+    depends_on:
+      - app
+  grafana:
+    image: grafana/grafana:13.3.3@sha256:0446304a3080a17bd1a795e37471547791d04ca3a72f40279013202e04a61e64
+    environment:
+      # Local experiment only (bound to 127.0.0.1): anonymous read-only viewer, no sign-up, no external calls.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/triprush.json
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:13000:3000"
+    cpus: 0.5
+    mem_limit: 512m
+    depends_on:
+      - prometheus

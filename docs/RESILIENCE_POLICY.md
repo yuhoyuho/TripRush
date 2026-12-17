@@ -78,3 +78,15 @@ OPEN → HALF_OPEN은 자동 전환 없이 다음 유입 요청에서 일어난�
 - 독립 리뷰(`ecc:java-reviewer`) 반영: 단계 시한을 넘기는 대기·자원 누수·MDC 누수는 없었다. 줄인 제한 아래의 모든 시간 초과를 `deadline_cut`으로 처리하면 느린 제휴사가 서킷 표본에서 빠질 수 있다는 지적을 받아, 실제로 줄인 제한이 만료된 경우만 절단으로 분류하고 400ms 이상 걸린 절단은 느린 표본으로 기록한다(`deadlineCutPastTheSlowThresholdIsASlowSampleSoTheCircuitStillOpens`). 병렬 조회 실행 예외는 원인을 로그로 남긴다. 이어 Codex 리뷰 반영: 미전송 예산 소진과 전송 후 절단을 `FailureKind.BUDGET_EXHAUSTED`/`DEADLINE_CUT`으로 나눠 미전송은 어떤 경우에도 표본이 되지 않게 했고, 느린 표본 경계를 400ms 초과로 맞췄으며, 임대·응답 제한 교차 조건 회귀를 추가했다.
 - 알려진 한계: 연결 제한(200ms)은 풀 단위라 줄이지 않는다. 응답 제한은 읽기 간 비활동 제한이지 전체 호출 시간 상한이 아니다. 제한보다 짧은 간격으로 본문이 계속 흘러오면 한 호출의 전체 시간은 설정값을 넘을 수 있고, 호출자가 단계 시한에 대기를 끝낸 뒤에도 그 제휴사 스레드·HTTP 연결·Bulkhead 허가가 붙잡혀 있다. 본문 읽기 루프의 잔여 예산 확인(`LATE_RESULT`)은 다음 조각을 받은 뒤에만 동작한다. 유한 Executor·Bulkhead·연결 풀은 동시 점유량만 제한하고 회수 시점은 보장하지 않으므로, 이런 장애에서는 Bulkhead 거부(`bulkhead_full`)와 Executor 거부가 늘 수 있다. 절대 시한 기반 강제 중단(요청 abort)은 구현하지 않았고 후속 과제로 둔다.
 - 남음: 선택 실험 Virtual Thread(미수행). Phase 2에서 남은 재확인 부하 복구·80:20 혼합 Bulkhead 검증은 Phase 5 실험 범위로 넘긴다.
+
+## Phase 5 결과
+
+- **완료:** Phase 2에서 넘긴 재확인 부하 복구와 80:20 혼합 Bulkhead 검증을 목표 조합(비교군 4 순차)에서 각 3회 실행했다. 모두 유효였다(`docs/experiments/phase5/README.md`, gate `phase5-performance`).
+  - **재확인 장애 일정:** offers·price-check 503 60s → 정상 60s → 503 60s.
+  - **서킷 전이:** 매회 CLOSED → OPEN → CLOSED → OPEN 순서였다. 해제 뒤 CLOSED까지 0.9–3.1s, 재장애 뒤 OPEN까지 0.2–1.9s였다.
+  - **장애 구간 응답:** 장애 구간 재확인은 모두 `503 PRICE_CHECK_UNAVAILABLE`였다. `CONFIRMED`는 제휴사 성공 호출에서만 나왔다.
+  - **80:20 혼합:** 두 연산의 서킷이 독립적으로 열리고 닫혔다. 재확인의 Bulkhead 거부는 0–2건으로, 공유 Bulkhead에서 상세가 재확인을 굶기지 않았다.
+- **확인된 한계:** 공유 Bulkhead 12가 처리량의 첫 병목이다.
+  - R에서도 순간 몰림으로 실행당 14–32건이 거부됐다.
+  - 1.5R은 경계이고, 2R에서는 유효 요금 제공률이 76.8%로 떨어졌다.
+  - 한도를 키우려면 실제 제휴사 동시 호출 한도 계약을 먼저 확인해야 한다.

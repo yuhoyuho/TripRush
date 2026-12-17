@@ -1,0 +1,14 @@
+# Phase 5 (PROJECT_PLAN 9.4, ADR-0005): Prometheus scrapes the app's /actuator/prometheus inside the perf stack.
+# 5s keeps the dashboard responsive over a 180s measure window; runners still read exact counter deltas from the
+# app endpoint directly (snapshot at measure start and k6 exit), so the evidence does not depend on scrape timing.
+global:
+  scrape_interval: 5s
+  scrape_timeout: 4s
+  evaluation_interval: 5s
+scrape_configs:
+  - job_name: triprush
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["app:8080"]
+        labels:
+          service: triprush

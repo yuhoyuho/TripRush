@@ -1,0 +1,267 @@
+{
+  "run": "latency-r2",
+  "scenario": "latency",
+  "mode": "steady",
+  "rep": 2,
+  "config": {
+    "profile": "cg4",
+    "execution": "sequential",
+    "detail_cache": "ON",
+    "detail_overall": "1000ms",
+    "price_check_overall": "850ms",
+    "supplier_stage": "550ms"
+  },
+  "rate": 110,
+  "warmup_seconds": 60,
+  "measure_seconds": 180,
+  "host": {
+    "before": {
+      "power": "AC",
+      "low_power_mode": "0",
+      "loadavg_1m": 1.92,
+      "at": 1797523978.0,
+      "waited_s": 0
+    },
+    "after": {
+      "power": "AC",
+      "low_power_mode": "0",
+      "loadavg_1m": 3.03,
+      "at": 1797524223.5
+    }
+  },
+  "started_at": "2026-12-17T16:13:02+00:00",
+  "started_epoch": 1797523982.913,
+  "k6_finished_epoch": 1797524223.313,
+  "k6_exit": 0,
+  "k6_stderr_tail": "",
+  "generator": {
+    "vus_peak": 11,
+    "vus_max": 660,
+    "limited": false,
+    "k6_cpu_seconds": 22.3,
+    "k6_cpu_cores_mean": 0.093
+  },
+  "valid": true,
+  "reasons": [],
+  "observations": [],
+  "stages": {
+    "measure": {
+      "offset_s": 0,
+      "seconds": 180,
+      "kind": "detail",
+      "k6": {
+        "target_rate": 110,
+        "planned": 19800,
+        "started": 19801,
+        "dropped": 0,
+        "achieved_rate": 110.01,
+        "completed_requests": 19801,
+        "failed_rate": 0,
+        "checks_rate": 1,
+        "partial_rate": 1,
+        "p50_ms": 2.385,
+        "p90_ms": 4.033,
+        "p95_ms": 4.707,
+        "p99_ms": 12.791,
+        "max_ms": 458.041,
+        "offers_available": 0,
+        "offers_sold_out": 0,
+        "offers_unknown": 19801,
+        "reviews_unavailable": 0,
+        "status_200": 19801,
+        "status_503_stay": 0,
+        "status_other": 0,
+        "recheck_confirmed": 0,
+        "recheck_price_changed": 0,
+        "recheck_sold_out": 0,
+        "recheck_price_check_unavailable": 0,
+        "recheck_stay_not_found": 0,
+        "recheck_stay_data_unavailable": 0,
+        "recheck_invalid": 0,
+        "recheck_other": 0
+      },
+      "ratios": {
+        "denominator_started": 19801,
+        "dropped_of_planned": 0.0,
+        "http_success_rate": 1.0,
+        "http_failure_rate": 0.0,
+        "partial_rate_of_200": 1,
+        "offer_state_known_rate": 0.0,
+        "valid_price_rate": 0.0
+      },
+      "resources": {
+        "samples": 89,
+        "process_cpu_mean": 0.097,
+        "process_cpu_peak": 0.21,
+        "system_cpu_mean": 0.096,
+        "tomcat_busy_median": 1.0,
+        "tomcat_busy_peak": 12.0,
+        "tomcat_busy_share_of_max_peak": 0.06,
+        "hikari_active_peak": 1.0,
+        "hikari_pending_share": 0.0,
+        "supplier_pool_leased_peak": 10.0,
+        "supplier_pool_pending_share": 0.0,
+        "bulkhead_min_available": 2.0,
+        "bulkhead_empty_share": 0.0,
+        "jvm_live_threads_peak": 67.0,
+        "heap_used_peak_mb": 90.1
+      },
+      "saturated": []
+    }
+  },
+  "measure_resources": {
+    "samples": 89,
+    "process_cpu_mean": 0.097,
+    "process_cpu_peak": 0.21,
+    "system_cpu_mean": 0.096,
+    "tomcat_busy_median": 1.0,
+    "tomcat_busy_peak": 12.0,
+    "tomcat_busy_share_of_max_peak": 0.06,
+    "hikari_active_peak": 1.0,
+    "hikari_pending_share": 0.0,
+    "supplier_pool_leased_peak": 10.0,
+    "supplier_pool_pending_share": 0.0,
+    "bulkhead_min_available": 2.0,
+    "bulkhead_empty_share": 0.0,
+    "jvm_live_threads_peak": 67.0,
+    "heap_used_peak_mb": 90.1
+  },
+  "fault_events": [
+    {
+      "offset_s": 60,
+      "action": "latency",
+      "at": 1797524042.914,
+      "lag_ms": 1.1,
+      "offset_actual_s": 60.0
+    }
+  ],
+  "circuit_timeline": {
+    "offers": [
+      {
+        "offset_s": -0.0,
+        "state": "CLOSED"
+      },
+      {
+        "offset_s": 62.5,
+        "state": "OPEN"
+      },
+      {
+        "offset_s": 70.6,
+        "state": "HALF_OPEN"
+      },
+      {
+        "offset_s": 72.6,
+        "state": "OPEN"
+      },
+      {
+        "offset_s": 123.3,
+        "state": "HALF_OPEN"
+      },
+      {
+        "offset_s": 125.3,
+        "state": "OPEN"
+      },
+      {
+        "offset_s": 133.3,
+        "state": "HALF_OPEN"
+      },
+      {
+        "offset_s": 135.4,
+        "state": "OPEN"
+      },
+      {
+        "offset_s": 196.4,
+        "state": "HALF_OPEN"
+      },
+      {
+        "offset_s": 198.5,
+        "state": "OPEN"
+      },
+      {
+        "offset_s": 206.6,
+        "state": "HALF_OPEN"
+      },
+      {
+        "offset_s": 208.6,
+        "state": "OPEN"
+      }
+    ],
+    "recheck": [
+      {
+        "offset_s": -0.0,
+        "state": "CLOSED"
+      }
+    ]
+  },
+  "snapshot_offset_s": 60.01,
+  "drain": {
+    "idle": true,
+    "seconds_after_k6": 0.17,
+    "state": {
+      "hikari_active": 0.0,
+      "hikari_pending": 0.0,
+      "supplier_pool_leased": 0.0,
+      "supplier_pool_pending": 0.0,
+      "supplier_pool_max": 50.0,
+      "tomcat_busy": 1.0,
+      "tomcat_max": 200.0,
+      "process_cpu": 0.1,
+      "jvm_live_threads": 77.0,
+      "circuit_offers": 1.0,
+      "bulkhead_available": 12.0,
+      "bulkhead_max": 12.0,
+      "attempts_total": 6616.0,
+      "rejections_total": 19786.0,
+      "circuit_recheck": 0.0,
+      "heap_used": 68183464.0,
+      "system_cpu": 0.08164
+    }
+  },
+  "counters_delta": {
+    "attempts": {
+      "offers|success": 8.0,
+      "offers|timeout": 71.0
+    },
+    "rejections": {
+      "offers|bulkhead_full": 38.0,
+      "offers|circuit_open": 19701.0
+    },
+    "transitions": {
+      "offers|CLOSED|OPEN": 1.0,
+      "offers|HALF_OPEN|OPEN": 17.0,
+      "offers|OPEN|HALF_OPEN": 17.0
+    },
+    "detail_responses": {
+      "FOUND|AVAILABLE|AVAILABLE": 5.0,
+      "FOUND|AVAILABLE|EMPTY": 3.0,
+      "FOUND|UNKNOWN|AVAILABLE": 15695.0,
+      "FOUND|UNKNOWN|EMPTY": 4115.0
+    },
+    "price_check_results": {},
+    "server_requests": {
+      "/actuator/prometheus|200": 126.0,
+      "/stays/{stayId}/detail|200": 19818.0
+    },
+    "cache_gets": {
+      "stayDetail|hit": 6601.0,
+      "stayDetail|miss": 13211.0
+    },
+    "catalog_loads": {
+      "found": 13211.0
+    },
+    "gc_pause": {
+      "count": 58.0,
+      "seconds": 1.001
+    },
+    "mysql_com_select": 32990
+  },
+  "prometheus": {
+    "file": "runs/latency-r2-prometheus.json",
+    "up_all_1": true,
+    "up_points": 37,
+    "sha256": "3df450ec491bf907e8399ddcd7f93fba7e872d2e56f47d36ff914c9be2d9b5b9"
+  },
+  "summary_file": "runs/latency-r2-summary.json",
+  "summary_sha256": "680eed0c2028330b246367d324c53460f489219177e5c416ca04a200da80fc6d",
+  "samples_file": "runs/latency-r2-samples.json"
+}

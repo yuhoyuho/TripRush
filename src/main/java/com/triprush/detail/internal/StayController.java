@@ -20,10 +20,12 @@ import org.springframework.web.bind.annotation.RestController;
 class StayController {
     private final StayDetailService service;
     private final LongSupplier nanoClock;
+    private final ApiOutcomeMetrics metrics;
 
-    StayController(StayDetailService service, LongSupplier nanoClock) {
+    StayController(StayDetailService service, LongSupplier nanoClock, ApiOutcomeMetrics metrics) {
         this.service = service;
         this.nanoClock = nanoClock;
+        this.metrics = metrics;
     }
 
     @GetMapping(path = "/stays/{stayId}/detail", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -33,7 +35,9 @@ class StayController {
         long entry = RequestEntryFilter.entryNanos(request, nanoClock);
         long id = StayRequestParser.stayId(stayId);
         StayConditions conditions = StayRequestParser.conditions(checkIn, checkOut, guests);
-        return switch (service.detail(id, conditions, entry)) {
+        StayDetailService.DetailOutcome outcome = service.detail(id, conditions, entry);
+        metrics.detail(outcome);
+        return switch (outcome) {
             case StayDetailService.DetailOutcome.Found found ->
                     ResponseEntity.ok(ApiBodies.detail(found.stay(), found.offers(), found.reviews()));
             case StayDetailService.DetailOutcome.NotFound notFound -> error(HttpStatus.NOT_FOUND, "STAY_NOT_FOUND");
@@ -49,7 +53,10 @@ class StayController {
         long entry = RequestEntryFilter.entryNanos(request, nanoClock);
         long id = StayRequestParser.stayId(stayId);
         StayRequestParser.PriceCheckRequest parsed = StayRequestParser.priceCheck(body);
-        return switch (service.priceCheck(id, parsed.conditions(), parsed.selection(), parsed.displayedPrice(), entry)) {
+        StayDetailService.PriceCheckOutcome outcome =
+                service.priceCheck(id, parsed.conditions(), parsed.selection(), parsed.displayedPrice(), entry);
+        metrics.priceCheck(outcome);
+        return switch (outcome) {
             case StayDetailService.PriceCheckOutcome.Checked checked -> ResponseEntity
                     .status(status(checked.result())).body(ApiBodies.priceCheck(checked.result()));
             case StayDetailService.PriceCheckOutcome.NotFound notFound -> error(HttpStatus.NOT_FOUND, "STAY_NOT_FOUND");

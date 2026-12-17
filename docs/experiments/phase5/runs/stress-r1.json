@@ -1,0 +1,342 @@
+{
+  "run": "stress-r1",
+  "scenario": "stress",
+  "mode": "stress",
+  "rep": 1,
+  "config": {
+    "profile": "cg4",
+    "execution": "sequential",
+    "detail_cache": "ON",
+    "detail_overall": "1000ms",
+    "price_check_overall": "850ms",
+    "supplier_stage": "550ms"
+  },
+  "rate": 110,
+  "warmup_seconds": 60,
+  "measure_seconds": 180,
+  "host": {
+    "before": {
+      "power": "AC",
+      "low_power_mode": "0",
+      "loadavg_1m": 3.34,
+      "at": 1797521729.4,
+      "waited_s": 0
+    },
+    "after": {
+      "power": "AC",
+      "low_power_mode": "0",
+      "loadavg_1m": 8.5,
+      "at": 1797521973.9
+    }
+  },
+  "started_at": "2026-12-17T15:35:33+00:00",
+  "started_epoch": 1797521733.052,
+  "k6_finished_epoch": 1797521973.574,
+  "k6_exit": 0,
+  "k6_stderr_tail": "",
+  "generator": {
+    "vus_peak": 22,
+    "vus_max": 1155,
+    "limited": false,
+    "k6_cpu_seconds": 31.0,
+    "k6_cpu_cores_mean": 0.129
+  },
+  "valid": true,
+  "reasons": [],
+  "observations": [],
+  "stages": {
+    "s1": {
+      "offset_s": 0,
+      "seconds": 60,
+      "kind": "detail",
+      "k6": {
+        "target_rate": 110,
+        "planned": 6600,
+        "started": 6601,
+        "dropped": 0,
+        "achieved_rate": 110.02,
+        "completed_requests": 6601,
+        "failed_rate": 0,
+        "checks_rate": 1,
+        "partial_rate": 0.00045447659445538557,
+        "p50_ms": 54.667,
+        "p90_ms": 104.263,
+        "p95_ms": 110.649,
+        "p99_ms": 204.857,
+        "max_ms": 229.645,
+        "offers_available": 6598,
+        "offers_sold_out": 0,
+        "offers_unknown": 3,
+        "reviews_unavailable": 0,
+        "status_200": 6601,
+        "status_503_stay": 0,
+        "status_other": 0,
+        "recheck_confirmed": 0,
+        "recheck_price_changed": 0,
+        "recheck_sold_out": 0,
+        "recheck_price_check_unavailable": 0,
+        "recheck_stay_not_found": 0,
+        "recheck_stay_data_unavailable": 0,
+        "recheck_invalid": 0,
+        "recheck_other": 0
+      },
+      "ratios": {
+        "denominator_started": 6601,
+        "dropped_of_planned": 0.0,
+        "http_success_rate": 1.0,
+        "http_failure_rate": 0.0,
+        "partial_rate_of_200": 0.000454,
+        "offer_state_known_rate": 0.999546,
+        "valid_price_rate": 0.999546
+      },
+      "resources": {
+        "samples": 30,
+        "process_cpu_mean": 0.105,
+        "process_cpu_peak": 0.188,
+        "system_cpu_mean": 0.106,
+        "tomcat_busy_median": 8.0,
+        "tomcat_busy_peak": 10.0,
+        "tomcat_busy_share_of_max_peak": 0.05,
+        "hikari_active_peak": 1.0,
+        "hikari_pending_share": 0.0,
+        "supplier_pool_leased_peak": 9.0,
+        "supplier_pool_pending_share": 0.0,
+        "bulkhead_min_available": 3.0,
+        "bulkhead_empty_share": 0.0,
+        "jvm_live_threads_peak": 51.0,
+        "heap_used_peak_mb": 78.1
+      },
+      "saturated": []
+    },
+    "s2": {
+      "offset_s": 60,
+      "seconds": 60,
+      "kind": "detail",
+      "k6": {
+        "target_rate": 165,
+        "planned": 9900,
+        "started": 9901,
+        "dropped": 0,
+        "achieved_rate": 165.02,
+        "completed_requests": 9901,
+        "failed_rate": 0.000100999899000101,
+        "checks_rate": 1,
+        "partial_rate": 0.07292929292929293,
+        "p50_ms": 53.591,
+        "p90_ms": 103.837,
+        "p95_ms": 201.876,
+        "p99_ms": 209.525,
+        "max_ms": 597.032,
+        "offers_available": 9186,
+        "offers_sold_out": 0,
+        "offers_unknown": 714,
+        "reviews_unavailable": 8,
+        "status_200": 9900,
+        "status_503_stay": 1,
+        "status_other": 0,
+        "recheck_confirmed": 0,
+        "recheck_price_changed": 0,
+        "recheck_sold_out": 0,
+        "recheck_price_check_unavailable": 0,
+        "recheck_stay_not_found": 0,
+        "recheck_stay_data_unavailable": 0,
+        "recheck_invalid": 0,
+        "recheck_other": 0
+      },
+      "ratios": {
+        "denominator_started": 9901,
+        "dropped_of_planned": 0.0,
+        "http_success_rate": 0.999899,
+        "http_failure_rate": 0.000101,
+        "partial_rate_of_200": 0.072929,
+        "offer_state_known_rate": 0.927785,
+        "valid_price_rate": 0.927785
+      },
+      "resources": {
+        "samples": 30,
+        "process_cpu_mean": 0.157,
+        "process_cpu_peak": 1.0,
+        "system_cpu_mean": 0.149,
+        "tomcat_busy_median": 12.0,
+        "tomcat_busy_peak": 13.0,
+        "tomcat_busy_share_of_max_peak": 0.065,
+        "hikari_active_peak": 1.0,
+        "hikari_pending_share": 0.0,
+        "supplier_pool_leased_peak": 12.0,
+        "supplier_pool_pending_share": 0.0,
+        "bulkhead_min_available": 0.0,
+        "bulkhead_empty_share": 0.3,
+        "jvm_live_threads_peak": 85.0,
+        "heap_used_peak_mb": 100.2
+      },
+      "saturated": [
+        "bulkhead"
+      ]
+    },
+    "s3": {
+      "offset_s": 120,
+      "seconds": 60,
+      "kind": "detail",
+      "k6": {
+        "target_rate": 220,
+        "planned": 13200,
+        "started": 13200,
+        "dropped": 0,
+        "achieved_rate": 220.0,
+        "completed_requests": 13200,
+        "failed_rate": 0,
+        "checks_rate": 1,
+        "partial_rate": 0.23196969696969696,
+        "p50_ms": 52.641,
+        "p90_ms": 102.7154,
+        "p95_ms": 104.43065,
+        "p99_ms": 203.57516999999999,
+        "max_ms": 222.749,
+        "offers_available": 10138,
+        "offers_sold_out": 0,
+        "offers_unknown": 3062,
+        "reviews_unavailable": 0,
+        "status_200": 13200,
+        "status_503_stay": 0,
+        "status_other": 0,
+        "recheck_confirmed": 0,
+        "recheck_price_changed": 0,
+        "recheck_sold_out": 0,
+        "recheck_price_check_unavailable": 0,
+        "recheck_stay_not_found": 0,
+        "recheck_stay_data_unavailable": 0,
+        "recheck_invalid": 0,
+        "recheck_other": 0
+      },
+      "ratios": {
+        "denominator_started": 13200,
+        "dropped_of_planned": 0.0,
+        "http_success_rate": 1.0,
+        "http_failure_rate": 0.0,
+        "partial_rate_of_200": 0.23197,
+        "offer_state_known_rate": 0.76803,
+        "valid_price_rate": 0.76803
+      },
+      "resources": {
+        "samples": 29,
+        "process_cpu_mean": 0.108,
+        "process_cpu_peak": 0.15,
+        "system_cpu_mean": 0.107,
+        "tomcat_busy_median": 12.0,
+        "tomcat_busy_peak": 13.0,
+        "tomcat_busy_share_of_max_peak": 0.065,
+        "hikari_active_peak": 1.0,
+        "hikari_pending_share": 0.0,
+        "supplier_pool_leased_peak": 12.0,
+        "supplier_pool_pending_share": 0.0,
+        "bulkhead_min_available": 0.0,
+        "bulkhead_empty_share": 0.345,
+        "jvm_live_threads_peak": 87.0,
+        "heap_used_peak_mb": 113.4
+      },
+      "saturated": [
+        "bulkhead"
+      ]
+    }
+  },
+  "measure_resources": {
+    "samples": 89,
+    "process_cpu_mean": 0.123,
+    "process_cpu_peak": 1.0,
+    "system_cpu_mean": 0.12,
+    "tomcat_busy_median": 12.0,
+    "tomcat_busy_peak": 13.0,
+    "tomcat_busy_share_of_max_peak": 0.065,
+    "hikari_active_peak": 1.0,
+    "hikari_pending_share": 0.0,
+    "supplier_pool_leased_peak": 12.0,
+    "supplier_pool_pending_share": 0.0,
+    "bulkhead_min_available": 0.0,
+    "bulkhead_empty_share": 0.213,
+    "jvm_live_threads_peak": 87.0,
+    "heap_used_peak_mb": 113.4
+  },
+  "fault_events": [],
+  "circuit_timeline": {
+    "offers": [
+      {
+        "offset_s": 0.0,
+        "state": "CLOSED"
+      }
+    ],
+    "recheck": [
+      {
+        "offset_s": 0.0,
+        "state": "CLOSED"
+      }
+    ]
+  },
+  "snapshot_offset_s": 60.0,
+  "drain": {
+    "idle": true,
+    "seconds_after_k6": 0.25,
+    "state": {
+      "hikari_active": 0.0,
+      "hikari_pending": 0.0,
+      "supplier_pool_leased": 0.0,
+      "supplier_pool_pending": 0.0,
+      "supplier_pool_max": 50.0,
+      "tomcat_busy": 1.0,
+      "tomcat_max": 200.0,
+      "process_cpu": 0.025,
+      "jvm_live_threads": 105.0,
+      "circuit_offers": 0.0,
+      "bulkhead_available": 12.0,
+      "bulkhead_max": 12.0,
+      "attempts_total": 32496.0,
+      "rejections_total": 3806.0,
+      "circuit_recheck": 0.0,
+      "heap_used": 115345856.0,
+      "system_cpu": 0.018225
+    }
+  },
+  "counters_delta": {
+    "attempts": {
+      "offers|success": 25950.0
+    },
+    "rejections": {
+      "offers|bulkhead_full": 3779.0
+    },
+    "transitions": {},
+    "detail_responses": {
+      "FOUND|AVAILABLE|AVAILABLE": 20571.0,
+      "FOUND|AVAILABLE|EMPTY": 5371.0,
+      "FOUND|AVAILABLE|UNAVAILABLE": 8.0,
+      "STAY_UNAVAILABLE|NONE|NONE": 1.0,
+      "FOUND|UNKNOWN|AVAILABLE": 2970.0,
+      "FOUND|UNKNOWN|EMPTY": 809.0
+    },
+    "price_check_results": {},
+    "server_requests": {
+      "/stays/{stayId}/detail|503": 1.0,
+      "/actuator/prometheus|200": 127.0,
+      "/stays/{stayId}/detail|200": 29729.0
+    },
+    "cache_gets": {
+      "stayDetail|hit": 23103.0,
+      "stayDetail|miss": 6620.0
+    },
+    "catalog_loads": {
+      "found": 6620.0
+    },
+    "gc_pause": {
+      "count": 84.0,
+      "seconds": 1.016
+    },
+    "mysql_com_select": 36302
+  },
+  "prometheus": {
+    "file": "runs/stress-r1-prometheus.json",
+    "up_all_1": true,
+    "up_points": 37,
+    "sha256": "033b6286c8d1e0af2664f1e24f981a4bc40b883307ad4dd659d75dc05a3ea0b9"
+  },
+  "summary_file": "runs/stress-r1-summary.json",
+  "summary_sha256": "f0cd1e8a6e4e73a9db9e0ba7121eb6045b35c831b665ea4a9889cd136288b104",
+  "samples_file": "runs/stress-r1-samples.json"
+}

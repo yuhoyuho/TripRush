@@ -85,8 +85,10 @@ def wiremock(method, path, payload=None):
 def clear_faults():
     wiremock("POST", "/mappings/reset")
     count = len(wiremock("GET", "/mappings")["mappings"])
-    if count != 3:
-        raise SystemExit(f"wiremock reset left {count} mappings, expected the 3 latency tiers")
+    # The file mappings: three offers latency tiers, and since Phase 5 three price-check tiers.
+    expected = len(list((bl.PERF / "wiremock" / "mappings").glob("*.json")))
+    if count != expected:
+        raise SystemExit(f"wiremock reset left {count} mappings, expected the {expected} file mappings")
 
 
 def apply_fault(kind):
