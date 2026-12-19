@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:55:38.528Z" hostname="iyuhoui-MacBookAir.local" time="3.38">
+  <properties/>
+  <testcase name="responseTimeoutsAreFailureSamples()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="3.058"/>
+  <testcase name="bulkheadRejectionsSendNothingAndPermitsAndConnectionsReturn()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="0.23"/>
+  <testcase name="contractualInvalidSelectionIsExcludedButUnconfirmed4xxIsAFailure()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="0.047"/>
+  <testcase name="serverErrorsAndThrottlingOpenTheCircuitAndOpenSendsNothing()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="0.015"/>
+  <testcase name="halfOpenTrialsRecoverThenARelapseReopens()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

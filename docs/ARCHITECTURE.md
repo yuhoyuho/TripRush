@@ -8,6 +8,71 @@ PROJECT_PLAN 3절의 모듈 경계를 구현 단위로 확정한다. 정책의 �
 - 로컬과 실험 환경은 Docker Compose로 앱·MySQL 8.4.13·WireMock 3.13.2·Prometheus·Grafana를 띄운다. 이미지 태그와 다이제스트는 ADR-0001을 따른다.
 - 루트 패키지 `com.triprush`에 `TripRushApplication`을 두고 `detail`, `catalog`, `review`, `offer`를 직속 하위 패키지(모듈)로 둔다.
 
+## 다이어그램
+
+### 실행 구성
+
+```mermaid
+flowchart LR
+    client["클라이언트 / k6"] -->|"HTTP :18080"| app
+    subgraph compose["Docker Compose (perf/compose.yaml, 이미지 다이제스트 고정)"]
+        app["TripRush 앱<br/>Spring Boot 4.1.3 · Java 21<br/>2 CPU / 1 GiB"]
+        mysql[("MySQL 8.4.13<br/>Flyway 스키마")]
+        wiremock["WireMock 3.13.2<br/>모의 제휴사"]
+        prometheus["Prometheus"]
+        grafana["Grafana"]
+        app -->|"JDBC · Hikari 10"| mysql
+        app -->|"HttpClient 5 · 풀 50"| wiremock
+        prometheus -->|"/actuator/prometheus 5s"| app
+        grafana --> prometheus
+    end
+```
+
+### 모듈 의존 방향
+
+```mermaid
+flowchart TB
+    detail["detail<br/>HTTP 진입점 · 오케스트레이션 · RequestDeadline"]
+    catalog["catalog<br/>stays · Caffeine 캐시"]
+    review["review<br/>stay_review_summaries"]
+    offer["offer<br/>제휴사 포트 · 가격 비교 · 복원력"]
+    detail --> catalog
+    detail --> review
+    detail --> offer
+```
+
+`detail → catalog, review, offer`만 허용한다. 세 모듈은 서로 참조하지 않는다(`allowedDependencies = {}`). `ModularityTest`가 이 규칙을 검사한다.
+
+### 숙소 상세 조회 흐름 (기본: 순차)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as 클라이언트
+    participant D as detail
+    participant CA as catalog
+    participant R as review
+    participant O as offer
+    participant S as 제휴사
+    C->>D: GET /stays/{id}/detail
+    D->>D: RequestDeadline 시작 (전체 1,000ms)
+    D->>CA: findForDetail (숙소 단계 200ms, 캐시 경유)
+    alt 숙소 없음/비활성
+        D-->>C: 404 STAY_NOT_FOUND (제휴사 미호출)
+    else 조회 실패·예산 소진
+        D-->>C: 503 STAY_DATA_UNAVAILABLE (제휴사 미호출)
+    end
+    D->>R: 리뷰 요약 (150ms)
+    D->>O: offers (제휴사 단계 550ms)
+    O->>O: Bulkhead 12 → Circuit Breaker → 잔여 예산으로 HTTP 제한 축소
+    O->>S: GET offers (DB 트랜잭션 밖)
+    S-->>O: 객실·요금 또는 실패
+    O-->>D: AVAILABLE / SOLD_OUT / UNKNOWN
+    D-->>C: 200 (offers UNKNOWN 또는 reviews UNAVAILABLE이면 partial=true)
+```
+
+가격 재확인(`POST /stays/{id}/price-check`)은 같은 순서지만 `catalog.currentSaleState`로 캐시를 우회하고, 리뷰를 읽지 않으며, 제휴사 실패를 `503 PRICE_CHECK_UNAVAILABLE`로 돌려준다. 병렬 대안(`cg5`)은 리뷰와 offers를 전용 Executor에서 동시에 실행한다([ADR-0006](adr/0006-parallel-optional-areas.md)). 시한 값은 목표 조합 기준이다(기본 설정은 전체 5s, 제휴사 4s).
+
 ## 모듈과 공개 API
 
 | 모듈 | `allowedDependencies` | 공개 타입(모듈 루트) | 내부(`internal`) |

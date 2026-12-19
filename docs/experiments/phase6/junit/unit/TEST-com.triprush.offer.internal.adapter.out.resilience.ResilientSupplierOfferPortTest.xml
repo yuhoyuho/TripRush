@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:54:54.163Z" hostname="iyuhoui-MacBookAir.local" time="0.023">
+  <properties/>
+  <testcase name="halfOpenFailureReopensForAnotherFullWait()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.007"/>
+  <testcase name="bothGuardsOffReturnsTheAdapterUnchanged()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
+  <testcase name="lateValidAnswerIsASlowSuccessNotAFailure()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
+  <testcase name="halfOpenIgnoredOutcomesReturnTrialPermits()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
+  <testcase name="opensAtMinimumCallsAndBlocksPhysicalCallsWhileReturningTheBulkheadPermit()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
+  <testcase name="openWaitsTenSecondsThenHalfOpenTrialsCloseTheCircuit()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
+  <testcase name="appliesPlanInitialValues()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
+  <testcase name="ignoredOutcomesAreNotSamples()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
+  <testcase name="halfOpenBulkheadRejectionsKeepTrialPermitsAndSamples()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
+  <testcase name="unexpectedAdapterFaultIsRecordedOnceAndReleasesThePermit()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
+  <testcase name="repetition 1 of 5" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.002"/>
+  <testcase name="repetition 2 of 5" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
+  <testcase name="repetition 3 of 5" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
+  <testcase name="repetition 4 of 5" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
+  <testcase name="repetition 5 of 5" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
+  <testcase name="halfOpenAllowsExactlyThreeConcurrentTrials()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
+  <testcase name="slowSuccessesAloneOpenTheCircuit()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
+  <testcase name="deadlineCutPastTheSlowThresholdIsASlowSampleSoTheCircuitStillOpens()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
+  <testcase name="classifiesSupplierOutcomes()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
+  <testcase name="operationsHaveSeparateCircuits()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
+  <testcase name="unsentBudgetExhaustionIsNeverASampleEvenAfterALongDelay()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
+  <system-out><![CDATA[15:54:54.176 [Test worker] WARN io.micrometer.core.instrument.MeterRegistry -- This Gauge has been already registered (MeterId{name='triprush.supplier.bulkhead.available', tags=[]}), the registration will be ignored. Note that subsequent logs will be logged at debug level.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

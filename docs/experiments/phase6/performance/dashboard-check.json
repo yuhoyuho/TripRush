@@ -1,0 +1,392 @@
+{
+  "checked_at": "2026-12-19T07:06:23+00:00",
+  "window": {
+    "from": 1797663499,
+    "to": 1797663984
+  },
+  "health": {
+    "database": "ok",
+    "version": "13.3.3",
+    "commit": "7d4519f76bb81ccccbce79f9743bb2e2adf6a814"
+  },
+  "dashboard": {
+    "uid": "triprush-phase5",
+    "title": "TripRush — 상세·재확인 성능과 복원력",
+    "version": 1
+  },
+  "panels": [
+    {
+      "title": "요청 처리율 (route, status)",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "{{uri}} {{status}}",
+          "frames": 3,
+          "points": 144,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "상세 서버 지연 p50/p95/p99",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "p50",
+          "frames": 1,
+          "points": 52,
+          "error": null
+        },
+        {
+          "refId": "B",
+          "legend": "p95",
+          "frames": 1,
+          "points": 52,
+          "error": null
+        },
+        {
+          "refId": "C",
+          "legend": "p99",
+          "frames": 1,
+          "points": 52,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "상세 응답 상태 (offers × reviews)",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "{{offers}} / {{reviews}}",
+          "frames": 4,
+          "points": 199,
+          "error": null
+        },
+        {
+          "refId": "B",
+          "legend": "{{result}}",
+          "frames": 1,
+          "points": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "부분 응답률 · 요금 상태 확인율",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "partial / 상세 200",
+          "frames": 1,
+          "points": 49,
+          "error": null
+        },
+        {
+          "refId": "B",
+          "legend": "AVAILABLE+SOLD_OUT / 상세 결과",
+          "frames": 1,
+          "points": 52,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "재확인 결과",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "{{result}}",
+          "frames": 2,
+          "points": 92,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "재확인 서버 지연 p50/p95/p99",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "p50",
+          "frames": 1,
+          "points": 46,
+          "error": null
+        },
+        {
+          "refId": "B",
+          "legend": "p95",
+          "frames": 1,
+          "points": 46,
+          "error": null
+        },
+        {
+          "refId": "C",
+          "legend": "p99",
+          "frames": 1,
+          "points": 46,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "물리 HTTP 시도 (operation, result)",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "{{operation}} {{result}}",
+          "frames": 3,
+          "points": 132,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "차단·거부 (operation, reason)",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "{{operation}} {{reason}}",
+          "frames": 3,
+          "points": 129,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "서킷 상태 (0 CLOSED, 1 OPEN, 2 HALF_OPEN)",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "{{operation}}",
+          "frames": 2,
+          "points": 190,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "Bulkhead 허용권",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "available",
+          "frames": 1,
+          "points": 95,
+          "error": null
+        },
+        {
+          "refId": "B",
+          "legend": "max",
+          "frames": 1,
+          "points": 95,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "제휴사 HTTP 풀",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "{{state}}",
+          "frames": 4,
+          "points": 384,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "HikariCP 연결",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "active",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        },
+        {
+          "refId": "B",
+          "legend": "idle",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        },
+        {
+          "refId": "C",
+          "legend": "pending",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        },
+        {
+          "refId": "D",
+          "legend": "max",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "상세 캐시 hit rate",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "hit/(hit+miss)",
+          "frames": 1,
+          "points": 95,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "캐시 로딩·eviction",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "load {{result}}",
+          "frames": 3,
+          "points": 294,
+          "error": null
+        },
+        {
+          "refId": "B",
+          "legend": "eviction",
+          "frames": 1,
+          "points": 95,
+          "error": null
+        },
+        {
+          "refId": "C",
+          "legend": "loading in flight",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "CPU (프로세스·시스템, 컨테이너 CPU 기준 정규화)",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "process",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        },
+        {
+          "refId": "B",
+          "legend": "system",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "JVM Heap",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "used",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        },
+        {
+          "refId": "B",
+          "legend": "max",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "GC 정지 (초/초, 횟수/초)",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "pause s/s",
+          "frames": 1,
+          "points": 98,
+          "error": null
+        },
+        {
+          "refId": "B",
+          "legend": "pauses/s",
+          "frames": 1,
+          "points": 98,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "Tomcat 스레드",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "busy",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        },
+        {
+          "refId": "B",
+          "legend": "current",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        },
+        {
+          "refId": "C",
+          "legend": "max",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        },
+        {
+          "refId": "D",
+          "legend": "JVM live",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "선택 영역 Executor (병렬 비교군)",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "{{name}} active",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        },
+        {
+          "refId": "B",
+          "legend": "{{name}} queued",
+          "frames": 1,
+          "points": 96,
+          "error": null
+        }
+      ]
+    },
+    {
+      "title": "선택 영역 결과 (area, result)",
+      "targets": [
+        {
+          "refId": "A",
+          "legend": "{{area}} {{result}}",
+          "frames": 1,
+          "points": 0,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

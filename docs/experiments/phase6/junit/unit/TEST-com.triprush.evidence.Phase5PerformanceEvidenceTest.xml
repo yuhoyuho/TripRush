@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.triprush.evidence.Phase5PerformanceEvidenceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:54:54.070Z" hostname="iyuhoui-MacBookAir.local" time="0.073">
+  <properties/>
+  <testcase name="recoveryRunsCloseAfterTheClearAndReopenOnTheRefault()" classname="com.triprush.evidence.Phase5PerformanceEvidenceTest" time="0.017"/>
+  <testcase name="theProvisionedDashboardAnswersEveryPanelFromPrometheus()" classname="com.triprush.evidence.Phase5PerformanceEvidenceTest" time="0.002"/>
+  <testcase name="hypothesisVerdictsFollowFromTheValidRuns()" classname="com.triprush.evidence.Phase5PerformanceEvidenceTest" time="0.002"/>
+  <testcase name="confirmationsAndPricesOnlyComeFromSuccessfulSupplierCalls()" classname="com.triprush.evidence.Phase5PerformanceEvidenceTest" time="0.002"/>
+  <testcase name="everyScenarioHasItsValidRunsUnderTheFixedProtocol()" classname="com.triprush.evidence.Phase5PerformanceEvidenceTest" time="0.016"/>
+  <testcase name="statesPartitionTheStartedRequestsAndRatiosUseThemAsDenominator()" classname="com.triprush.evidence.Phase5PerformanceEvidenceTest" time="0.004"/>
+  <testcase name="recordsMatchTheRawK6SummariesAndPrometheusAnswers()" classname="com.triprush.evidence.Phase5PerformanceEvidenceTest" time="0.021"/>
+  <testcase name="appOutcomeCountersAgreeWithK6()" classname="com.triprush.evidence.Phase5PerformanceEvidenceTest" time="0.002"/>
+  <testcase name="everyRunReturnsItsResourcesAfterTheLoad()" classname="com.triprush.evidence.Phase5PerformanceEvidenceTest" time="0.002"/>
+  <testcase name="stressAndSpikeVerdictsFollowFromTheStageRecords()" classname="com.triprush.evidence.Phase5PerformanceEvidenceTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

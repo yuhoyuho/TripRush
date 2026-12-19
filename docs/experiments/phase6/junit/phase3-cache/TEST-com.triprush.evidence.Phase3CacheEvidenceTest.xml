@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.triprush.evidence.Phase3CacheEvidenceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:57:11.196Z" hostname="iyuhoui-MacBookAir.local" time="0.041">
+  <properties/>
+  <testcase name="cacheOffLoadsTheStayOnEveryRequest()" classname="com.triprush.evidence.Phase3CacheEvidenceTest" time="0.02"/>
+  <testcase name="controlledExpiryReloadsOnceWithAtomicLoadingAndManyTimesWithout()" classname="com.triprush.evidence.Phase3CacheEvidenceTest" time="0.006"/>
+  <testcase name="popularKeyCacheCutsStayLoadsAndServerSelects()" classname="com.triprush.evidence.Phase3CacheEvidenceTest" time="0.007"/>
+  <testcase name="bothGroupsHaveThreeValidRunsAtTheBaselineRate()" classname="com.triprush.evidence.Phase3CacheEvidenceTest" time="0.005"/>
+  <testcase name="recordsMatchTheRawK6Summaries()" classname="com.triprush.evidence.Phase3CacheEvidenceTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

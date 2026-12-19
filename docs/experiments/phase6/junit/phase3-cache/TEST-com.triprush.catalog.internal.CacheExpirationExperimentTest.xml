@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.triprush.catalog.internal.CacheExpirationExperimentTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:56:44.292Z" hostname="iyuhoui-MacBookAir.local" time="20.527">
+  <properties/>
+  <testcase name="atomicLoadingConvergesToOneReloadPerExpiry()" classname="com.triprush.catalog.internal.CacheExpirationExperimentTest" time="20.527"/>
+  <system-out><![CDATA[
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-12-19T15:56:37.101+09:00  INFO 43474 --- [triprush] [    Test worker] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-19T15:56:37.103+09:00  INFO 43474 --- [triprush] [    Test worker] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-19T15:56:37.105+09:00  INFO 43474 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
+2026-12-19T15:56:37.176+09:00  INFO 43474 --- [triprush] [    Test worker] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-19T15:56:37.302+09:00  INFO 43474 --- [triprush] [    Test worker] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+2026-12-19T15:56:37.302+09:00  INFO 43474 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-19T15:56:37.312+09:00  INFO 43474 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : Connected to docker:
+  Server Version: 29.5.2
+  API Version: 1.54
+  Operating System: Docker Desktop
+  Total Memory: 7936 MB
+  Labels:
+    com.docker.desktop.address=unix://$HOME/Library/Containers/com.docker.docker/Data/docker-cli.sock
+2026-12-19T15:56:37.432+09:00  INFO 43474 --- [triprush] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
+2026-12-19T15:56:37.510+09:00  INFO 43474 --- [triprush] [    Test worker] o.t.utility.RegistryAuthLocator          : Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+2026-12-19T15:56:37.563+09:00  INFO 43474 --- [triprush] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: 03d1dc811f20cb0d1da3191fd83b45f4edd93e1b46ffe1a05b6c64b83be49483
+2026-12-19T15:56:37.787+09:00  INFO 43474 --- [triprush] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.355462S
+2026-12-19T15:56:37.791+09:00  INFO 43474 --- [triprush] [    Test worker] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-19T15:56:37.791+09:00  INFO 43474 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-19T15:56:37.791+09:00  INFO 43474 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-19T15:56:37.791+09:00  INFO 43474 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Creating container for image: mysql:8.4.13
+2026-12-19T15:56:37.861+09:00  INFO 43474 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Container mysql:8.4.13 is starting: 3cc72f4ecd6eea655b05c7a38e3eb49a4c18a36949e7fa61070f4fddd5bd8b76
+2026-12-19T15:56:38.019+09:00  INFO 43474 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Waiting for database connection to become available at jdbc:mysql://localhost:51393/test using query 'SELECT 1'
+2026-12-19T15:56:42.689+09:00  INFO 43474 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Container mysql:8.4.13 started in PT4.897696S
+2026-12-19T15:56:42.689+09:00  INFO 43474 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Container is started (JDBC URL: jdbc:mysql://localhost:51393/test)
+2026-12-19T15:56:42.695+09:00  INFO 43474 --- [triprush] [    Test worker] c.t.c.i.CacheExpirationExperimentTest    : Starting CacheExpirationExperimentTest using Java 21.0.10 with PID 43474 (started by $USER in $WORK/triprush)
+2026-12-19T15:56:42.695+09:00  INFO 43474 --- [triprush] [    Test worker] c.t.c.i.CacheExpirationExperimentTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T15:56:42.918+09:00  INFO 43474 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-19T15:56:42.938+09:00  INFO 43474 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 14 ms. Found 1 JPA repository interface.
+2026-12-19T15:56:43.094+09:00  INFO 43474 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-19T15:56:43.151+09:00  INFO 43474 --- [triprush] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7524125c
+2026-12-19T15:56:43.152+09:00  INFO 43474 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-19T15:56:43.159+09:00  INFO 43474 --- [triprush] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:51393/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-19T15:56:43.224+09:00  INFO 43474 --- [triprush] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `test`.`flyway_schema_history` does not exist yet
+2026-12-19T15:56:43.226+09:00  INFO 43474 --- [triprush] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.010s)
+2026-12-19T15:56:43.249+09:00  INFO 43474 --- [triprush] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `test`.`flyway_schema_history` ...
+2026-12-19T15:56:43.290+09:00  INFO 43474 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `test`: << Empty Schema >>
+2026-12-19T15:56:43.295+09:00  INFO 43474 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "1 - create catalog and review"
+2026-12-19T15:56:43.334+09:00  INFO 43474 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `test`, now at version v1 (execution time 00:00.021s)
+2026-12-19T15:56:43.373+09:00  INFO 43474 --- [triprush] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-19T15:56:43.387+09:00  INFO 43474 --- [triprush] [    Test worker] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-19T15:56:43.500+09:00  INFO 43474 --- [triprush] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-19T15:56:43.527+09:00  INFO 43474 --- [triprush] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:51393/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.13
+	Default catalog/schema: test/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-19T15:56:43.750+09:00  INFO 43474 --- [triprush] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-19T15:56:43.767+09:00  INFO 43474 --- [triprush] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-19T15:56:43.791+09:00  INFO 43474 --- [triprush] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-19T15:56:44.247+09:00  INFO 43474 --- [triprush] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-19T15:56:44.264+09:00  INFO 43474 --- [triprush] [    Test worker] c.t.c.i.CacheExpirationExperimentTest    : Started CacheExpirationExperimentTest in 7.242 seconds (process running for 7.642)
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically ($WORK/gradle-home/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.18.17/16c2b8827ef3d3bd0009885203ab81498b04b0a8/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

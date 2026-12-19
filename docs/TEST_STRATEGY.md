@@ -24,13 +24,15 @@ JUnit Jupiter 6.0.3(Boot BOM), AssertJ, Spring Boot Test, Testcontainers 2.0.5 M
 | 게이트 | 내용 | 시작 |
 |---|---|---|
 | `phase0-fixtures` | `spikes/phase0` 전체 검증(84건). JUnit XML을 하네스가 판정, 0건·실패·Skip이면 불통과 | Phase 0 |
-| `unit` | JUnit 태그 `integration`·`baseline`·`resilience-evidence`·`cache-evidence` 제외(Domain·Application·Architecture, 컨테이너 불필요) | Phase 1 등록 |
+| `unit` | JUnit 태그 `integration`·`baseline`·`resilience-evidence`·`cache-evidence`·`concurrency-evidence` 제외(Domain·Application·Architecture, 컨테이너 불필요). 제외하지 않은 `performance`·`performance-evidence`·`reproduction-evidence`도 함께 실행된다 | Phase 1 등록 |
 | `integration` | 태그 `integration`(MySQL Testcontainers, JVM 내 WireMock, MockMvc API) | Phase 1 등록 |
 | `critical` | 태그 `critical`(모듈 경계, DB 계약, 금액·판단표, 캐시 우회·로컬 실패 미호출, 시한) | Phase 1 등록 |
 | `phase1-baseline` | 태그 `baseline`: `docs/experiments/phase1/`의 R 탐색·기준선 3회와 원본 k6 요약 대조 | Phase 1 완료 |
 | `phase2-resilience` | 태그 `resilience-evidence`: `docs/experiments/phase2/`의 비교군 1–4·Deadline 비교·회복 전이와 원본 k6 요약 대조 | Phase 2 완료 |
 | `phase3-cache` | 태그 `cache`(실제 MySQL로 동일 키 로딩·실패 재로딩·다른 키·우회 SQL 수, 만료 실험 불변식)와 `cache-evidence`(`docs/experiments/phase3/`의 Hot Key OFF↔ON 3회씩·만료 기록과 원본 k6 요약 대조) | Phase 3 |
 | `phase4-concurrency` | 태그 `concurrency`(실제 스레드로 병렬 조합의 겹침·영역별 실패·단계 시한 비연장·늦은 결과 폐기·큐 거부·만료 큐 작업 I/O 미시작·MDC 전달과 정리, MySQL·WireMock으로 병렬 모드 API 계약과 진행 중 호출의 시한 절단 뒤 HTTP 연결·Bulkhead·Executor·DB 연결 반환)와 `concurrency-evidence`(`docs/experiments/phase4/`의 비교군 4↔5 기록과 원본 k6 요약 대조) | Phase 4 |
+| `phase5-performance` | 태그 `performance`(9.4 분모의 앱 결과 카운터)와 `performance-evidence`(`docs/experiments/phase5/`의 6개 시나리오×3회: k6·Prometheus 원본 SHA-256, 유효성 규칙, 상태별 분모, 앱 카운터 대 k6, 복구 전이, 자원 반환, Grafana 패널 쿼리, 가설 판정) | Phase 5 |
+| `phase6-reproduction` | 태그 `reproduction-evidence`: `docs/experiments/phase6/reproduction.json`(새 클론·빈 Gradle 홈에서 커밋의 게이트 9개 JUnit XML, 대표 시나리오 판정의 Phase 5 일치, Compose 스택 API·장애·관측 검사 16건, 정리 상태)과 현재 코드 입력 SHA-256 일치, 포트폴리오 문서 링크 | Phase 6 |
 
 공용 실행기 `scripts/verification/app-test-lib.sh`는 JDK 21·Docker를 확인하고 `cleanTest test -P{include,exclude}Tags=…`를 실행한 뒤 JUnit XML을 하네스에 넘긴다.
 

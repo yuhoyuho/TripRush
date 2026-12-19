@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.triprush.detail.ParallelDetailApiIntegrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:55:55.187Z" hostname="iyuhoui-MacBookAir.local" time="0.768">
+  <properties/>
+  <testcase name="reviewAndSupplierFailIndependentlyAndTogether()" classname="com.triprush.detail.ParallelDetailApiIntegrationTest" time="0.168"/>
+  <testcase name="missingStayStartsNoOptionalWork()" classname="com.triprush.detail.ParallelDetailApiIntegrationTest" time="0.012"/>
+  <testcase name="slowSupplierIsCutAtTheStageEndAndAllResourcesReturn()" classname="com.triprush.detail.ParallelDetailApiIntegrationTest" time="0.569"/>
+  <testcase name="normalDetailKeepsTheSequentialContract()" classname="com.triprush.detail.ParallelDetailApiIntegrationTest" time="0.017"/>
+  <system-out><![CDATA[
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-12-19T15:55:54.758+09:00  INFO 42382 --- [triprush] [    Test worker] c.t.d.ParallelDetailApiIntegrationTest   : Starting ParallelDetailApiIntegrationTest using Java 21.0.10 with PID 42382 (started by $USER in $WORK/triprush)
+2026-12-19T15:55:54.758+09:00  INFO 42382 --- [triprush] [    Test worker] c.t.d.ParallelDetailApiIntegrationTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T15:55:54.804+09:00  INFO 42382 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-19T15:55:54.809+09:00  INFO 42382 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 1 JPA repository interface.
+2026-12-19T15:55:54.837+09:00  INFO 42382 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-19T15:55:54.844+09:00  INFO 42382 --- [triprush] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5f9df1fa
+2026-12-19T15:55:54.844+09:00  INFO 42382 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-19T15:55:54.844+09:00  INFO 42382 --- [triprush] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:51131/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-19T15:55:54.853+09:00  INFO 42382 --- [triprush] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.002s)
+2026-12-19T15:55:54.858+09:00  INFO 42382 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `test`: 1
+2026-12-19T15:55:54.858+09:00  INFO 42382 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Schema `test` is up to date. No migration necessary.
+2026-12-19T15:55:54.865+09:00  INFO 42382 --- [triprush] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-19T15:55:54.870+09:00  INFO 42382 --- [triprush] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-19T15:55:54.871+09:00  INFO 42382 --- [triprush] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:51131/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.13
+	Default catalog/schema: test/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-19T15:55:54.881+09:00  INFO 42382 --- [triprush] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-19T15:55:54.885+09:00  INFO 42382 --- [triprush] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-19T15:55:55.163+09:00  INFO 42382 --- [triprush] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-19T15:55:55.164+09:00  INFO 42382 --- [triprush] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T15:55:55.165+09:00  INFO 42382 --- [triprush] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-19T15:55:55.170+09:00  INFO 42382 --- [triprush] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+2026-12-19T15:55:55.183+09:00  INFO 42382 --- [triprush] [    Test worker] c.t.d.ParallelDetailApiIntegrationTest   : Started ParallelDetailApiIntegrationTest in 0.432 seconds (process running for 9.635)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

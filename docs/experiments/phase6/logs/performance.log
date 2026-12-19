@@ -1,0 +1,15 @@
+[15:57:28] build jar (JDK 21)
+[15:57:31] generate seed
+[15:57:31] start stack from a clean state
+[15:57:42] load seed
+[15:57:43] smoke ok
+[15:57:44] 2 runs planned
+[15:57:44] [1/2] normal-r1
+[15:57:44] normal-r1: host load 7.31 > 6.0, waiting
+[15:58:18] normal-r1: target combination, steady at R=110, faults []
+[16:02:19] normal-r1: measure:p95=201ms,drop=0 k6cpu=0.091 drain=0.19s -> valid
+[16:02:19] [2/2] recheck-r1
+[16:02:23] recheck-r1: target combination, recheck at R=110, faults [(60, 'fail503'), (120, 'clear'), (180, 'fail503')]
+[16:06:23] recheck-r1: measure:p95=103ms,drop=0 k6cpu=0.102 drain=0.18s -> valid
+[16:06:23] grafana: 20 panels queried, without data: ['선택 영역 결과 (area, result)']
+[16:06:23] done: 2/2 valid runs -> $WORK/triprush/docs/experiments/phase5/results.json

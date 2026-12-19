@@ -1,0 +1,357 @@
+{
+  "experiment": "phase5-performance",
+  "rate": 110,
+  "warmup_seconds": 60,
+  "measure_seconds": 180,
+  "configuration": "target combination (cg4 sequential, cache ON, deadlines 1000/850/550ms)",
+  "note": "Per-run values in rep order; p95 is never averaged. Ratios use started requests (k6 iterations) as the denominator (9.4). Counter deltas run from the measure-start snapshot to k6 exit.",
+  "rules": {
+    "saturation": {
+      "cpu_mean": 0.85,
+      "tomcat_share": 0.9,
+      "pending_share": 0.2,
+      "bulkhead_empty_share": 0.2
+    },
+    "spike_tail": {
+      "p95_factor": 2.0,
+      "p95_slack_ms": 100.0,
+      "busy_slack": 2,
+      "pending_share_slack": 0.05
+    },
+    "rate_tolerance": 0.98
+  },
+  "environment": "environment.json",
+  "seed_manifest": "seed-manifest.json",
+  "dashboard_check": "dashboard-check.json",
+  "runs": 2,
+  "valid_runs": 2,
+  "cells": {
+    "normal": {
+      "runs": [
+        "normal-r1"
+      ],
+      "valid_runs": 1,
+      "reasons": [
+        []
+      ],
+      "observations": [
+        []
+      ],
+      "stages": {
+        "measure": {
+          "p50_ms": [
+            54.951
+          ],
+          "p95_ms": [
+            201.274
+          ],
+          "p99_ms": [
+            205.445
+          ],
+          "p95_ms_median_valid": 201.274,
+          "started": [
+            19801
+          ],
+          "dropped": [
+            0
+          ],
+          "achieved_rate": [
+            110.01
+          ],
+          "ratios": [
+            {
+              "denominator_started": 19801,
+              "dropped_of_planned": 0.0,
+              "http_success_rate": 1.0,
+              "http_failure_rate": 0.0,
+              "partial_rate_of_200": 0.00096,
+              "offer_state_known_rate": 0.99904,
+              "valid_price_rate": 0.99904
+            }
+          ],
+          "saturated": [
+            []
+          ],
+          "process_cpu_mean": [
+            0.095
+          ],
+          "tomcat_busy_peak": [
+            11.0
+          ],
+          "hikari_pending_share": [
+            0.0
+          ],
+          "bulkhead_min_available": [
+            2.0
+          ]
+        }
+      },
+      "attempts": [
+        {
+          "offers|success": 19809
+        }
+      ],
+      "rejections": [
+        {
+          "offers|bulkhead_full": 19
+        }
+      ],
+      "transitions": [
+        {}
+      ],
+      "price_check_results": [
+        {}
+      ],
+      "detail_responses": [
+        {
+          "FOUND|AVAILABLE|AVAILABLE": 15691,
+          "FOUND|AVAILABLE|EMPTY": 4118,
+          "FOUND|UNKNOWN|AVAILABLE": 15,
+          "FOUND|UNKNOWN|EMPTY": 4
+        }
+      ],
+      "cache_gets": [
+        {
+          "stayDetail|hit": 6601,
+          "stayDetail|miss": 13220
+        }
+      ],
+      "mysql_com_select": [
+        32998
+      ],
+      "drain_seconds": [
+        0.19
+      ],
+      "k6_cpu_cores_mean": [
+        0.091
+      ],
+      "circuit_timeline": [
+        {
+          "offers": [
+            {
+              "offset_s": -0.0,
+              "state": "CLOSED"
+            }
+          ],
+          "recheck": [
+            {
+              "offset_s": -0.0,
+              "state": "CLOSED"
+            }
+          ]
+        }
+      ]
+    },
+    "recheck": {
+      "runs": [
+        "recheck-r1"
+      ],
+      "valid_runs": 1,
+      "reasons": [
+        []
+      ],
+      "observations": [
+        []
+      ],
+      "stages": {
+        "measure": {
+          "p50_ms": [
+            3.27
+          ],
+          "p95_ms": [
+            102.777
+          ],
+          "p99_ms": [
+            203.137
+          ],
+          "p95_ms_median_valid": 102.777,
+          "started": [
+            19801
+          ],
+          "dropped": [
+            0
+          ],
+          "achieved_rate": [
+            110.01
+          ],
+          "ratios": [
+            {
+              "denominator_started": 19801,
+              "dropped_of_planned": 0.0,
+              "recheck_confirmed_rate": 0.330185,
+              "recheck_price_changed_rate": 0.0,
+              "recheck_sold_out_rate": 0.0,
+              "recheck_price_check_unavailable_rate": 0.669815,
+              "recheck_stay_not_found_rate": 0.0,
+              "recheck_stay_data_unavailable_rate": 0.0,
+              "recheck_invalid_rate": 0.0,
+              "recheck_other_rate": 0.0
+            }
+          ],
+          "saturated": [
+            []
+          ],
+          "process_cpu_mean": [
+            0.093
+          ],
+          "tomcat_busy_peak": [
+            12.0
+          ],
+          "hikari_pending_share": [
+            0.0
+          ],
+          "bulkhead_min_available": [
+            1.0
+          ]
+        }
+      },
+      "attempts": [
+        {
+          "recheck|http_status": 50,
+          "recheck|success": 6546
+        }
+      ],
+      "rejections": [
+        {
+          "recheck|bulkhead_full": 14,
+          "recheck|circuit_open": 13215
+        }
+      ],
+      "transitions": [
+        {
+          "recheck|CLOSED|OPEN": 2,
+          "recheck|HALF_OPEN|CLOSED": 1,
+          "recheck|HALF_OPEN|OPEN": 10,
+          "recheck|OPEN|HALF_OPEN": 11
+        }
+      ],
+      "price_check_results": [
+        {
+          "CONFIRMED": 6546,
+          "PRICE_CHECK_UNAVAILABLE": 13279
+        }
+      ],
+      "detail_responses": [
+        {}
+      ],
+      "cache_gets": [
+        {}
+      ],
+      "mysql_com_select": [
+        19796
+      ],
+      "drain_seconds": [
+        0.18
+      ],
+      "k6_cpu_cores_mean": [
+        0.102
+      ],
+      "circuit_timeline": [
+        {
+          "offers": [
+            {
+              "offset_s": -0.0,
+              "state": "CLOSED"
+            }
+          ],
+          "recheck": [
+            {
+              "offset_s": -0.0,
+              "state": "CLOSED"
+            },
+            {
+              "offset_s": 60.5,
+              "state": "OPEN"
+            },
+            {
+              "offset_s": 121.0,
+              "state": "CLOSED"
+            },
+            {
+              "offset_s": 181.5,
+              "state": "OPEN"
+            }
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "offers": {
+            "closed_after_clear_s": null,
+            "open_after_refault_s": null
+          },
+          "recheck": {
+            "closed_after_clear_s": 1.0,
+            "open_after_refault_s": 1.5
+          }
+        }
+      ]
+    }
+  },
+  "hypotheses": {
+    "normal_detail_p95_le_500ms": {
+      "scenario": "normal",
+      "stage": "measure",
+      "metric": "p95_ms",
+      "op": "le",
+      "limit": 500.0,
+      "values_valid_runs": [
+        201.274
+      ],
+      "verdict": "SUPPORTED"
+    },
+    "normal_http_success_ge_99_9pct": {
+      "scenario": "normal",
+      "stage": "measure",
+      "metric": "http_success_rate",
+      "op": "ge",
+      "limit": 0.999,
+      "values_valid_runs": [
+        1.0
+      ],
+      "verdict": "SUPPORTED"
+    },
+    "normal_valid_price_ge_99pct": {
+      "scenario": "normal",
+      "stage": "measure",
+      "metric": "valid_price_rate",
+      "op": "ge",
+      "limit": 0.99,
+      "values_valid_runs": [
+        0.99904
+      ],
+      "verdict": "SUPPORTED"
+    },
+    "normal_dropped_zero": {
+      "scenario": "normal",
+      "stage": "measure",
+      "metric": "dropped",
+      "op": "le",
+      "limit": 0,
+      "values_valid_runs": [
+        0
+      ],
+      "verdict": "SUPPORTED"
+    },
+    "latency_detail_p95_le_1000ms": {
+      "scenario": "latency",
+      "stage": "measure",
+      "metric": "p95_ms",
+      "op": "le",
+      "limit": 1000.0,
+      "values_valid_runs": [],
+      "verdict": null
+    },
+    "hotkey_hit_rate_ge_90pct": {
+      "source": "docs/experiments/phase3/hotkey-results.json cells.on.hit_rate",
+      "op": "ge",
+      "limit": 0.9,
+      "values_valid_runs": [
+        0.9666,
+        0.9666,
+        0.9666
+      ],
+      "verdict": "SUPPORTED"
+    }
+  }
+}

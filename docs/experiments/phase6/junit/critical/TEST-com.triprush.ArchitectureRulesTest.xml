@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.triprush.ArchitectureRulesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:55:46.415Z" hostname="iyuhoui-MacBookAir.local" time="0.027">
+  <properties/>
+  <testcase name="offerApplicationDoesNotReferenceAdapters()" classname="com.triprush.ArchitectureRulesTest" time="0.021"/>
+  <testcase name="publicModuleApisExposeNoAdapterPersistenceOrInternalTypes()" classname="com.triprush.ArchitectureRulesTest" time="0.004"/>
+  <testcase name="offerDomainIsPureJava()" classname="com.triprush.ArchitectureRulesTest" time="0.001"/>
+  <system-out><![CDATA[15:55:45.897 [Test worker] INFO com.tngtech.archunit.core.PluginLoader -- Detected Java version 21.0.10
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

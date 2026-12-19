@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.triprush.spike.phase0.ResilienceCombinationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:56:26.732Z" hostname="iyuhoui-MacBookAir.local" time="0.644">
+  <properties/>
+  <testcase name="concurrentCallsAreBoundedAndPermitsReturned()" classname="com.triprush.spike.phase0.ResilienceCombinationTest" time="0.003"/>
+  <testcase name="ignoredBudgetExhaustionReturnsTrialPermitExactlyOnce()" classname="com.triprush.spike.phase0.ResilienceCombinationTest" time="0.155"/>
+  <testcase name="openCircuitMakesNoPhysicalCallAndReturnsBulkheadPermit()" classname="com.triprush.spike.phase0.ResilienceCombinationTest" time="0.0"/>
+  <testcase name="bulkheadRejectionInHalfOpenKeepsTrialPermits()" classname="com.triprush.spike.phase0.ResilienceCombinationTest" time="0.158"/>
+  <testcase name="slowSuccessIsSampledAsSlow()" classname="com.triprush.spike.phase0.ResilienceCombinationTest" time="0.0"/>
+  <testcase name="failuresOpenAfterMinimumCallsAndSelectionErrorsAreNotSampled()" classname="com.triprush.spike.phase0.ResilienceCombinationTest" time="0.002"/>
+  <testcase name="halfOpenFailureReopensAndSuccessCloses()" classname="com.triprush.spike.phase0.ResilienceCombinationTest" time="0.323"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

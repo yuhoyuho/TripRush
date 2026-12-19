@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# phase6-reproduction gate (PROJECT_PLAN 11 Phase 6, 14.4; ADR-0007): the tests tagged reproduction-evidence check
+# docs/experiments/phase6/reproduction.json written by perf/reproduction.py: a fresh clone of the commit with an empty
+# Gradle home and no compose resources, every required gate of that commit passing with its copied JUnit XML (SHA-256),
+# the representative Phase 5 scenarios (normal, recheck) reaching the same verdicts, the Compose-stack API, fault and
+# observability checks, the cleanup, the current code inputs still equal to the reproduced commit, and the portfolio
+# documents linking only to existing files.
+set -euo pipefail
+source "$(dirname "$0")/app-test-lib.sh"
+run_app_tests phase6-reproduction no -PincludeTags=reproduction-evidence

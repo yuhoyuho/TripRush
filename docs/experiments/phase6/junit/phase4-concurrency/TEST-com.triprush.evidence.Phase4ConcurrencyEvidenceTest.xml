@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:57:24.784Z" hostname="iyuhoui-MacBookAir.local" time="0.062">
+  <properties/>
+  <testcase name="supplierLatencyStaysIsolatedFromReviews()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.025"/>
+  <testcase name="delayedReviewsOverlapWithTheSupplierInEveryRepetition()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.007"/>
+  <testcase name="normalLoadShowsNoGainBeyondTheSpreadButMoreThreads()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.005"/>
+  <testcase name="theGroupsDifferOnlyInExecutionMode()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.002"/>
+  <testcase name="everyCellHasItsValidRunsUnderTheCommonProtocol()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.012"/>
+  <testcase name="recordsMatchTheRawK6Summaries()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.009"/>
+  <testcase name="everyRunReturnsItsResourcesAfterTheLoad()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
