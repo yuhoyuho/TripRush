@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:27:23.467Z" hostname="iyuhoui-MacBookAir.local" time="3.333">
+<testsuite name="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:43:16.539Z" hostname="iyuhoui-MacBookAir.local" time="3.333">
   <properties/>
-  <testcase name="responseTimeoutsAreFailureSamples()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="3.041"/>
-  <testcase name="bulkheadRejectionsSendNothingAndPermitsAndConnectionsReturn()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="0.213"/>
-  <testcase name="contractualInvalidSelectionIsExcludedButUnconfirmed4xxIsAFailure()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="0.043"/>
-  <testcase name="serverErrorsAndThrottlingOpenTheCircuitAndOpenSendsNothing()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="0.012"/>
-  <testcase name="halfOpenTrialsRecoverThenARelapseReopens()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="0.023"/>
+  <testcase name="responseTimeoutsAreFailureSamples()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="3.042"/>
+  <testcase name="bulkheadRejectionsSendNothingAndPermitsAndConnectionsReturn()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="0.217"/>
+  <testcase name="contractualInvalidSelectionIsExcludedButUnconfirmed4xxIsAFailure()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="0.035"/>
+  <testcase name="serverErrorsAndThrottlingOpenTheCircuitAndOpenSendsNothing()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="0.013"/>
+  <testcase name="halfOpenTrialsRecoverThenARelapseReopens()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest" time="0.026"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-22T14:37:43+00:00",
+  "checked_at": "2026-12-22T14:53:30+00:00",
   "window": {
-    "from": 1797949778,
-    "to": 1797950263
+    "from": 1797950725,
+    "to": 1797951210
   },
   "health": {
     "database": "ok",
@@ -21,8 +21,8 @@
         {
           "refId": "A",
           "legend": "{{uri}} {{status}}",
-          "frames": 4,
-          "points": 180,
+          "frames": 3,
+          "points": 141,
           "error": null
         }
       ]
@@ -59,15 +59,15 @@
         {
           "refId": "A",
           "legend": "{{offers}} / {{reviews}}",
-          "frames": 5,
-          "points": 235,
+          "frames": 4,
+          "points": 197,
           "error": null
         },
         {
           "refId": "B",
           "legend": "{{result}}",
           "frames": 1,
-          "points": 39,
+          "points": 0,
           "error": null
         }
       ]
@@ -79,7 +79,7 @@
           "refId": "A",
           "legend": "partial / 상세 200",
           "frames": 1,
-          "points": 49,
+          "points": 50,
           "error": null
         },
         {
@@ -148,7 +148,7 @@
           "refId": "A",
           "legend": "{{operation}} {{reason}}",
           "frames": 3,
-          "points": 129,
+          "points": 130,
           "error": null
         }
       ]
@@ -160,7 +160,7 @@
           "refId": "A",
           "legend": "{{operation}}",
           "frames": 2,
-          "points": 190,
+          "points": 192,
           "error": null
         }
       ]
@@ -172,14 +172,14 @@
           "refId": "A",
           "legend": "available",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         },
         {
           "refId": "B",
           "legend": "max",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         }
       ]
@@ -191,7 +191,7 @@
           "refId": "A",
           "legend": "{{state}}",
           "frames": 4,
-          "points": 380,
+          "points": 384,
           "error": null
         }
       ]
@@ -203,28 +203,28 @@
           "refId": "A",
           "legend": "active",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         },
         {
           "refId": "B",
           "legend": "idle",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         },
         {
           "refId": "C",
           "legend": "pending",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         },
         {
           "refId": "D",
           "legend": "max",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         }
       ]
@@ -262,7 +262,7 @@
           "refId": "C",
           "legend": "loading in flight",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         }
       ]
@@ -274,14 +274,14 @@
           "refId": "A",
           "legend": "process",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         },
         {
           "refId": "B",
           "legend": "system",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         }
       ]
@@ -293,14 +293,14 @@
           "refId": "A",
           "legend": "used",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         },
         {
           "refId": "B",
           "legend": "max",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         }
       ]
@@ -331,28 +331,28 @@
           "refId": "A",
           "legend": "busy",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         },
         {
           "refId": "B",
           "legend": "current",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         },
         {
           "refId": "C",
           "legend": "max",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         },
         {
           "refId": "D",
           "legend": "JVM live",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         }
       ]
@@ -364,14 +364,14 @@
           "refId": "A",
           "legend": "{{name}} active",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         },
         {
           "refId": "B",
           "legend": "{{name}} queued",
           "frames": 1,
-          "points": 95,
+          "points": 96,
           "error": null
         }
       ]

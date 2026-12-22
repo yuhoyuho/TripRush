@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.ArchitectureRulesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:27:31.166Z" hostname="iyuhoui-MacBookAir.local" time="0.023">
+<testsuite name="com.triprush.ArchitectureRulesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:43:24.224Z" hostname="iyuhoui-MacBookAir.local" time="0.023">
   <properties/>
-  <testcase name="offerApplicationDoesNotReferenceAdapters()" classname="com.triprush.ArchitectureRulesTest" time="0.018"/>
+  <testcase name="offerApplicationDoesNotReferenceAdapters()" classname="com.triprush.ArchitectureRulesTest" time="0.017"/>
   <testcase name="publicModuleApisExposeNoAdapterPersistenceOrInternalTypes()" classname="com.triprush.ArchitectureRulesTest" time="0.004"/>
   <testcase name="offerDomainIsPureJava()" classname="com.triprush.ArchitectureRulesTest" time="0.001"/>
-  <system-out><![CDATA[23:27:30.671 [Test worker] INFO com.tngtech.archunit.core.PluginLoader -- Detected Java version 21.0.10
+  <system-out><![CDATA[23:43:23.732 [Test worker] INFO com.tngtech.archunit.core.PluginLoader -- Detected Java version 21.0.10
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

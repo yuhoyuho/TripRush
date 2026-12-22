@@ -36,7 +36,7 @@ JUnit Jupiter 6.0.3(Boot BOM), AssertJ, Spring Boot Test, Testcontainers 2.0.5 M
 
 공용 실행기 `scripts/verification/app-test-lib.sh`는 JDK 21·Docker를 확인하고 `cleanTest test -P{include,exclude}Tags=…`를 실행한 뒤 JUnit XML을 하네스에 넘긴다.
 
-실험 러너의 측정 규칙(자원 표본 수, 장애 주입 시각)은 `python3 -m unittest discover -s perf -p 'test_*.py'`로 확인한다. Docker와 k6는 필요 없다. 아직 어느 게이트에도 들어 있지 않으므로 `perf/`의 러너를 바꾸면 직접 실행한다.
+실험 러너의 측정 규칙(자원 표본 수, 무효 실행의 판정, 장애 주입 시각)은 `python3 -m unittest discover -s perf -p 'test_*.py'`로 확인한다. Docker와 k6는 필요 없다. 아직 어느 게이트에도 들어 있지 않으므로 `perf/`의 러너를 바꾸면 직접 실행한다.
 
 ## 격리 규칙
 

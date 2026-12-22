@@ -1,14 +1,14 @@
-[23:29:16] build jar (JDK 21)
-[23:29:19] generate seed
-[23:29:19] start stack from a clean state
-[23:29:31] load seed
-[23:29:32] smoke ok
-[23:29:33] 2 runs planned
-[23:29:33] [1/2] normal-r1
-[23:29:38] normal-r1: target combination, steady at R=110, faults []
-[23:33:39] normal-r1: measure:p95=201ms,drop=0 k6cpu=0.094 drain=0.16s -> valid
-[23:33:39] [2/2] recheck-r1
-[23:33:42] recheck-r1: target combination, recheck at R=110, faults [(60, 'fail503'), (120, 'clear'), (180, 'fail503')]
-[23:37:43] recheck-r1: measure:p95=103ms,drop=0 k6cpu=0.105 drain=0.18s -> valid
-[23:37:43] grafana: 20 panels queried, without data: ['선택 영역 결과 (area, result)']
-[23:37:43] done: 2/2 valid runs -> $WORK/triprush/docs/experiments/phase5/results.json
+[23:45:05] build jar (JDK 21)
+[23:45:07] generate seed
+[23:45:08] start stack from a clean state
+[23:45:19] load seed
+[23:45:20] smoke ok
+[23:45:21] 2 runs planned
+[23:45:21] [1/2] normal-r1
+[23:45:25] normal-r1: target combination, steady at R=110, faults []
+[23:49:25] normal-r1: measure:p95=202ms,drop=0 k6cpu=0.095 drain=0.17s -> valid
+[23:49:25] [2/2] recheck-r1
+[23:49:29] recheck-r1: target combination, recheck at R=110, faults [(60, 'fail503'), (120, 'clear'), (180, 'fail503')]
+[23:53:30] recheck-r1: measure:p95=103ms,drop=0 k6cpu=0.106 drain=0.17s -> valid
+[23:53:30] grafana: 20 panels queried, without data: ['선택 영역 결과 (area, result)']
+[23:53:30] done: 2/2 valid runs -> $WORK/triprush/docs/experiments/phase5/results.json

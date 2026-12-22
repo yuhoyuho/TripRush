@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.detail.internal.StayDetailServiceTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:26:40.617Z" hostname="iyuhoui-MacBookAir.local" time="0.009">
+<testsuite name="com.triprush.detail.internal.StayDetailServiceTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:42:33.723Z" hostname="iyuhoui-MacBookAir.local" time="0.008">
   <properties/>
   <testcase name="stayLookupFailureIsUnavailableWithoutOptionalCalls()" classname="com.triprush.detail.internal.StayDetailServiceTest" time="0.001"/>
-  <testcase name="pastCheckInUsesTheStayLocalDateAfterTheStayIsConfirmed()" classname="com.triprush.detail.internal.StayDetailServiceTest" time="0.0"/>
+  <testcase name="pastCheckInUsesTheStayLocalDateAfterTheStayIsConfirmed()" classname="com.triprush.detail.internal.StayDetailServiceTest" time="0.001"/>
   <testcase name="missingStayIsNotFoundWithoutOptionalCalls()" classname="com.triprush.detail.internal.StayDetailServiceTest" time="0.0"/>
   <testcase name="priceCheckSkipsTheSupplierForInactiveMissingFailedOrPast()" classname="com.triprush.detail.internal.StayDetailServiceTest" time="0.001"/>
   <testcase name="zeroOrMissingReviewsAreEmpty()" classname="com.triprush.detail.internal.StayDetailServiceTest" time="0.0"/>
   <testcase name="composesStayReviewsAndOffersSequentially()" classname="com.triprush.detail.internal.StayDetailServiceTest" time="0.002"/>
-  <testcase name="stayLookupBeyondItsBudgetIsUnavailableWithoutOptionalCalls()" classname="com.triprush.detail.internal.StayDetailServiceTest" time="0.0"/>
-  <testcase name="reviewFailureOrLatenessIsUnavailableButOffersStillRun()" classname="com.triprush.detail.internal.StayDetailServiceTest" time="0.001"/>
+  <testcase name="stayLookupBeyondItsBudgetIsUnavailableWithoutOptionalCalls()" classname="com.triprush.detail.internal.StayDetailServiceTest" time="0.001"/>
+  <testcase name="reviewFailureOrLatenessIsUnavailableButOffersStillRun()" classname="com.triprush.detail.internal.StayDetailServiceTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

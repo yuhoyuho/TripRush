@@ -18,28 +18,28 @@
     "before": {
       "power": "AC",
       "low_power_mode": "0",
-      "loadavg_1m": 4.86,
-      "at": 1797950019.1,
+      "loadavg_1m": 2.34,
+      "at": 1797950965.9,
       "waited_s": 0
     },
     "after": {
       "power": "AC",
       "low_power_mode": "0",
-      "loadavg_1m": 3.22,
-      "at": 1797950263.4
+      "loadavg_1m": 2.07,
+      "at": 1797951210.2
     }
   },
-  "started_at": "2026-12-22T14:33:42+00:00",
-  "started_epoch": 1797950022.705,
-  "k6_finished_epoch": 1797950263.145,
+  "started_at": "2026-12-22T14:49:29+00:00",
+  "started_epoch": 1797950969.584,
+  "k6_finished_epoch": 1797951209.958,
   "k6_exit": 0,
   "k6_stderr_tail": "",
   "generator": {
     "vus_peak": 12,
     "vus_max": 660,
     "limited": false,
-    "k6_cpu_seconds": 25.2,
-    "k6_cpu_cores_mean": 0.105
+    "k6_cpu_seconds": 25.5,
+    "k6_cpu_cores_mean": 0.106
   },
   "valid": true,
   "reasons": [],
@@ -56,14 +56,14 @@
         "dropped": 0,
         "achieved_rate": 110.01,
         "completed_requests": 19801,
-        "failed_rate": 0.6698146558254634,
+        "failed_rate": 0.6692086258269785,
         "checks_rate": 1,
         "partial_rate": 0,
-        "p50_ms": 3.237,
-        "p90_ms": 55.76,
-        "p95_ms": 102.869,
-        "p99_ms": 203.099,
-        "max_ms": 334.321,
+        "p50_ms": 3.311,
+        "p90_ms": 55.766,
+        "p95_ms": 102.83,
+        "p99_ms": 202.992,
+        "max_ms": 243.302,
         "offers_available": 0,
         "offers_sold_out": 0,
         "offers_unknown": 0,
@@ -71,10 +71,10 @@
         "status_200": 0,
         "status_503_stay": 0,
         "status_other": 0,
-        "recheck_confirmed": 6538,
+        "recheck_confirmed": 6550,
         "recheck_price_changed": 0,
         "recheck_sold_out": 0,
-        "recheck_price_check_unavailable": 13263,
+        "recheck_price_check_unavailable": 13251,
         "recheck_stay_not_found": 0,
         "recheck_stay_data_unavailable": 0,
         "recheck_invalid": 0,
@@ -83,100 +83,100 @@
       "ratios": {
         "denominator_started": 19801,
         "dropped_of_planned": 0.0,
-        "recheck_confirmed_rate": 0.330185,
+        "recheck_confirmed_rate": 0.330791,
         "recheck_price_changed_rate": 0.0,
         "recheck_sold_out_rate": 0.0,
-        "recheck_price_check_unavailable_rate": 0.669815,
+        "recheck_price_check_unavailable_rate": 0.669209,
         "recheck_stay_not_found_rate": 0.0,
         "recheck_stay_data_unavailable_rate": 0.0,
         "recheck_invalid_rate": 0.0,
         "recheck_other_rate": 0.0
       },
       "resources": {
-        "samples": 89,
-        "process_cpu_mean": 0.097,
-        "process_cpu_peak": 0.267,
-        "system_cpu_mean": 0.097,
+        "samples": 90,
+        "process_cpu_mean": 0.087,
+        "process_cpu_peak": 0.17,
+        "system_cpu_mean": 0.088,
         "tomcat_busy_median": 1.0,
-        "tomcat_busy_peak": 11.0,
-        "tomcat_busy_share_of_max_peak": 0.055,
+        "tomcat_busy_peak": 12.0,
+        "tomcat_busy_share_of_max_peak": 0.06,
         "hikari_active_peak": 1.0,
         "hikari_pending_share": 0.0,
-        "supplier_pool_leased_peak": 10.0,
+        "supplier_pool_leased_peak": 11.0,
         "supplier_pool_pending_share": 0.0,
-        "bulkhead_min_available": 3.0,
+        "bulkhead_min_available": 1.0,
         "bulkhead_empty_share": 0.0,
-        "jvm_live_threads_peak": 57.0,
-        "heap_used_peak_mb": 81.7
+        "jvm_live_threads_peak": 56.0,
+        "heap_used_peak_mb": 79.0
       },
       "saturated": []
     }
   },
   "measure_resources": {
-    "samples": 89,
-    "process_cpu_mean": 0.097,
-    "process_cpu_peak": 0.267,
-    "system_cpu_mean": 0.097,
+    "samples": 90,
+    "process_cpu_mean": 0.087,
+    "process_cpu_peak": 0.17,
+    "system_cpu_mean": 0.088,
     "tomcat_busy_median": 1.0,
-    "tomcat_busy_peak": 11.0,
-    "tomcat_busy_share_of_max_peak": 0.055,
+    "tomcat_busy_peak": 12.0,
+    "tomcat_busy_share_of_max_peak": 0.06,
     "hikari_active_peak": 1.0,
     "hikari_pending_share": 0.0,
-    "supplier_pool_leased_peak": 10.0,
+    "supplier_pool_leased_peak": 11.0,
     "supplier_pool_pending_share": 0.0,
-    "bulkhead_min_available": 3.0,
+    "bulkhead_min_available": 1.0,
     "bulkhead_empty_share": 0.0,
-    "jvm_live_threads_peak": 57.0,
-    "heap_used_peak_mb": 81.7
+    "jvm_live_threads_peak": 56.0,
+    "heap_used_peak_mb": 79.0
   },
   "fault_events": [
     {
       "offset_s": 60,
       "action": "fail503",
-      "at": 1797950082.726,
-      "call_ms": 16.1,
-      "lag_ms": 20.7,
+      "at": 1797951029.606,
+      "call_ms": 25.8,
+      "lag_ms": 22.0,
       "offset_actual_s": 60.02
     },
     {
       "offset_s": 120,
       "action": "clear",
-      "at": 1797950142.759,
-      "call_ms": 53.1,
-      "lag_ms": 54.4,
-      "offset_actual_s": 120.05
+      "at": 1797951089.65,
+      "call_ms": 61.0,
+      "lag_ms": 66.2,
+      "offset_actual_s": 120.07
     },
     {
       "offset_s": 180,
       "action": "fail503",
-      "at": 1797950202.742,
-      "call_ms": 36.0,
-      "lag_ms": 36.6,
-      "offset_actual_s": 180.04
+      "at": 1797951149.607,
+      "call_ms": 19.5,
+      "lag_ms": 22.6,
+      "offset_actual_s": 180.02
     }
   ],
   "circuit_timeline": {
     "offers": [
       {
-        "offset_s": -0.0,
+        "offset_s": 0.0,
         "state": "CLOSED"
       }
     ],
     "recheck": [
       {
-        "offset_s": -0.0,
+        "offset_s": 0.0,
         "state": "CLOSED"
       },
       {
-        "offset_s": 60.4,
+        "offset_s": 60.5,
         "state": "OPEN"
       },
       {
-        "offset_s": 120.8,
+        "offset_s": 121.0,
         "state": "CLOSED"
       },
       {
-        "offset_s": 181.6,
+        "offset_s": 181.5,
         "state": "OPEN"
       }
     ]
@@ -184,7 +184,7 @@
   "snapshot_offset_s": 60.0,
   "drain": {
     "idle": true,
-    "seconds_after_k6": 0.18,
+    "seconds_after_k6": 0.17,
     "state": {
       "hikari_active": 0.0,
       "hikari_pending": 0.0,
@@ -193,26 +193,26 @@
       "supplier_pool_max": 50.0,
       "tomcat_busy": 1.0,
       "tomcat_max": 200.0,
-      "process_cpu": 0.025,
-      "jvm_live_threads": 56.0,
+      "process_cpu": 0.05,
+      "jvm_live_threads": 55.0,
       "circuit_offers": 0.0,
       "bulkhead_available": 12.0,
       "bulkhead_max": 12.0,
-      "attempts_total": 13155.0,
-      "rejections_total": 13247.0,
+      "attempts_total": 13163.0,
+      "rejections_total": 13239.0,
       "circuit_recheck": 1.0,
-      "heap_used": 75641128.0,
-      "system_cpu": 0.0189725
+      "heap_used": 81770528.0,
+      "system_cpu": 0.06033
     }
   },
   "counters_delta": {
     "attempts": {
       "recheck|http_status": 50.0,
-      "recheck|success": 6547.0
+      "recheck|success": 6558.0
     },
     "rejections": {
-      "recheck|bulkhead_full": 28.0,
-      "recheck|circuit_open": 13201.0
+      "recheck|bulkhead_full": 15.0,
+      "recheck|circuit_open": 13197.0
     },
     "transitions": {
       "recheck|CLOSED|OPEN": 2.0,
@@ -222,29 +222,29 @@
     },
     "detail_responses": {},
     "price_check_results": {
-      "CONFIRMED": 6547.0,
-      "PRICE_CHECK_UNAVAILABLE": 13279.0
+      "CONFIRMED": 6558.0,
+      "PRICE_CHECK_UNAVAILABLE": 13262.0
     },
     "server_requests": {
       "/actuator/prometheus|200": 127.0,
-      "/stays/{stayId}/price-check|503": 13279.0,
-      "/stays/{stayId}/price-check|200": 6547.0
+      "/stays/{stayId}/price-check|503": 13262.0,
+      "/stays/{stayId}/price-check|200": 6558.0
     },
     "cache_gets": {},
     "catalog_loads": {},
     "gc_pause": {
-      "count": 63.0,
-      "seconds": 0.706
+      "count": 66.0,
+      "seconds": 0.5549999999999999
     },
-    "mysql_com_select": 19798
+    "mysql_com_select": 19794
   },
   "prometheus": {
     "file": "runs/recheck-r1-prometheus.json",
     "up_all_1": true,
     "up_points": 37,
-    "sha256": "236b1b79dec52199ac9cb71294ba7e06056849e50f6d9b4fb5dd35433e122365"
+    "sha256": "24fbd666d3abe64f095995f41833f70454cbf1a472fbaac66d8c9bfb8c939262"
   },
   "summary_file": "runs/recheck-r1-summary.json",
-  "summary_sha256": "7e5100edce34010521bf4e972c91fb0806605819d7c3c46c2bc54ac77d3fa4ac",
+  "summary_sha256": "bc764f780695f98c5ef98125729f787efb32313de3489ad6a2059d15b62a411d",
   "samples_file": "runs/recheck-r1-samples.json"
 }

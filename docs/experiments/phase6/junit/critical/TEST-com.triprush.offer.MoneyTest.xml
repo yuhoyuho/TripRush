@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.offer.MoneyTest" tests="25" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:27:43.073Z" hostname="iyuhoui-MacBookAir.local" time="0.011">
+<testsuite name="com.triprush.offer.MoneyTest" tests="25" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:43:35.743Z" hostname="iyuhoui-MacBookAir.local" time="0.009">
   <properties/>
   <testcase name="parseThrowsForAnyProblem()" classname="com.triprush.offer.MoneyTest" time="0.0"/>
-  <testcase name="[1] amount = &quot;240000&quot;, currency = &quot;KRW&quot;" classname="com.triprush.offer.MoneyTest" time="0.001"/>
+  <testcase name="[1] amount = &quot;240000&quot;, currency = &quot;KRW&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
   <testcase name="[2] amount = &quot;240000.00&quot;, currency = &quot;KRW&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
   <testcase name="[3] amount = &quot;999999999999&quot;, currency = &quot;KRW&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
   <testcase name="[4] amount = &quot;999999999999.99&quot;, currency = &quot;USD&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
@@ -18,12 +18,12 @@
   <testcase name="[5] amount = &quot;01&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
   <testcase name="[6] amount = &quot;1e5&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
   <testcase name="[7] amount = &quot; 1&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
-  <testcase name="[8] amount = &quot;1 &quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
+  <testcase name="[8] amount = &quot;1 &quot;" classname="com.triprush.offer.MoneyTest" time="0.001"/>
   <testcase name="[9] amount = &quot;&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
   <testcase name="[10] amount = &quot;240000.01&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
   <testcase name="[11] amount = &quot;1000000000000&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
   <testcase name="[12] amount = &quot;1.0000000&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
-  <testcase name="[13] amount = &quot;1.&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
+  <testcase name="[13] amount = &quot;1.&quot;" classname="com.triprush.offer.MoneyTest" time="0.001"/>
   <testcase name="[14] amount = &quot;.5&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
   <testcase name="[15] amount = &quot;１&quot;" classname="com.triprush.offer.MoneyTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>

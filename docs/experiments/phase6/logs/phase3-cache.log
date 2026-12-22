@@ -9,12 +9,12 @@ Daemon will be stopped at the end of the build
 > Task :testClasses UP-TO-DATE
 > Task :test
 
-2026-12-22T23:28:57.817+09:00  INFO 3185 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-22T23:28:57.818+09:00  INFO 3185 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-12-22T23:28:57.820+09:00  INFO 3185 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-12-22T23:28:57.821+09:00  INFO 3185 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-22T23:28:57.821+09:00  INFO 3185 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
-2026-12-22T23:28:57.823+09:00  INFO 3185 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-12-22T23:44:47.973+09:00  INFO 7794 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T23:44:47.974+09:00  INFO 7794 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-22T23:44:47.976+09:00  INFO 7794 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-22T23:44:47.978+09:00  INFO 7794 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T23:44:47.978+09:00  INFO 7794 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-12-22T23:44:47.981+09:00  INFO 7794 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
 
 [Incubating] Problems report is available at: file://$WORK/triprush/build/reports/problems/problems-report.html
 
@@ -24,6 +24,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.5/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 38s
+BUILD SUCCESSFUL in 36s
 6 actionable tasks: 2 executed, 4 up-to-date
 OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended

@@ -7,17 +7,17 @@ Daemon will be stopped at the end of the build
 > Task :compileTestJava
 > Task :processTestResources
 > Task :testClasses
-2026-12-22T23:28:11.968+09:00  INFO 3052 --- [triprush-phase0-spike] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-22T23:28:11.972+09:00  INFO 3052 --- [triprush-phase0-spike] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-12-22T23:28:11.976+09:00  INFO 3052 --- [triprush-phase0-spike] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-12-22T23:28:11.978+09:00  INFO 3052 --- [triprush-phase0-spike] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-22T23:28:11.979+09:00  INFO 3052 --- [triprush-phase0-spike] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown initiated...
-2026-12-22T23:28:11.981+09:00  INFO 3052 --- [triprush-phase0-spike] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown completed.
-2026-12-22T23:28:11.983+09:00  INFO 3052 --- [triprush-phase0-spike] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2026-12-22T23:28:11.987+09:00  INFO 3052 --- [triprush-phase0-spike] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2026-12-22T23:28:11.989+09:00  INFO 3052 --- [triprush-phase0-spike] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-22T23:28:11.989+09:00  INFO 3052 --- [triprush-phase0-spike] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown initiated...
-2026-12-22T23:28:11.990+09:00  INFO 3052 --- [triprush-phase0-spike] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown completed.
+2026-12-22T23:44:04.567+09:00  INFO 7671 --- [triprush-phase0-spike] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T23:44:04.569+09:00  INFO 7671 --- [triprush-phase0-spike] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-22T23:44:04.575+09:00  INFO 7671 --- [triprush-phase0-spike] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-22T23:44:04.577+09:00  INFO 7671 --- [triprush-phase0-spike] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T23:44:04.578+09:00  INFO 7671 --- [triprush-phase0-spike] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown initiated...
+2026-12-22T23:44:04.581+09:00  INFO 7671 --- [triprush-phase0-spike] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown completed.
+2026-12-22T23:44:04.582+09:00  INFO 7671 --- [triprush-phase0-spike] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-22T23:44:04.586+09:00  INFO 7671 --- [triprush-phase0-spike] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-22T23:44:04.587+09:00  INFO 7671 --- [triprush-phase0-spike] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T23:44:04.587+09:00  INFO 7671 --- [triprush-phase0-spike] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown initiated...
+2026-12-22T23:44:04.589+09:00  INFO 7671 --- [triprush-phase0-spike] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown completed.
 > Task :test
 
 [Incubating] Problems report is available at: file://$WORK/triprush/spikes/phase0/build/reports/problems/problems-report.html

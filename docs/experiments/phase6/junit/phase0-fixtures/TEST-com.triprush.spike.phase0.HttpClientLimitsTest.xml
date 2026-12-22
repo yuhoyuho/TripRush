@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.spike.phase0.HttpClientLimitsTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:27:59.212Z" hostname="iyuhoui-MacBookAir.local" time="8.0">
+<testsuite name="com.triprush.spike.phase0.HttpClientLimitsTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:43:51.921Z" hostname="iyuhoui-MacBookAir.local" time="8.009">
   <properties/>
-  <testcase name="decompressedBodyIsCappedWhenCompressionIsAccepted()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="0.011"/>
-  <testcase name="perRequestConfigReplacesDefaultsUnlessCopied()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="0.613"/>
-  <testcase name="headerDelayHitsResponseTimeout()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="0.945"/>
-  <testcase name="poolLeaseTimesOutWhenSaturated()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="1.023"/>
-  <testcase name="bodyCapAbortsWithoutReadingRemainder()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="1.478"/>
-  <testcase name="responseTimeoutIsInactivityNotTotalBodyTime()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="2.503"/>
-  <testcase name="perRequestConfigWinsOverClientDefault()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="1.324"/>
-  <testcase name="connectionsAreReused()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="0.021"/>
-  <testcase name="connectTimeoutIsBounded()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="0.061"/>
-  <testcase name="noAutomaticRetryOrRedirect()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="0.015"/>
+  <testcase name="decompressedBodyIsCappedWhenCompressionIsAccepted()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="0.013"/>
+  <testcase name="perRequestConfigReplacesDefaultsUnlessCopied()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="0.621"/>
+  <testcase name="headerDelayHitsResponseTimeout()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="0.947"/>
+  <testcase name="poolLeaseTimesOutWhenSaturated()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="1.026"/>
+  <testcase name="bodyCapAbortsWithoutReadingRemainder()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="1.471"/>
+  <testcase name="responseTimeoutIsInactivityNotTotalBodyTime()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="2.489"/>
+  <testcase name="perRequestConfigWinsOverClientDefault()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="1.326"/>
+  <testcase name="connectionsAreReused()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="0.025"/>
+  <testcase name="connectTimeoutIsBounded()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="0.064"/>
+  <testcase name="noAutomaticRetryOrRedirect()" classname="com.triprush.spike.phase0.HttpClientLimitsTest" time="0.02"/>
   <system-out><![CDATA[gzip_decompressed_read_bytes=270336
-partial_config_lease_wait_ms=454
-header_delay_timeout_ms=429
-pool_lease_timeout_ms=28
+partial_config_lease_wait_ms=458
+header_delay_timeout_ms=428
+pool_lease_timeout_ms=31
 close_after_cancel=SocketException
-body_cap_read_bytes=266240 body_cap_elapsed_ms=1364
-steady_dribble_total_ms=2049
+body_cap_read_bytes=266240 body_cap_elapsed_ms=1355
+steady_dribble_total_ms=2042
 per_request_short_timeout_ms=102
-connect_failure_ms=53
+connect_failure_ms=54
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

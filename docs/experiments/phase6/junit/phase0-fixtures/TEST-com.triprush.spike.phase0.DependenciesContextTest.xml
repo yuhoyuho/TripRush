@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.spike.phase0.DependenciesContextTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:27:59.188Z" hostname="iyuhoui-MacBookAir.local" time="0.024">
+<testsuite name="com.triprush.spike.phase0.DependenciesContextTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:43:51.894Z" hostname="iyuhoui-MacBookAir.local" time="0.026">
   <properties/>
   <testcase name="classesAreJava21Bytecode()" classname="com.triprush.spike.phase0.DependenciesContextTest" time="0.001"/>
-  <testcase name="minimalContextStartsWithFlywayAndJpa()" classname="com.triprush.spike.phase0.DependenciesContextTest" time="0.021"/>
+  <testcase name="minimalContextStartsWithFlywayAndJpa()" classname="com.triprush.spike.phase0.DependenciesContextTest" time="0.024"/>
   <testcase name="runtimeMatchesPinnedCandidates()" classname="com.triprush.spike.phase0.DependenciesContextTest" time="0.001"/>
-  <system-out><![CDATA[2026-12-22T23:27:58.887+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.triprush.spike.phase0.DependenciesContextTest]: DependenciesContextTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-22T23:27:58.891+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.triprush.spike.SpikeApplication for test class com.triprush.spike.phase0.DependenciesContextTest
-2026-12-22T23:27:58.892+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.triprush.spike.phase0.DependenciesContextTest]: DependenciesContextTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-22T23:27:58.893+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.triprush.spike.SpikeApplication for test class com.triprush.spike.phase0.DependenciesContextTest
+  <system-out><![CDATA[2026-12-22T23:43:51.671+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.triprush.spike.phase0.DependenciesContextTest]: DependenciesContextTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-22T23:43:51.674+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.triprush.spike.SpikeApplication for test class com.triprush.spike.phase0.DependenciesContextTest
+2026-12-22T23:43:51.675+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.triprush.spike.phase0.DependenciesContextTest]: DependenciesContextTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-22T23:43:51.675+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.triprush.spike.SpikeApplication for test class com.triprush.spike.phase0.DependenciesContextTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -18,21 +18,21 @@
 
  :: Spring Boot ::                (v4.1.3)
 
-2026-12-22T23:27:58.899+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] c.t.s.phase0.DependenciesContextTest     : Starting DependenciesContextTest using Java 21.0.10 with PID 3052 (started by $USER in $WORK/triprush/spikes/phase0)
-2026-12-22T23:27:58.900+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] c.t.s.phase0.DependenciesContextTest     : No active profile set, falling back to 1 default profile: "default"
-2026-12-22T23:27:58.951+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-22T23:27:58.954+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 1 JPA repository interface.
-2026-12-22T23:27:59.001+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
-2026-12-22T23:27:59.009+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection com.mysql.cj.jdbc.ConnectionImpl@372f64d1
-2026-12-22T23:27:59.009+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
-2026-12-22T23:27:59.010+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:61220/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
-2026-12-22T23:27:59.026+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.004s)
-2026-12-22T23:27:59.031+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `test`: 1
-2026-12-22T23:27:59.032+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbMigrate      : Schema `test` is up to date. No migration necessary.
-2026-12-22T23:27:59.040+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-22T23:27:59.046+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-22T23:27:59.048+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
-	Database JDBC URL [jdbc:mysql://localhost:61220/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true]
+2026-12-22T23:43:51.683+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] c.t.s.phase0.DependenciesContextTest     : Starting DependenciesContextTest using Java 21.0.10 with PID 7671 (started by $USER in $WORK/triprush/spikes/phase0)
+2026-12-22T23:43:51.683+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] c.t.s.phase0.DependenciesContextTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-22T23:43:51.736+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-22T23:43:51.740+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 1 JPA repository interface.
+2026-12-22T23:43:51.783+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-12-22T23:43:51.794+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection com.mysql.cj.jdbc.ConnectionImpl@67aa514a
+2026-12-22T23:43:51.794+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-12-22T23:43:51.795+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:61307/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-22T23:43:51.809+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.003s)
+2026-12-22T23:43:51.814+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `test`: 1
+2026-12-22T23:43:51.814+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbMigrate      : Schema `test` is up to date. No migration necessary.
+2026-12-22T23:43:51.820+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-22T23:43:51.827+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-22T23:43:51.829+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:61307/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true]
 	Database driver: MySQL Connector/J
 	Database dialect: MySQLDialect
 	Database version: 8.4.13
@@ -43,11 +43,11 @@
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-12-22T23:27:59.062+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-22T23:27:59.070+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-22T23:27:59.182+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
-2026-12-22T23:27:59.187+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] c.t.s.phase0.DependenciesContextTest     : Started DependenciesContextTest in 0.293 seconds (process running for 11.607)
-2026-12-22T23:27:59.190+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:61220/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-22T23:43:51.837+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-22T23:43:51.842+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T23:43:51.889+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-22T23:43:51.894+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] c.t.s.phase0.DependenciesContextTest     : Started DependenciesContextTest in 0.217 seconds (process running for 11.618)
+2026-12-22T23:43:51.897+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:61307/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
 java=21.0.10+7-LTS boot=4.1.3 framework=7.0.11 hibernate=7.4.15.Final
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>

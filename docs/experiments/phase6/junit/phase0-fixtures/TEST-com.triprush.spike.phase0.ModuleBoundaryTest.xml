@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.spike.phase0.ModuleBoundaryTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:28:10.739Z" hostname="iyuhoui-MacBookAir.local" time="0.566">
+<testsuite name="com.triprush.spike.phase0.ModuleBoundaryTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:44:03.394Z" hostname="iyuhoui-MacBookAir.local" time="0.503">
   <properties/>
-  <testcase name="hexagonalRuleDetectsDtoLeak()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.3"/>
-  <testcase name="spikeStructureVerifies()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.159"/>
-  <testcase name="omittedAllowListDoesNotRestrict()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.021"/>
+  <testcase name="hexagonalRuleDetectsDtoLeak()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.263"/>
+  <testcase name="spikeStructureVerifies()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.134"/>
+  <testcase name="omittedAllowListDoesNotRestrict()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.019"/>
   <testcase name="internalTypesAreNotPublicApi()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.019"/>
-  <testcase name="offerHexagonalRules()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.033"/>
-  <testcase name="cyclesAreRejected()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.016"/>
-  <testcase name="emptyAllowListRejectsOfferToCatalog()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.017"/>
-  <system-out><![CDATA[2026-12-22T23:28:10.743+09:00  INFO 3052 --- [triprush-phase0-spike] [    Test worker] com.tngtech.archunit.core.PluginLoader   : Detected Java version 21.0.10
+  <testcase name="offerHexagonalRules()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.034"/>
+  <testcase name="cyclesAreRejected()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.015"/>
+  <testcase name="emptyAllowListRejectsOfferToCatalog()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.015"/>
+  <system-out><![CDATA[2026-12-22T23:44:03.397+09:00  INFO 7671 --- [triprush-phase0-spike] [    Test worker] com.tngtech.archunit.core.PluginLoader   : Detected Java version 21.0.10
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.evidence.Phase2ResilienceEvidenceTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:28:18.600Z" hostname="iyuhoui-MacBookAir.local" time="0.215">
+<testsuite name="com.triprush.evidence.Phase2ResilienceEvidenceTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:44:10.851Z" hostname="iyuhoui-MacBookAir.local" time="0.208">
   <properties/>
-  <testcase name="recoveryOpensClosesAndReopensWithTheFaultTimeline()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.052"/>
-  <testcase name="failingSupplierNeverYieldsAPriceOrSoldOut()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.064"/>
-  <testcase name="guardsChangeOnlyTheirOwnGroups()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.031"/>
-  <testcase name="openCircuitCutsPhysicalSupplierCallsUnderFailure()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.007"/>
+  <testcase name="recoveryOpensClosesAndReopensWithTheFaultTimeline()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.057"/>
+  <testcase name="failingSupplierNeverYieldsAPriceOrSoldOut()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.045"/>
+  <testcase name="guardsChangeOnlyTheirOwnGroups()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.03"/>
+  <testcase name="openCircuitCutsPhysicalSupplierCallsUnderFailure()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.008"/>
   <testcase name="validRunsHitTheRateWithoutDropsAndReleaseEveryResource()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.002"/>
-  <testcase name="everyRequiredCellHasEnoughValidRuns()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.038"/>
-  <testcase name="recordsMatchTheRawK6Summaries()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.013"/>
-  <testcase name="deadlineComparisonChangesOnlyTheOverallDeadline()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.004"/>
+  <testcase name="everyRequiredCellHasEnoughValidRuns()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.039"/>
+  <testcase name="recordsMatchTheRawK6Summaries()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.017"/>
+  <testcase name="deadlineComparisonChangesOnlyTheOverallDeadline()" classname="com.triprush.evidence.Phase2ResilienceEvidenceTest" time="0.007"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.spike.detail.internal.RequestDeadlineTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:27:58.415Z" hostname="iyuhoui-MacBookAir.local" time="0.063">
+<testsuite name="com.triprush.spike.detail.internal.RequestDeadlineTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:43:51.277Z" hostname="iyuhoui-MacBookAir.local" time="0.058">
   <properties/>
-  <testcase name="lateResultIsDiscardedWhileResidualWorkIsObservedToFinish()" classname="com.triprush.spike.detail.internal.RequestDeadlineTest" time="0.057"/>
-  <testcase name="boundedExecutorRejectsAndExpiredQueuedWorkStartsNoIo()" classname="com.triprush.spike.detail.internal.RequestDeadlineTest" time="0.003"/>
-  <testcase name="budgetsMustBePositiveWithSmallerReserve()" classname="com.triprush.spike.detail.internal.RequestDeadlineTest" time="0.001"/>
+  <testcase name="lateResultIsDiscardedWhileResidualWorkIsObservedToFinish()" classname="com.triprush.spike.detail.internal.RequestDeadlineTest" time="0.056"/>
+  <testcase name="boundedExecutorRejectsAndExpiredQueuedWorkStartsNoIo()" classname="com.triprush.spike.detail.internal.RequestDeadlineTest" time="0.001"/>
+  <testcase name="budgetsMustBePositiveWithSmallerReserve()" classname="com.triprush.spike.detail.internal.RequestDeadlineTest" time="0.0"/>
   <testcase name="stageEndIsEarlierOfStageBudgetAndOverallMinusReserve()" classname="com.triprush.spike.detail.internal.RequestDeadlineTest" time="0.0"/>
   <testcase name="sequentialStagesShareOneOverallDeadline()" classname="com.triprush.spike.detail.internal.RequestDeadlineTest" time="0.0"/>
   <testcase name="remainingIsBudgetMinusElapsedAndNeverNegative()" classname="com.triprush.spike.detail.internal.RequestDeadlineTest" time="0.0"/>
