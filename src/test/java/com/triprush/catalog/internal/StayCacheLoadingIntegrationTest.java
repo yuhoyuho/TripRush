@@ -7,6 +7,7 @@ import com.github.benmanes.caffeine.cache.stats.CacheStats;
 import com.triprush.TripRushApplication;
 import com.triprush.catalog.SaleState;
 import com.triprush.catalog.StaySummary;
+import com.triprush.support.GeneratedId;
 import com.triprush.support.MySqlContainerSupport;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
@@ -75,10 +76,9 @@ class StayCacheLoadingIntegrationTest {
     }
 
     long insertStay(String name, String status) {
-        jdbc.sql("insert into stays (name, description, sale_status, time_zone, created_at, updated_at) "
+        return GeneratedId.insert(jdbc.sql("insert into stays (name, description, sale_status, time_zone, created_at, updated_at) "
                 + "values (?, '도심 숙소', ?, 'Asia/Seoul', UTC_TIMESTAMP(6), UTC_TIMESTAMP(6))")
-                .params(name, status).update();
-        return jdbc.sql("select last_insert_id()").query(Long.class).single();
+                .params(name, status));
     }
 
     double loads(String result) {

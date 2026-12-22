@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.triprush.TripRushApplication;
 import com.triprush.review.ReviewSummary;
 import com.triprush.review.ReviewSummaryQuery;
+import com.triprush.support.GeneratedId;
 import com.triprush.support.MySqlContainerSupport;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.BeforeEach;
@@ -39,9 +40,8 @@ class ReviewSummaryIntegrationTest {
     void clean() {
         jdbc.sql("delete from stay_review_summaries").update();
         jdbc.sql("delete from stays").update();
-        jdbc.sql("insert into stays (name, description, sale_status, time_zone, created_at, updated_at) "
-                + "values ('n', 'd', 'ACTIVE', 'Asia/Seoul', UTC_TIMESTAMP(6), UTC_TIMESTAMP(6))").update();
-        stay = jdbc.sql("select last_insert_id()").query(Long.class).single();
+        stay = GeneratedId.insert(jdbc.sql("insert into stays (name, description, sale_status, time_zone, created_at, updated_at) "
+                + "values ('n', 'd', 'ACTIVE', 'Asia/Seoul', UTC_TIMESTAMP(6), UTC_TIMESTAMP(6))"));
     }
 
     void insertSummary(long stayId, long count, String rating) {

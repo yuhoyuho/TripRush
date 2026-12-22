@@ -6,6 +6,7 @@ import com.triprush.TripRushApplication;
 import com.triprush.catalog.SaleState;
 import com.triprush.catalog.StayCatalog;
 import com.triprush.catalog.StaySummary;
+import com.triprush.support.GeneratedId;
 import com.triprush.support.MySqlContainerSupport;
 import com.zaxxer.hikari.HikariDataSource;
 import io.micrometer.core.instrument.MeterRegistry;
@@ -52,10 +53,9 @@ class StayCatalogIntegrationTest {
     }
 
     long insertStay(String status) {
-        jdbc.sql("insert into stays (name, description, sale_status, time_zone, created_at, updated_at) "
+        return GeneratedId.insert(jdbc.sql("insert into stays (name, description, sale_status, time_zone, created_at, updated_at) "
                 + "values ('TripRush Hotel', '도심 숙소', ?, 'Asia/Seoul', UTC_TIMESTAMP(6), UTC_TIMESTAMP(6))")
-                .param(status).update();
-        return jdbc.sql("select last_insert_id()").query(Long.class).single();
+                .param(status));
     }
 
     void setStatus(long id, String status) {

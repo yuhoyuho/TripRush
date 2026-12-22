@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.github.benmanes.caffeine.cache.stats.CacheStats;
 import com.triprush.TripRushApplication;
 import com.triprush.catalog.StaySummary;
+import com.triprush.support.GeneratedId;
 import com.triprush.support.MySqlContainerSupport;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
@@ -131,10 +132,8 @@ class CacheExpirationExperimentTest {
     void atomicLoadingConvergesToOneReloadPerExpiry() throws Exception {
         jdbc.sql("delete from stay_review_summaries").update();
         jdbc.sql("delete from stays").update();
-        jdbc.sql("insert into stays (name, description, sale_status, time_zone, created_at, updated_at) "
-                + "values ('Popular', '인기 숙소', 'ACTIVE', 'Asia/Seoul', UTC_TIMESTAMP(6), UTC_TIMESTAMP(6))")
-                .update();
-        long id = jdbc.sql("select last_insert_id()").query(Long.class).single();
+        long id = GeneratedId.insert(jdbc.sql("insert into stays (name, description, sale_status, time_zone, created_at, updated_at) "
+                + "values ('Popular', '인기 숙소', 'ACTIVE', 'Asia/Seoul', UTC_TIMESTAMP(6), UTC_TIMESTAMP(6))"));
         StaySummary expected = realReader.activeSummary(id).orElseThrow();
         Setup atomic = setup("atomic");
         Setup racy = setup("get-if-present-put");

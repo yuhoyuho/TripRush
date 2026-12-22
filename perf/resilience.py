@@ -106,6 +106,15 @@ def timeline(scenario):
     raise ValueError(scenario)
 
 
+def fault_event(started, offset, action, call):
+    """Runs one fault change and records when it had completed: the fault is in effect from then, not from the request."""
+    requested = time.time()
+    call()
+    at = time.time()
+    return {"offset_s": offset, "action": action, "at": round(at, 3), "call_ms": round((at - requested) * 1000, 1),
+            "lag_ms": round((at - started - offset) * 1000, 1)}
+
+
 class FaultScheduler(threading.Thread):
     def __init__(self, scenario, started):
         super().__init__(daemon=True)
@@ -118,13 +127,8 @@ class FaultScheduler(threading.Thread):
         for offset, action in self.plan:
             if self.stop_event.wait(max(0.0, self.started + offset - time.time())):
                 return
-            at = time.time()
-            if action == "clear":
-                clear_faults()
-            else:
-                apply_fault(action)
-            self.events.append({"offset_s": offset, "action": action, "at": round(at, 3),
-                                "lag_ms": round((at - self.started - offset) * 1000, 1)})
+            self.events.append(fault_event(self.started, offset, action, lambda: clear_faults() if action == "clear"
+                                           else apply_fault(action)))
 
     def finish(self):
         self.stop_event.set()

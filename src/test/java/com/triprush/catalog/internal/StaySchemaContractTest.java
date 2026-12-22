@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.triprush.TripRushApplication;
+import com.triprush.support.GeneratedId;
 import com.triprush.support.MySqlContainerSupport;
 import java.sql.SQLException;
 import java.sql.Timestamp;
@@ -43,10 +44,9 @@ class StaySchemaContractTest {
     }
 
     private long insertStay(String status, Instant at) {
-        jdbc.sql("insert into stays (name, description, sale_status, time_zone, created_at, updated_at) "
+        return GeneratedId.insert(jdbc.sql("insert into stays (name, description, sale_status, time_zone, created_at, updated_at) "
                         + "values ('n', 'd', ?, 'Asia/Seoul', ?, ?)")
-                .params(status, Timestamp.from(at), Timestamp.from(at)).update();
-        return jdbc.sql("select last_insert_id()").query(Long.class).single();
+                .params(status, Timestamp.from(at), Timestamp.from(at)));
     }
 
     private long insertStay(String status) {

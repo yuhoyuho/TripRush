@@ -79,6 +79,8 @@ RECHECK_OUTCOMES = ("recheck_confirmed", "recheck_price_changed", "recheck_sold_
 
 # Fixed judgement rules (README "판정 규칙").
 SATURATION = {"cpu_mean": 0.85, "tomcat_share": 0.9, "pending_share": 0.2, "bulkhead_empty_share": 0.2}
+SAMPLE_INTERVAL_S = 2
+MIN_SAMPLE_SHARE = 0.8  # fewer resource samples in any stage make the run invalid
 SPIKE_TAIL = {"p95_factor": 2.0, "p95_slack_ms": 100.0, "busy_slack": 2, "pending_share_slack": 0.05}
 
 
@@ -113,13 +115,9 @@ class FaultScheduler(threading.Thread):
         for offset, action in self.plan:
             if self.stop_event.wait(max(0.0, self.started + offset - time.time())):
                 return
-            at = time.time()
-            if action == "clear":
-                rs.clear_faults()
-            else:
-                rs.wiremock("POST", "/mappings", fault_mapping(action))
-            self.events.append({"offset_s": offset, "action": action, "at": round(at, 3),
-                                "lag_ms": round((at - self.started - offset) * 1000, 1)})
+            self.events.append(rs.fault_event(self.started, offset, action, lambda: rs.clear_faults()
+                                              if action == "clear"
+                                              else rs.wiremock("POST", "/mappings", fault_mapping(action))))
 
     def finish(self):
         self.stop_event.set()
@@ -161,7 +159,7 @@ class Sampler(rs.Sampler):
                 self.samples.append(dict(t=round(time.time(), 1), **gauges(bl.scrape())))
             except OSError as error:
                 self.samples.append({"t": round(time.time(), 1), "error": type(error).__name__})
-            self.stop_event.wait(2)
+            self.stop_event.wait(SAMPLE_INTERVAL_S)
 
 
 class Snapshot(threading.Thread):
@@ -223,11 +221,17 @@ def window_stats(samples, start, end):
     }
 
 
+def enough_samples(stats, seconds):
+    """At least MIN_SAMPLE_SHARE of the samples a stage of this length should have."""
+    return stats["samples"] >= MIN_SAMPLE_SHARE * seconds / SAMPLE_INTERVAL_S
+
+
 def saturated(stats):
-    """Resources over the fixed saturation thresholds in one stage window."""
+    """Resources over the fixed saturation thresholds in one stage window. A window without samples is unknown, so it
+    is never reported as stable."""
+    if not stats["samples"]:
+        return ["no_samples"]
     out = []
-    if not stats.get("samples"):
-        return out
     if stats["process_cpu_mean"] >= SATURATION["cpu_mean"]:
         out.append("app_cpu")
     if stats["tomcat_busy_share_of_max_peak"] >= SATURATION["tomcat_share"]:
@@ -412,6 +416,8 @@ def run_one(scenario, rep):
         stats = window_stats(samples, started + WARMUP + offset, started + WARMUP + offset + seconds)
         stages[name] = {"offset_s": offset, "seconds": seconds, "kind": kind, "k6": view,
                         "ratios": denominators(view, kind), "resources": stats, "saturated": saturated(stats)}
+        if not enough_samples(stats, seconds):
+            reasons.append(f"resource_samples_{name}")
         if view["checks_rate"] < 1:
             reasons.append(f"contract_checks_{name}")
         enforce = mode not in FIRST_STAGE or name == FIRST_STAGE[mode]

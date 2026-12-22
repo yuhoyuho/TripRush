@@ -7,9 +7,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.IntFunction;
 
-/** Starts N calls at the same instant behind a gate and returns each outcome with its latency from the gate. */
+/**
+ * Starts N calls at the same instant behind a gate and returns each outcome with its latency from the gate opening,
+ * one start time for all callers: the time a thread needs to be scheduled is part of its latency.
+ */
 final class ConcurrentCalls implements AutoCloseable {
     record Outcome<T>(T value, Throwable error, long nanos) {
     }
@@ -25,13 +29,14 @@ final class ConcurrentCalls implements AutoCloseable {
     <T> List<Outcome<T>> run(IntFunction<T> call) throws Exception {
         CountDownLatch ready = new CountDownLatch(callers);
         CountDownLatch gate = new CountDownLatch(1);
+        AtomicLong opened = new AtomicLong();
         List<Future<Outcome<T>>> futures = new ArrayList<>();
         for (int i = 0; i < callers; i++) {
             int index = i;
             futures.add(pool.submit(() -> {
                 ready.countDown();
                 gate.await();
-                long start = System.nanoTime();
+                long start = opened.get();
                 try {
                     T value = call.apply(index);
                     return new Outcome<T>(value, null, System.nanoTime() - start);
@@ -43,6 +48,7 @@ final class ConcurrentCalls implements AutoCloseable {
         if (!ready.await(10, TimeUnit.SECONDS)) {
             throw new IllegalStateException("callers not ready");
         }
+        opened.set(System.nanoTime());
         gate.countDown();
         List<Outcome<T>> outcomes = new ArrayList<>();
         for (Future<Outcome<T>> future : futures) {
