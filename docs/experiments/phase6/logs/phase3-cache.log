@@ -9,12 +9,12 @@ Daemon will be stopped at the end of the build
 > Task :testClasses UP-TO-DATE
 > Task :test
 
-2026-12-19T15:57:11.249+09:00  INFO 43474 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-19T15:57:11.250+09:00  INFO 43474 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-12-19T15:57:11.251+09:00  INFO 43474 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-12-19T15:57:11.253+09:00  INFO 43474 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-19T15:57:11.253+09:00  INFO 43474 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
-2026-12-19T15:57:11.254+09:00  INFO 43474 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-12-22T23:00:35.361+09:00  INFO 89693 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T23:00:35.361+09:00  INFO 89693 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-22T23:00:35.363+09:00  INFO 89693 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-22T23:00:35.365+09:00  INFO 89693 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T23:00:35.365+09:00  INFO 89693 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-12-22T23:00:35.366+09:00  INFO 89693 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
 
 [Incubating] Problems report is available at: file://$WORK/triprush/build/reports/problems/problems-report.html
 

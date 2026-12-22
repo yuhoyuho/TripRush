@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.detail.internal.ParallelDetailServiceTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:57:23.785Z" hostname="iyuhoui-MacBookAir.local" time="0.997">
+<testsuite name="com.triprush.detail.internal.ParallelDetailServiceTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:00:48.090Z" hostname="iyuhoui-MacBookAir.local" time="0.989">
   <properties/>
-  <testcase name="reviewsAndOffersOverlapOnSeparateExecutors()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.006"/>
-  <testcase name="aFullQueueRejectsOnlyThatArea()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.009"/>
-  <testcase name="aSlowReviewDoesNotDropTheSupplierResult()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.161"/>
-  <testcase name="aSlowSupplierEndsAtItsOwnStageAndTheLateResultIsDiscarded()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.553"/>
-  <testcase name="aQueuedLookupPastItsStageIsRemovedAndNeverCalled()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.164"/>
-  <testcase name="eachAreaFailsOnItsOwn()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.006"/>
-  <testcase name="requestContextIsPassedExplicitlyAndClearedAfterwards()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.015"/>
-  <testcase name="workDequeuedAfterTheStageEndStartsNoIo()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.071"/>
-  <testcase name="sequentialModeStaysOnTheRequestThread()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.004"/>
-  <system-out><![CDATA[2026-12-19T15:57:24.686+09:00  WARN 43573 --- [triprush] [    Test worker] c.t.detail.internal.ParallelLookups      : detail supplier lookup failed: java.lang.IllegalStateException: unexpected adapter fault
-2026-12-19T15:57:24.687+09:00  WARN 43573 --- [triprush] [    Test worker] c.t.detail.internal.ParallelLookups      : detail supplier lookup failed: java.lang.IllegalStateException: unexpected adapter fault
+  <testcase name="reviewsAndOffersOverlapOnSeparateExecutors()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.005"/>
+  <testcase name="aFullQueueRejectsOnlyThatArea()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.008"/>
+  <testcase name="aSlowReviewDoesNotDropTheSupplierResult()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.163"/>
+  <testcase name="aSlowSupplierEndsAtItsOwnStageAndTheLateResultIsDiscarded()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.565"/>
+  <testcase name="aQueuedLookupPastItsStageIsRemovedAndNeverCalled()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.16"/>
+  <testcase name="eachAreaFailsOnItsOwn()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.005"/>
+  <testcase name="requestContextIsPassedExplicitlyAndClearedAfterwards()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.008"/>
+  <testcase name="workDequeuedAfterTheStageEndStartsNoIo()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.064"/>
+  <testcase name="sequentialModeStaysOnTheRequestThread()" classname="com.triprush.detail.internal.ParallelDetailServiceTest" time="0.007"/>
+  <system-out><![CDATA[2026-12-22T23:00:48.997+09:00  WARN 89758 --- [triprush] [    Test worker] c.t.detail.internal.ParallelLookups      : detail supplier lookup failed: java.lang.IllegalStateException: unexpected adapter fault
+2026-12-22T23:00:48.999+09:00  WARN 89758 --- [triprush] [    Test worker] c.t.detail.internal.ParallelLookups      : detail supplier lookup failed: java.lang.IllegalStateException: unexpected adapter fault
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

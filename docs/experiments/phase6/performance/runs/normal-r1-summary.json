@@ -1,48 +1,47 @@
 {
-    "root_group": {
-        "path": "",
-        "id": "d41d8cd98f00b204e9800998ecf8427e",
-        "groups": {},
-        "checks": {
-                "detail contract": {
-                    "name": "detail contract",
-                    "path": "::detail contract",
-                    "id": "22aef6e6cf74fe1436c76c51e56ff922",
-                    "passes": 26402,
-                    "fails": 0
-                },
-                "no unconfirmed offer under failure": {
-                    "name": "no unconfirmed offer under failure",
-                    "path": "::no unconfirmed offer under failure",
-                    "id": "bd8611f9ffbe63e4b1379ac64a71071c",
-                    "passes": 26402,
-                    "fails": 0
-                }
-            },
-        "name": ""
-    },
     "metrics": {
-        "recheck_sold_out{scenario:measure}": {
-            "rate": 0,
+        "dropped_iterations": {
             "count": 0,
+            "rate": 0
+        },
+        "iterations{scenario:measure}": {
+            "count": 19801,
+            "rate": 82.4326529055772,
             "thresholds": {
                 "count>=0": false
             }
         },
         "data_received": {
-            "count": 12188820,
-            "rate": 50743.246757403904
+            "count": 12186964,
+            "rate": 50735.00193852658
+        },
+        "recheck_sold_out": {
+            "count": 0,
+            "rate": 0
+        },
+        "http_req_sending": {
+            "p(99)": 0.088,
+            "avg": 0.0252760775698801,
+            "min": 0.003,
+            "med": 0.02,
+            "max": 3.863,
+            "p(90)": 0.039,
+            "p(95)": 0.05
+        },
+        "status_other": {
+            "rate": 0,
+            "count": 0
         },
         "http_req_duration": {
-            "avg": 69.54904961745306,
-            "min": 0.715,
-            "med": 54.909,
-            "max": 398.259,
-            "p(90)": 104.5318,
-            "p(95)": 201.12734999999998,
-            "p(99)": 205.36577
+            "max": 464.386,
+            "p(90)": 104.2818,
+            "p(95)": 201.39294999999993,
+            "p(99)": 205.06599,
+            "avg": 69.32375229149288,
+            "min": 0.942,
+            "med": 54.576
         },
-        "offers_sold_out{scenario:measure}": {
+        "recheck_other{scenario:measure}": {
             "rate": 0,
             "count": 0,
             "thresholds": {
@@ -50,37 +49,43 @@
             }
         },
         "recheck_invalid": {
-            "rate": 0,
-            "count": 0
+            "count": 0,
+            "rate": 0
         },
-        "status_503_stay{scenario:measure}": {
+        "http_req_failed{scenario:measure}": {
+            "passes": 0,
+            "fails": 19801,
+            "thresholds": {
+                "rate>=0": false
+            },
+            "value": 0
+        },
+        "status_other{scenario:measure}": {
             "count": 0,
             "rate": 0,
             "thresholds": {
                 "count>=0": false
             }
         },
-        "offers_unknown": {
-            "count": 46,
-            "rate": 0.19150248759441682
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0
         },
-        "dropped_iterations{scenario:measure}": {
+        "recheck_price_check_unavailable{scenario:measure}": {
             "count": 0,
             "rate": 0,
             "thresholds": {
                 "count>=0": false
             }
         },
-        "http_reqs{scenario:measure}": {
-            "count": 19801,
-            "rate": 82.43349471428364,
-            "thresholds": {
-                "count>=0": false
-            }
-        },
-        "status_200{scenario:measure}": {
-            "count": 19801,
-            "rate": 82.43349471428364,
+        "recheck_stay_data_unavailable{scenario:measure}": {
+            "rate": 0,
+            "count": 0,
             "thresholds": {
                 "count>=0": false
             }
@@ -93,7 +98,46 @@
             },
             "value": 1
         },
-        "status_other{scenario:measure}": {
+        "checks": {
+            "passes": 52804,
+            "fails": 0,
+            "value": 1
+        },
+        "dropped_iterations{scenario:measure}": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count>=0": false
+            }
+        },
+        "recheck_price_changed": {
+            "count": 0,
+            "rate": 0
+        },
+        "status_200{scenario:measure}": {
+            "count": 19801,
+            "rate": 82.4326529055772,
+            "thresholds": {
+                "count>=0": false
+            }
+        },
+        "http_reqs": {
+            "count": 26402,
+            "rate": 109.91297924413158
+        },
+        "offers_available{scenario:measure}": {
+            "count": 19777,
+            "rate": 82.33273958454626,
+            "thresholds": {
+                "count>=0": false
+            }
+        },
+        "vus_max": {
+            "value": 660,
+            "min": 660,
+            "max": 660
+        },
+        "recheck_sold_out{scenario:measure}": {
             "count": 0,
             "rate": 0,
             "thresholds": {
@@ -101,92 +145,46 @@
             }
         },
         "partial_responses": {
-            "passes": 46,
-            "fails": 26356,
-            "value": 0.0017422922505870768
-        },
-        "http_reqs": {
-            "count": 26402,
-            "rate": 109.91410168408245
+            "passes": 62,
+            "fails": 26340,
+            "value": 0.002348306946443451
         },
         "http_req_failed": {
             "passes": 0,
             "fails": 26402,
             "value": 0
         },
-        "offers_available{scenario:measure}": {
-            "rate": 82.35439586071203,
-            "count": 19782,
-            "thresholds": {
-                "count>=0": false
-            }
+        "data_sent": {
+            "rate": 14996.852105929269,
+            "count": 3602367
         },
-        "http_req_sending": {
-            "max": 3.723,
-            "p(90)": 0.034,
-            "p(95)": 0.043,
-            "p(99)": 0.074,
-            "avg": 0.023203507310051587,
-            "min": 0.002,
-            "med": 0.02
+        "iterations": {
+            "rate": 109.91297924413158,
+            "count": 26402
         },
         "offers_sold_out": {
             "count": 0,
             "rate": 0
         },
-        "offers_available": {
-            "count": 26356,
-            "rate": 109.72259919648803
-        },
-        "iterations{scenario:measure}": {
-            "count": 19801,
-            "rate": 82.43349471428364,
+        "http_req_duration{scenario:measure}": {
+            "min": 0.942,
+            "med": 54.731,
+            "max": 225.344,
+            "p(90)": 104.477,
+            "p(95)": 201.212,
+            "p(99)": 205.132,
+            "avg": 69.27315211352935,
             "thresholds": {
-                "count>=0": false
+                "max>=0": false
             }
         },
         "status_503_stay": {
             "count": 0,
             "rate": 0
         },
-        "recheck_confirmed": {
+        "reviews_unavailable{scenario:measure}": {
             "count": 0,
-            "rate": 0
-        },
-        "reviews_unavailable": {
             "rate": 0,
-            "count": 0
-        },
-        "http_req_blocked": {
-            "p(99)": 0.265,
-            "avg": 0.014691046132865914,
-            "min": 0.001,
-            "med": 0.006,
-            "max": 3.941,
-            "p(90)": 0.015,
-            "p(95)": 0.025
-        },
-        "http_req_waiting": {
-            "max": 398.068,
-            "p(90)": 104.4529,
-            "p(95)": 201.06749999999994,
-            "p(99)": 205.2669,
-            "avg": 69.46622592985392,
-            "min": 0.668,
-            "med": 54.825
-        },
-        "recheck_price_changed": {
-            "count": 0,
-            "rate": 0
-        },
-        "vus_max": {
-            "min": 660,
-            "max": 660,
-            "value": 660
-        },
-        "offers_unknown{scenario:measure}": {
-            "count": 19,
-            "rate": 0.07909885357160694,
             "thresholds": {
                 "count>=0": false
             }
@@ -198,70 +196,22 @@
                 "count>=0": false
             }
         },
-        "http_req_failed{scenario:measure}": {
-            "passes": 0,
-            "fails": 19801,
-            "thresholds": {
-                "rate>=0": false
-            },
-            "value": 0
-        },
-        "recheck_stay_not_found": {
+        "recheck_confirmed": {
             "count": 0,
             "rate": 0
         },
-        "recheck_price_changed{scenario:measure}": {
-            "count": 0,
-            "rate": 0,
-            "thresholds": {
-                "count>=0": false
-            }
-        },
-        "reviews_unavailable{scenario:measure}": {
-            "count": 0,
-            "rate": 0,
-            "thresholds": {
-                "count>=0": false
-            }
-        },
-        "partial_responses{scenario:measure}": {
-            "passes": 19,
-            "fails": 19782,
-            "thresholds": {
-                "rate>=0": false
-            },
-            "value": 0.0009595474976011312
-        },
-        "http_req_connecting": {
-            "avg": 0.0045721915006438855,
-            "min": 0,
-            "med": 0,
-            "max": 0.482,
-            "p(90)": 0,
-            "p(95)": 0,
-            "p(99)": 0.195
+        "status_200": {
+            "count": 26402,
+            "rate": 109.91297924413158
         },
         "iteration_duration": {
-            "avg": 69.86164714809516,
-            "min": 0.946958,
-            "med": 55.222375,
-            "max": 398.531458,
-            "p(90)": 104.8538164,
-            "p(95)": 201.42702114999983,
-            "p(99)": 205.70253759
-        },
-        "status_other": {
-            "count": 0,
-            "rate": 0
-        },
-        "http_req_tls_handshaking": {
-            "avg": 0,
-            "min": 0,
-            "med": 0,
-            "max": 0,
-            "p(90)": 0,
-            "p(95)": 0,
-            "p(99)": 0
+            "p(95)": 201.58456604999986,
+            "p(99)": 205.41777258,
+            "avg": 69.64868941655884,
+            "min": 1.066625,
+            "med": 54.9062295,
+            "max": 465.334625,
+            "p(90)": 104.6034006
         },
         "recheck_confirmed{scenario:measure}": {
             "count": 0,
@@ -270,105 +220,155 @@
                 "count>=0": false
             }
         },
-        "recheck_price_check_unavailable": {
+        "recheck_stay_not_found": {
+            "rate": 0,
+            "count": 0
+        },
+        "offers_available": {
+            "count": 26340,
+            "rate": 109.65486983146829
+        },
+        "http_reqs{scenario:measure}": {
+            "count": 19801,
+            "rate": 82.4326529055772,
+            "thresholds": {
+                "count>=0": false
+            }
+        },
+        "http_req_blocked": {
+            "min": 0.001,
+            "med": 0.006,
+            "max": 5.443,
+            "p(90)": 0.021,
+            "p(95)": 0.035,
+            "p(99)": 0.2669899999999998,
+            "avg": 0.01663748958411968
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(99)": 205.06599,
+            "avg": 69.32375229149288,
+            "min": 0.942,
+            "med": 54.576,
+            "max": 464.386,
+            "p(90)": 104.2818,
+            "p(95)": 201.39294999999993
+        },
+        "recheck_other": {
             "count": 0,
             "rate": 0
         },
+        "reviews_unavailable": {
+            "count": 0,
+            "rate": 0
+        },
+        "recheck_price_check_unavailable": {
+            "rate": 0,
+            "count": 0
+        },
+        "http_req_connecting": {
+            "avg": 0.0044499280357548675,
+            "min": 0,
+            "med": 0,
+            "max": 0.665,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.18998999999999977
+        },
+        "http_req_waiting": {
+            "med": 54.492,
+            "max": 463.331,
+            "p(90)": 104.2016,
+            "p(95)": 201.3532999999999,
+            "p(99)": 204.98399,
+            "avg": 69.23980232558117,
+            "min": 0.914
+        },
         "http_req_receiving": {
-            "avg": 0.05962018028937142,
-            "min": 0.008,
-            "med": 0.045,
-            "max": 74.823,
-            "p(90)": 0.087,
-            "p(95)": 0.113,
-            "p(99)": 0.22998999999999978
+            "p(90)": 0.085,
+            "p(95)": 0.115,
+            "p(99)": 0.249,
+            "avg": 0.058673888341791824,
+            "min": 0.009,
+            "med": 0.043,
+            "max": 76.631
         },
-        "status_200": {
-            "count": 26402,
-            "rate": 109.91410168408245
+        "partial_responses{scenario:measure}": {
+            "passes": 24,
+            "fails": 19777,
+            "thresholds": {
+                "rate>=0": false
+            },
+            "value": 0.00121205999696985
         },
-        "recheck_other{scenario:measure}": {
+        "recheck_stay_data_unavailable": {
+            "count": 0,
+            "rate": 0
+        },
+        "offers_unknown{scenario:measure}": {
+            "count": 24,
+            "rate": 0.0999133210309506,
+            "thresholds": {
+                "count>=0": false
+            }
+        },
+        "offers_sold_out{scenario:measure}": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count>=0": false
+            }
+        },
+        "recheck_stay_not_found{scenario:measure}": {
             "rate": 0,
             "count": 0,
             "thresholds": {
                 "count>=0": false
             }
         },
-        "recheck_stay_data_unavailable{scenario:measure}": {
-            "count": 0,
-            "rate": 0,
-            "thresholds": {
-                "count>=0": false
-            }
+        "offers_unknown": {
+            "count": 62,
+            "rate": 0.2581094126632891
         },
         "vus": {
             "value": 8,
             "min": 6,
             "max": 12
         },
-        "http_req_duration{expected_response:true}": {
-            "p(99)": 205.36577,
-            "avg": 69.54904961745306,
-            "min": 0.715,
-            "med": 54.909,
-            "max": 398.259,
-            "p(90)": 104.5318,
-            "p(95)": 201.12734999999998
-        },
-        "recheck_price_check_unavailable{scenario:measure}": {
+        "status_503_stay{scenario:measure}": {
             "count": 0,
             "rate": 0,
             "thresholds": {
                 "count>=0": false
             }
         },
-        "http_req_duration{scenario:measure}": {
-            "p(99)": 205.445,
-            "avg": 69.50754032624658,
-            "min": 0.715,
-            "med": 54.951,
-            "max": 362.186,
-            "p(90)": 104.641,
-            "p(95)": 201.274,
-            "thresholds": {
-                "max>=0": false
-            }
-        },
-        "recheck_sold_out": {
-            "rate": 0,
-            "count": 0
-        },
-        "iterations": {
-            "count": 26402,
-            "rate": 109.91410168408245
-        },
-        "data_sent": {
-            "count": 3602367,
-            "rate": 14997.005254957316
-        },
-        "checks": {
-            "passes": 52804,
-            "fails": 0,
-            "value": 1
-        },
-        "dropped_iterations": {
-            "count": 0,
-            "rate": 0
-        },
-        "recheck_stay_data_unavailable": {
-            "count": 0,
-            "rate": 0
-        },
-        "recheck_other": {
-            "rate": 0,
-            "count": 0
-        },
-        "recheck_stay_not_found{scenario:measure}": {
+        "recheck_price_changed{scenario:measure}": {
             "count": 0,
             "rate": 0,
             "thresholds": {
                 "count>=0": false
             }
         }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "detail contract": {
+                    "id": "22aef6e6cf74fe1436c76c51e56ff922",
+                    "passes": 26402,
+                    "fails": 0,
+                    "name": "detail contract",
+                    "path": "::detail contract"
+                },
+                "no unconfirmed offer under failure": {
+                    "id": "bd8611f9ffbe63e4b1379ac64a71071c",
+                    "passes": 26402,
+                    "fails": 0,
+                    "name": "no unconfirmed offer under failure",
+                    "path": "::no unconfirmed offer under failure"
+                }
+            }
     }
 }

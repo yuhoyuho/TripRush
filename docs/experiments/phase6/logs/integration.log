@@ -9,27 +9,27 @@ Daemon will be stopped at the end of the build
 > Task :testClasses UP-TO-DATE
 > Task :test
 
-2026-12-19T15:55:42.203+09:00  INFO 39534 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-19T15:55:42.204+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-12-19T15:55:42.210+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-12-19T15:55:42.212+09:00  INFO 39534 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-19T15:55:42.212+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
-2026-12-19T15:55:42.214+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
-2026-12-19T15:55:42.218+09:00  INFO 39534 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-19T15:55:42.218+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
-2026-12-19T15:55:42.220+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
-2026-12-19T15:55:42.223+09:00  INFO 39534 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-19T15:55:42.223+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
-2026-12-19T15:55:42.225+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
-2026-12-19T15:55:42.226+09:00  INFO 39534 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-19T15:55:42.226+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown initiated...
-2026-12-19T15:55:42.228+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown completed.
-2026-12-19T15:55:42.229+09:00  INFO 39534 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-19T15:55:42.229+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown initiated...
-2026-12-19T15:55:42.231+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown completed.
-2026-12-19T15:55:42.233+09:00  INFO 39534 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-19T15:55:42.234+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown initiated...
-2026-12-19T15:55:42.235+09:00  INFO 39534 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown completed.
+2026-12-22T22:59:01.071+09:00  INFO 88954 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T22:59:01.072+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-22T22:59:01.074+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-22T22:59:01.075+09:00  INFO 88954 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T22:59:01.075+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-12-22T22:59:01.079+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-12-22T22:59:01.080+09:00  INFO 88954 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T22:59:01.080+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2026-12-22T22:59:01.081+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+2026-12-22T22:59:01.085+09:00  INFO 88954 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T22:59:01.086+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
+2026-12-22T22:59:01.090+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
+2026-12-22T22:59:01.092+09:00  INFO 88954 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T22:59:01.092+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown initiated...
+2026-12-22T22:59:01.098+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown completed.
+2026-12-22T22:59:01.101+09:00  INFO 88954 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T22:59:01.101+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown initiated...
+2026-12-22T22:59:01.104+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown completed.
+2026-12-22T22:59:01.106+09:00  INFO 88954 --- [triprush] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T22:59:01.106+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown initiated...
+2026-12-22T22:59:01.124+09:00  INFO 88954 --- [triprush] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown completed.
 
 [Incubating] Problems report is available at: file://$WORK/triprush/build/reports/problems/problems-report.html
 
@@ -39,6 +39,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.5/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 47s
+BUILD SUCCESSFUL in 48s
 6 actionable tasks: 2 executed, 4 up-to-date
 OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended

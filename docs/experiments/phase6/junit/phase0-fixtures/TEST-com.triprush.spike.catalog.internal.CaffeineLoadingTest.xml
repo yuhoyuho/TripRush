@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.spike.catalog.internal.CaffeineLoadingTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:56:03.103Z" hostname="iyuhoui-MacBookAir.local" time="0.718">
+<testsuite name="com.triprush.spike.catalog.internal.CaffeineLoadingTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:59:24.166Z" hostname="iyuhoui-MacBookAir.local" time="0.719">
   <properties/>
-  <testcase name="differentKeysLoadIndependently()" classname="com.triprush.spike.catalog.internal.CaffeineLoadingTest" time="0.136"/>
-  <testcase name="nonAtomicComparisonGroupLoadsRepeatedly()" classname="com.triprush.spike.catalog.internal.CaffeineLoadingTest" time="0.12"/>
-  <testcase name="controlledExpiryReloadsOnceForConcurrentCallers()" classname="com.triprush.spike.catalog.internal.CaffeineLoadingTest" time="0.22"/>
-  <testcase name="failedOrMissingLoadIsNotCachedAndReloads()" classname="com.triprush.spike.catalog.internal.CaffeineLoadingTest" time="0.114"/>
-  <testcase name="sameKeyConcurrentMissLoadsOnce()" classname="com.triprush.spike.catalog.internal.CaffeineLoadingTest" time="0.124"/>
+  <testcase name="differentKeysLoadIndependently()" classname="com.triprush.spike.catalog.internal.CaffeineLoadingTest" time="0.156"/>
+  <testcase name="nonAtomicComparisonGroupLoadsRepeatedly()" classname="com.triprush.spike.catalog.internal.CaffeineLoadingTest" time="0.111"/>
+  <testcase name="controlledExpiryReloadsOnceForConcurrentCallers()" classname="com.triprush.spike.catalog.internal.CaffeineLoadingTest" time="0.214"/>
+  <testcase name="failedOrMissingLoadIsNotCachedAndReloads()" classname="com.triprush.spike.catalog.internal.CaffeineLoadingTest" time="0.115"/>
+  <testcase name="sameKeyConcurrentMissLoadsOnce()" classname="com.triprush.spike.catalog.internal.CaffeineLoadingTest" time="0.12"/>
   <system-out><![CDATA[non_atomic_loads=30
 atomic_loads=1 misses=1
 ]]></system-out>

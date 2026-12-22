@@ -85,7 +85,7 @@ python3 perf/reproduction.py
 | [ADR](docs/adr/README.md) | 의사결정 기록 7건 |
 | [성능 비교 보고서](docs/PERFORMANCE_REPORT.md) | Phase 1–6 결과 요약 |
 | [실행·장애 재현 가이드](docs/REPRODUCTION.md) | 실행, 장애 주입, 회귀, 실험 재실행 |
-| [AI 코드 리뷰 기록](docs/AI_REVIEW.md) | Codex 리뷰 20건과 처리 결과 |
+| [AI 코드 리뷰 기록](docs/AI_REVIEW.md) | Codex 리뷰 24건과 처리 결과 |
 | 실험 기록 [0](docs/experiments/phase0/README.md) · [1](docs/experiments/phase1/README.md) · [2](docs/experiments/phase2/README.md) · [3](docs/experiments/phase3/README.md) · [4](docs/experiments/phase4/README.md) · [5](docs/experiments/phase5/README.md) · [6](docs/experiments/phase6/README.md) | Phase별 조건, 원본, 판정 |
 
 ## 개발 방식: Claude Code 하네스

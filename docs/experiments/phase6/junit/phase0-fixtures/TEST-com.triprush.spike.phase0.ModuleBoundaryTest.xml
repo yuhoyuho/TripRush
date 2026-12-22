@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.spike.phase0.ModuleBoundaryTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:56:26.227Z" hostname="iyuhoui-MacBookAir.local" time="0.501">
+<testsuite name="com.triprush.spike.phase0.ModuleBoundaryTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:59:49.050Z" hostname="iyuhoui-MacBookAir.local" time="0.592">
   <properties/>
-  <testcase name="hexagonalRuleDetectsDtoLeak()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.247"/>
-  <testcase name="spikeStructureVerifies()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.144"/>
-  <testcase name="omittedAllowListDoesNotRestrict()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.019"/>
-  <testcase name="internalTypesAreNotPublicApi()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.015"/>
-  <testcase name="offerHexagonalRules()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.037"/>
-  <testcase name="cyclesAreRejected()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.019"/>
+  <testcase name="hexagonalRuleDetectsDtoLeak()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.324"/>
+  <testcase name="spikeStructureVerifies()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.162"/>
+  <testcase name="omittedAllowListDoesNotRestrict()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.02"/>
+  <testcase name="internalTypesAreNotPublicApi()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.017"/>
+  <testcase name="offerHexagonalRules()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.034"/>
+  <testcase name="cyclesAreRejected()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.018"/>
   <testcase name="emptyAllowListRejectsOfferToCatalog()" classname="com.triprush.spike.phase0.ModuleBoundaryTest" time="0.016"/>
-  <system-out><![CDATA[2026-12-19T15:56:26.231+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.tngtech.archunit.core.PluginLoader   : Detected Java version 21.0.10
+  <system-out><![CDATA[2026-12-22T22:59:49.054+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.tngtech.archunit.core.PluginLoader   : Detected Java version 21.0.10
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

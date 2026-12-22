@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:56:11.189Z" hostname="iyuhoui-MacBookAir.local" time="2.783">
+<testsuite name="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:59:33.915Z" hostname="iyuhoui-MacBookAir.local" time="2.814">
   <properties/>
-  <testcase name="generatedIdsArePositiveAndSaleStatusIsExact()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="0.236"/>
-  <testcase name="saleStateProjectionReadsDbAndEndsTransaction()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="0.053"/>
-  <testcase name="queryTimeoutCancelsServerQueryAndKeepsConnection()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="1.051"/>
-  <testcase name="instantRoundTripIsUtcWhateverTheJvmZone()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="0.038"/>
-  <testcase name="reviewSummaryConstraints()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="0.02"/>
-  <testcase name="poolSaturationFailsAtAcquisitionTimeout()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="0.285"/>
-  <testcase name="socketTimeoutBoundsClientButNotServer()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="1.097"/>
-  <system-out><![CDATA[15:56:03.888 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.triprush.spike.catalog.internal.MysqlJpaFlywayTest]: MysqlJpaFlywayTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-15:56:03.923 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.triprush.spike.SpikeApplication for test class com.triprush.spike.catalog.internal.MysqlJpaFlywayTest
-15:56:03.943 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.triprush.spike.catalog.internal.MysqlJpaFlywayTest]: MysqlJpaFlywayTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-15:56:03.944 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.triprush.spike.SpikeApplication for test class com.triprush.spike.catalog.internal.MysqlJpaFlywayTest
+  <testcase name="generatedIdsArePositiveAndSaleStatusIsExact()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="0.233"/>
+  <testcase name="saleStateProjectionReadsDbAndEndsTransaction()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="0.057"/>
+  <testcase name="queryTimeoutCancelsServerQueryAndKeepsConnection()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="1.061"/>
+  <testcase name="instantRoundTripIsUtcWhateverTheJvmZone()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="0.052"/>
+  <testcase name="reviewSummaryConstraints()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="0.031"/>
+  <testcase name="poolSaturationFailsAtAcquisitionTimeout()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="0.278"/>
+  <testcase name="socketTimeoutBoundsClientButNotServer()" classname="com.triprush.spike.catalog.internal.MysqlJpaFlywayTest" time="1.098"/>
+  <system-out><![CDATA[22:59:24.949 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.triprush.spike.catalog.internal.MysqlJpaFlywayTest]: MysqlJpaFlywayTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:59:24.985 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.triprush.spike.SpikeApplication for test class com.triprush.spike.catalog.internal.MysqlJpaFlywayTest
+22:59:25.011 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.triprush.spike.catalog.internal.MysqlJpaFlywayTest]: MysqlJpaFlywayTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:59:25.012 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.triprush.spike.SpikeApplication for test class com.triprush.spike.catalog.internal.MysqlJpaFlywayTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -22,50 +22,50 @@
 
  :: Spring Boot ::                (v4.1.3)
 
-2026-12-19T15:56:04.034+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
-2026-12-19T15:56:04.034+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
-2026-12-19T15:56:04.037+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
-2026-12-19T15:56:04.128+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
-2026-12-19T15:56:04.263+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
-2026-12-19T15:56:04.264+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
-2026-12-19T15:56:04.274+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] org.testcontainers.DockerClientFactory   : Connected to docker:
+2026-12-22T22:59:25.119+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-22T22:59:25.120+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-22T22:59:25.126+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
+2026-12-22T22:59:25.199+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-22T22:59:25.353+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+2026-12-22T22:59:25.353+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-22T22:59:25.366+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] org.testcontainers.DockerClientFactory   : Connected to docker:
   Server Version: 29.5.2
   API Version: 1.54
   Operating System: Docker Desktop
   Total Memory: 7936 MB
   Labels:
     com.docker.desktop.address=unix://$HOME/Library/Containers/com.docker.docker/Data/docker-cli.sock
-2026-12-19T15:56:04.389+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
-2026-12-19T15:56:04.488+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.t.utility.RegistryAuthLocator          : Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
-2026-12-19T15:56:04.532+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: dcfd7391b3117fac7a2be199a8c989a3201f2e0ad15855bf7b8a482b0d2e6ef7
-2026-12-19T15:56:04.705+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.3163S
-2026-12-19T15:56:04.707+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
-2026-12-19T15:56:04.707+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] org.testcontainers.DockerClientFactory   : Checking the system...
-2026-12-19T15:56:04.708+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
-2026-12-19T15:56:04.708+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Creating container for image: mysql:8.4.13
-2026-12-19T15:56:04.733+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Container mysql:8.4.13 is starting: 1aea5bf226d6ec509d900a646e7e410b95500312e4d7f997bafabac2a679b513
-2026-12-19T15:56:04.856+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Waiting for database connection to become available at jdbc:mysql://localhost:51262/test using query 'SELECT 1'
-2026-12-19T15:56:09.439+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Container mysql:8.4.13 started in PT4.73082S
-2026-12-19T15:56:09.440+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Container is started (JDBC URL: jdbc:mysql://localhost:51262/test)
-2026-12-19T15:56:09.449+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] c.t.s.c.internal.MysqlJpaFlywayTest      : Starting MysqlJpaFlywayTest using Java 21.0.10 with PID 42748 (started by $USER in $WORK/triprush/spikes/phase0)
-2026-12-19T15:56:09.449+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] c.t.s.c.internal.MysqlJpaFlywayTest      : No active profile set, falling back to 1 default profile: "default"
-2026-12-19T15:56:09.842+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-19T15:56:09.860+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 14 ms. Found 1 JPA repository interface.
-2026-12-19T15:56:10.001+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-19T15:56:10.073+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@39b9dc35
-2026-12-19T15:56:10.073+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-12-19T15:56:10.083+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:51262/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
-2026-12-19T15:56:10.174+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `test`.`flyway_schema_history` does not exist yet
-2026-12-19T15:56:10.176+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.009s)
-2026-12-19T15:56:10.190+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `test`.`flyway_schema_history` ...
-2026-12-19T15:56:10.228+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `test`: << Empty Schema >>
-2026-12-19T15:56:10.232+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "1 - create catalog and review"
-2026-12-19T15:56:10.254+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `test`, now at version v1 (execution time 00:00.013s)
-2026-12-19T15:56:10.286+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-19T15:56:10.300+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
-2026-12-19T15:56:10.407+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-19T15:56:10.440+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
-	Database JDBC URL [jdbc:mysql://localhost:51262/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true]
+2026-12-22T22:59:25.505+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
+2026-12-22T22:59:25.604+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.t.utility.RegistryAuthLocator          : Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+2026-12-22T22:59:25.655+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: 8aec52f9a815786f6ba005a7e80a1ef448d6e0da1badaee1332b2474d7c425e1
+2026-12-22T22:59:25.889+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.38327S
+2026-12-22T22:59:25.891+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-22T22:59:25.891+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-22T22:59:25.891+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-22T22:59:25.891+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Creating container for image: mysql:8.4.13
+2026-12-22T22:59:25.930+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Container mysql:8.4.13 is starting: dbad4566d5ded229634b612e3b9d778ae310100c986280e7f6fd1c2adeb7163b
+2026-12-22T22:59:26.114+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Waiting for database connection to become available at jdbc:mysql://localhost:59687/test using query 'SELECT 1'
+2026-12-22T22:59:32.357+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Container mysql:8.4.13 started in PT6.465159S
+2026-12-22T22:59:32.358+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] tc.mysql:8.4.13                          : Container is started (JDBC URL: jdbc:mysql://localhost:59687/test)
+2026-12-22T22:59:32.365+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] c.t.s.c.internal.MysqlJpaFlywayTest      : Starting MysqlJpaFlywayTest using Java 21.0.10 with PID 89431 (started by $USER in $WORK/triprush/spikes/phase0)
+2026-12-22T22:59:32.365+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] c.t.s.c.internal.MysqlJpaFlywayTest      : No active profile set, falling back to 1 default profile: "default"
+2026-12-22T22:59:32.570+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-22T22:59:32.592+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 16 ms. Found 1 JPA repository interface.
+2026-12-22T22:59:32.738+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-22T22:59:32.810+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6075a4ea
+2026-12-22T22:59:32.811+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-22T22:59:32.821+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:59687/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-22T22:59:32.901+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `test`.`flyway_schema_history` does not exist yet
+2026-12-22T22:59:32.903+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.010s)
+2026-12-22T22:59:32.916+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `test`.`flyway_schema_history` ...
+2026-12-22T22:59:32.951+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `test`: << Empty Schema >>
+2026-12-22T22:59:32.955+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "1 - create catalog and review"
+2026-12-22T22:59:32.980+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `test`, now at version v1 (execution time 00:00.015s)
+2026-12-22T22:59:33.010+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-22T22:59:33.024+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-22T22:59:33.138+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-22T22:59:33.169+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:59687/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true]
 	Database driver: MySQL Connector/J
 	Database dialect: MySQLDialect
 	Database version: 8.4.13
@@ -76,27 +76,27 @@
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-12-19T15:56:10.661+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-19T15:56:10.677+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-19T15:56:10.702+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-12-19T15:56:11.144+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
-2026-12-19T15:56:11.162+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] c.t.s.c.internal.MysqlJpaFlywayTest      : Started MysqlJpaFlywayTest in 7.204 seconds (process running for 8.44)
-2026-12-19T15:56:11.483+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
-2026-12-19T15:56:11.491+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5ed84d6d
-2026-12-19T15:56:11.491+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
-query_timeout_elapsed_ms=1031
-2026-12-19T15:56:12.527+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
-2026-12-19T15:56:12.528+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
-2026-12-19T15:56:12.593+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
-2026-12-19T15:56:12.600+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6ac4da08
-2026-12-19T15:56:12.600+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
-hikari_acquire_timeout_ms=267
-2026-12-19T15:56:12.869+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
-2026-12-19T15:56:12.871+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
-2026-12-19T15:56:12.881+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
-2026-12-19T15:56:12.898+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection com.mysql.cj.jdbc.ConnectionImpl@62aea363
-2026-12-19T15:56:12.898+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
-2026-12-19T15:56:13.903+09:00  WARN 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.pool.ProxyConnection   : HikariPool-4 - Connection com.mysql.cj.jdbc.ConnectionImpl@62aea363 marked as broken because of SQLSTATE(08S01), ErrorCode(0)
+2026-12-22T22:59:33.397+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-22T22:59:33.412+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T22:59:33.435+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-22T22:59:33.867+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-22T22:59:33.888+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] c.t.s.c.internal.MysqlJpaFlywayTest      : Started MysqlJpaFlywayTest in 8.857 seconds (process running for 10.323)
+2026-12-22T22:59:34.212+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-22T22:59:34.224+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@23358a67
+2026-12-22T22:59:34.224+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+query_timeout_elapsed_ms=1032
+2026-12-22T22:59:35.262+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-12-22T22:59:35.264+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-12-22T22:59:35.357+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-22T22:59:35.367+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@76966e68
+2026-12-22T22:59:35.367+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+hikari_acquire_timeout_ms=257
+2026-12-22T22:59:35.625+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2026-12-22T22:59:35.627+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+2026-12-22T22:59:35.636+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-22T22:59:35.656+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1b572ba5
+2026-12-22T22:59:35.656+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-22T22:59:36.662+09:00  WARN 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.pool.ProxyConnection   : HikariPool-4 - Connection com.mysql.cj.jdbc.ConnectionImpl@1b572ba5 marked as broken because of SQLSTATE(08S01), ErrorCode(0)
 
 com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure
 
@@ -242,10 +242,10 @@ Caused by: java.net.SocketTimeoutException: Read timed out
 	at com.mysql.cj.protocol.a.NativeProtocol.readMessage(NativeProtocol.java:584) ~[mysql-connector-j-26.10.0.jar:26.10.0]
 	... 103 common frames omitted
 
-socket_timeout_elapsed_ms=1018
+socket_timeout_elapsed_ms=1017
 server_sleep_queries_after_socket_timeout=1
-2026-12-19T15:56:13.923+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
-2026-12-19T15:56:13.970+09:00  INFO 42748 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
+2026-12-22T22:59:36.681+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
+2026-12-22T22:59:36.728+09:00  INFO 89431 --- [triprush-phase0-spike] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
 ]]></system-out>
   <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
 WARNING: A Java agent has been loaded dynamically ($WORK/gradle-home/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.18.17/16c2b8827ef3d3bd0009885203ab81498b04b0a8/byte-buddy-agent-1.18.17.jar)

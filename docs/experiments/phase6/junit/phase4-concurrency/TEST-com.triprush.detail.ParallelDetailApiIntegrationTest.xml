@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.detail.ParallelDetailApiIntegrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:57:22.488Z" hostname="iyuhoui-MacBookAir.local" time="0.791">
+<testsuite name="com.triprush.detail.ParallelDetailApiIntegrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:00:46.780Z" hostname="iyuhoui-MacBookAir.local" time="0.798">
   <properties/>
-  <testcase name="reviewAndSupplierFailIndependentlyAndTogether()" classname="com.triprush.detail.ParallelDetailApiIntegrationTest" time="0.17"/>
-  <testcase name="missingStayStartsNoOptionalWork()" classname="com.triprush.detail.ParallelDetailApiIntegrationTest" time="0.033"/>
-  <testcase name="slowSupplierIsCutAtTheStageEndAndAllResourcesReturn()" classname="com.triprush.detail.ParallelDetailApiIntegrationTest" time="0.57"/>
-  <testcase name="normalDetailKeepsTheSequentialContract()" classname="com.triprush.detail.ParallelDetailApiIntegrationTest" time="0.015"/>
+  <testcase name="reviewAndSupplierFailIndependentlyAndTogether()" classname="com.triprush.detail.ParallelDetailApiIntegrationTest" time="0.169"/>
+  <testcase name="missingStayStartsNoOptionalWork()" classname="com.triprush.detail.ParallelDetailApiIntegrationTest" time="0.038"/>
+  <testcase name="slowSupplierIsCutAtTheStageEndAndAllResourcesReturn()" classname="com.triprush.detail.ParallelDetailApiIntegrationTest" time="0.569"/>
+  <testcase name="normalDetailKeepsTheSequentialContract()" classname="com.triprush.detail.ParallelDetailApiIntegrationTest" time="0.019"/>
   <system-out><![CDATA[
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -15,50 +15,50 @@
 
  :: Spring Boot ::                (v4.1.3)
 
-2026-12-19T15:57:15.145+09:00  INFO 43573 --- [triprush] [    Test worker] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
-2026-12-19T15:57:15.146+09:00  INFO 43573 --- [triprush] [    Test worker] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
-2026-12-19T15:57:15.148+09:00  INFO 43573 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
-2026-12-19T15:57:15.209+09:00  INFO 43573 --- [triprush] [    Test worker] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
-2026-12-19T15:57:15.298+09:00  INFO 43573 --- [triprush] [    Test worker] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
-2026-12-19T15:57:15.299+09:00  INFO 43573 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
-2026-12-19T15:57:15.308+09:00  INFO 43573 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : Connected to docker:
+2026-12-22T23:00:39.278+09:00  INFO 89758 --- [triprush] [    Test worker] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-22T23:00:39.279+09:00  INFO 89758 --- [triprush] [    Test worker] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-22T23:00:39.281+09:00  INFO 89758 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
+2026-12-22T23:00:39.343+09:00  INFO 89758 --- [triprush] [    Test worker] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-22T23:00:39.432+09:00  INFO 89758 --- [triprush] [    Test worker] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+2026-12-22T23:00:39.432+09:00  INFO 89758 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-22T23:00:39.444+09:00  INFO 89758 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : Connected to docker:
   Server Version: 29.5.2
   API Version: 1.54
   Operating System: Docker Desktop
   Total Memory: 7936 MB
   Labels:
     com.docker.desktop.address=unix://$HOME/Library/Containers/com.docker.docker/Data/docker-cli.sock
-2026-12-19T15:57:15.418+09:00  INFO 43573 --- [triprush] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
-2026-12-19T15:57:15.518+09:00  INFO 43573 --- [triprush] [    Test worker] o.t.utility.RegistryAuthLocator          : Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
-2026-12-19T15:57:15.563+09:00  INFO 43573 --- [triprush] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: 17a387b077d30e20a4866c3ea08d63b6efb93b5c9e015627d9836a45c94ef898
-2026-12-19T15:57:15.746+09:00  INFO 43573 --- [triprush] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.328042S
-2026-12-19T15:57:15.747+09:00  INFO 43573 --- [triprush] [    Test worker] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
-2026-12-19T15:57:15.747+09:00  INFO 43573 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : Checking the system...
-2026-12-19T15:57:15.747+09:00  INFO 43573 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
-2026-12-19T15:57:15.748+09:00  INFO 43573 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Creating container for image: mysql:8.4.13
-2026-12-19T15:57:15.770+09:00  INFO 43573 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Container mysql:8.4.13 is starting: f8b51bd1483e770192c94e829c8c131a45fe4453ae026f028c25214b7774e965
-2026-12-19T15:57:15.894+09:00  INFO 43573 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Waiting for database connection to become available at jdbc:mysql://localhost:51492/test using query 'SELECT 1'
-2026-12-19T15:57:20.427+09:00  INFO 43573 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Container mysql:8.4.13 started in PT4.679358S
-2026-12-19T15:57:20.427+09:00  INFO 43573 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Container is started (JDBC URL: jdbc:mysql://localhost:51492/test)
-2026-12-19T15:57:20.433+09:00  INFO 43573 --- [triprush] [    Test worker] c.t.d.ParallelDetailApiIntegrationTest   : Starting ParallelDetailApiIntegrationTest using Java 21.0.10 with PID 43573 (started by $USER in $WORK/triprush)
-2026-12-19T15:57:20.433+09:00  INFO 43573 --- [triprush] [    Test worker] c.t.d.ParallelDetailApiIntegrationTest   : No active profile set, falling back to 1 default profile: "default"
-2026-12-19T15:57:20.660+09:00  INFO 43573 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-19T15:57:20.681+09:00  INFO 43573 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 15 ms. Found 1 JPA repository interface.
-2026-12-19T15:57:20.840+09:00  INFO 43573 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-19T15:57:20.905+09:00  INFO 43573 --- [triprush] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@46ee9cfd
-2026-12-19T15:57:20.906+09:00  INFO 43573 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-12-19T15:57:20.914+09:00  INFO 43573 --- [triprush] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:51492/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
-2026-12-19T15:57:20.983+09:00  INFO 43573 --- [triprush] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `test`.`flyway_schema_history` does not exist yet
-2026-12-19T15:57:20.985+09:00  INFO 43573 --- [triprush] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.011s)
-2026-12-19T15:57:21.000+09:00  INFO 43573 --- [triprush] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `test`.`flyway_schema_history` ...
-2026-12-19T15:57:21.030+09:00  INFO 43573 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `test`: << Empty Schema >>
-2026-12-19T15:57:21.033+09:00  INFO 43573 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "1 - create catalog and review"
-2026-12-19T15:57:21.056+09:00  INFO 43573 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `test`, now at version v1 (execution time 00:00.012s)
-2026-12-19T15:57:21.091+09:00  INFO 43573 --- [triprush] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-19T15:57:21.106+09:00  INFO 43573 --- [triprush] [    Test worker] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
-2026-12-19T15:57:21.213+09:00  INFO 43573 --- [triprush] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-19T15:57:21.244+09:00  INFO 43573 --- [triprush] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
-	Database JDBC URL [jdbc:mysql://localhost:51492/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true]
+2026-12-22T23:00:39.557+09:00  INFO 89758 --- [triprush] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
+2026-12-22T23:00:39.663+09:00  INFO 89758 --- [triprush] [    Test worker] o.t.utility.RegistryAuthLocator          : Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+2026-12-22T23:00:39.711+09:00  INFO 89758 --- [triprush] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: a82ff0d5382e2bc788f48d4e97d23080074af767fc92e9cb10ca3bcb50fdac02
+2026-12-22T23:00:39.871+09:00  INFO 89758 --- [triprush] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.314386S
+2026-12-22T23:00:39.873+09:00  INFO 89758 --- [triprush] [    Test worker] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-22T23:00:39.873+09:00  INFO 89758 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-22T23:00:39.873+09:00  INFO 89758 --- [triprush] [    Test worker] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-22T23:00:39.873+09:00  INFO 89758 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Creating container for image: mysql:8.4.13
+2026-12-22T23:00:39.921+09:00  INFO 89758 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Container mysql:8.4.13 is starting: 0ce284c2a6c7ddc9f8774cff632741c3f23f037f84ff7571c6235526ea05b9a6
+2026-12-22T23:00:40.049+09:00  INFO 89758 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Waiting for database connection to become available at jdbc:mysql://localhost:59924/test using query 'SELECT 1'
+2026-12-22T23:00:44.592+09:00  INFO 89758 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Container mysql:8.4.13 started in PT4.718872S
+2026-12-22T23:00:44.593+09:00  INFO 89758 --- [triprush] [    Test worker] tc.mysql:8.4.13                          : Container is started (JDBC URL: jdbc:mysql://localhost:59924/test)
+2026-12-22T23:00:44.606+09:00  INFO 89758 --- [triprush] [    Test worker] c.t.d.ParallelDetailApiIntegrationTest   : Starting ParallelDetailApiIntegrationTest using Java 21.0.10 with PID 89758 (started by $USER in $WORK/triprush)
+2026-12-22T23:00:44.607+09:00  INFO 89758 --- [triprush] [    Test worker] c.t.d.ParallelDetailApiIntegrationTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-22T23:00:44.851+09:00  INFO 89758 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-22T23:00:44.868+09:00  INFO 89758 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 14 ms. Found 1 JPA repository interface.
+2026-12-22T23:00:45.044+09:00  INFO 89758 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-22T23:00:45.106+09:00  INFO 89758 --- [triprush] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6ad036d6
+2026-12-22T23:00:45.107+09:00  INFO 89758 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-22T23:00:45.114+09:00  INFO 89758 --- [triprush] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:59924/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-22T23:00:45.187+09:00  INFO 89758 --- [triprush] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `test`.`flyway_schema_history` does not exist yet
+2026-12-22T23:00:45.189+09:00  INFO 89758 --- [triprush] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.011s)
+2026-12-22T23:00:45.204+09:00  INFO 89758 --- [triprush] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `test`.`flyway_schema_history` ...
+2026-12-22T23:00:45.240+09:00  INFO 89758 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `test`: << Empty Schema >>
+2026-12-22T23:00:45.244+09:00  INFO 89758 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "1 - create catalog and review"
+2026-12-22T23:00:45.267+09:00  INFO 89758 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `test`, now at version v1 (execution time 00:00.013s)
+2026-12-22T23:00:45.298+09:00  INFO 89758 --- [triprush] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-22T23:00:45.312+09:00  INFO 89758 --- [triprush] [    Test worker] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-22T23:00:45.444+09:00  INFO 89758 --- [triprush] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-22T23:00:45.487+09:00  INFO 89758 --- [triprush] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:59924/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true]
 	Database driver: MySQL Connector/J
 	Database dialect: MySQLDialect
 	Database version: 8.4.13
@@ -69,14 +69,14 @@
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-12-19T15:57:21.487+09:00  INFO 43573 --- [triprush] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-19T15:57:21.499+09:00  INFO 43573 --- [triprush] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-19T15:57:21.525+09:00  INFO 43573 --- [triprush] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-12-19T15:57:22.427+09:00  INFO 43573 --- [triprush] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-19T15:57:22.427+09:00  INFO 43573 --- [triprush] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-19T15:57:22.429+09:00  INFO 43573 --- [triprush] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
-2026-12-19T15:57:22.434+09:00  INFO 43573 --- [triprush] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 7 ms
-2026-12-19T15:57:22.456+09:00  INFO 43573 --- [triprush] [    Test worker] c.t.d.ParallelDetailApiIntegrationTest   : Started ParallelDetailApiIntegrationTest in 7.393 seconds (process running for 8.032)
+2026-12-22T23:00:45.742+09:00  INFO 89758 --- [triprush] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-22T23:00:45.763+09:00  INFO 89758 --- [triprush] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T23:00:45.803+09:00  INFO 89758 --- [triprush] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-22T23:00:46.720+09:00  INFO 89758 --- [triprush] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-22T23:00:46.721+09:00  INFO 89758 --- [triprush] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-22T23:00:46.723+09:00  INFO 89758 --- [triprush] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-22T23:00:46.728+09:00  INFO 89758 --- [triprush] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 7 ms
+2026-12-22T23:00:46.748+09:00  INFO 89758 --- [triprush] [    Test worker] c.t.d.ParallelDetailApiIntegrationTest   : Started ParallelDetailApiIntegrationTest in 7.552 seconds (process running for 8.186)
 ]]></system-out>
   <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
 WARNING: A Java agent has been loaded dynamically ($WORK/gradle-home/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.18.17/16c2b8827ef3d3bd0009885203ab81498b04b0a8/byte-buddy-agent-1.18.17.jar)

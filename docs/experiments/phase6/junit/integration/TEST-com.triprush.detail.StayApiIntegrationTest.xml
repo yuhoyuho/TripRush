@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.detail.StayApiIntegrationTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:55:35.500Z" hostname="iyuhoui-MacBookAir.local" time="0.33">
+<testsuite name="com.triprush.detail.StayApiIntegrationTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:58:54.359Z" hostname="iyuhoui-MacBookAir.local" time="0.338">
   <properties/>
-  <testcase name="sameAmountWithDifferentScaleIsConfirmed()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.025"/>
-  <testcase name="invalidPriceCheckRequests()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.015"/>
-  <testcase name="priceChanged()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.014"/>
-  <testcase name="localFailuresMakeNoSupplierCall()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.023"/>
-  <testcase name="confirmed()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.014"/>
-  <testcase name="contractViolationIsUnknown()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.018"/>
-  <testcase name="supplierFailureAndCurrencyMismatchAreUnavailable()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.018"/>
-  <testcase name="missingMappingIsUnknownWithoutSupplierCall()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.013"/>
+  <testcase name="sameAmountWithDifferentScaleIsConfirmed()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.032"/>
+  <testcase name="invalidPriceCheckRequests()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.021"/>
+  <testcase name="priceChanged()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.016"/>
+  <testcase name="localFailuresMakeNoSupplierCall()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.019"/>
+  <testcase name="confirmed()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.015"/>
+  <testcase name="contractViolationIsUnknown()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.017"/>
+  <testcase name="supplierFailureAndCurrencyMismatchAreUnavailable()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.017"/>
+  <testcase name="missingMappingIsUnknownWithoutSupplierCall()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.022"/>
   <testcase name="normalDetail()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.021"/>
-  <testcase name="stayLookupFailureIsUnavailableWithoutSupplierCallOrInternals()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.028"/>
-  <testcase name="invalidDetailRequests()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.024"/>
+  <testcase name="stayLookupFailureIsUnavailableWithoutSupplierCallOrInternals()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.012"/>
+  <testcase name="invalidDetailRequests()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.019"/>
   <testcase name="soldOutWithoutReviews()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.013"/>
-  <testcase name="explicitInvalidSelection()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.01"/>
-  <testcase name="recheckBypassesTheDetailCacheAndSkipsTheSupplierForAnInactiveStay()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.018"/>
-  <testcase name="rateRemovedIsSoldOutWithoutPrice()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.01"/>
+  <testcase name="explicitInvalidSelection()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.013"/>
+  <testcase name="recheckBypassesTheDetailCacheAndSkipsTheSupplierForAnInactiveStay()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.022"/>
+  <testcase name="rateRemovedIsSoldOutWithoutPrice()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.015"/>
   <testcase name="inactiveOrMissingStayIsNotFoundWithoutSupplierCall()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.013"/>
-  <testcase name="reviewFailureIsPartial()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.015"/>
-  <testcase name="supplierFailureIsPartialWithoutPrices()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.013"/>
-  <testcase name="supplierAndReviewFailTogether()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.013"/>
+  <testcase name="reviewFailureIsPartial()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.014"/>
+  <testcase name="supplierFailureIsPartialWithoutPrices()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.014"/>
+  <testcase name="supplierAndReviewFailTogether()" classname="com.triprush.detail.StayApiIntegrationTest" time="0.014"/>
   <system-out><![CDATA[
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -30,21 +30,21 @@
 
  :: Spring Boot ::                (v4.1.3)
 
-2026-12-19T15:55:35.226+09:00  INFO 39534 --- [triprush] [    Test worker] c.t.detail.StayApiIntegrationTest        : Starting StayApiIntegrationTest using Java 21.0.10 with PID 39534 (started by $USER in $WORK/triprush)
-2026-12-19T15:55:35.226+09:00  INFO 39534 --- [triprush] [    Test worker] c.t.detail.StayApiIntegrationTest        : No active profile set, falling back to 1 default profile: "default"
-2026-12-19T15:55:35.301+09:00  INFO 39534 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-19T15:55:35.308+09:00  INFO 39534 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 1 JPA repository interface.
-2026-12-19T15:55:35.342+09:00  INFO 39534 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
-2026-12-19T15:55:35.355+09:00  INFO 39534 --- [triprush] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-6 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6c2ede04
-2026-12-19T15:55:35.355+09:00  INFO 39534 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Start completed.
-2026-12-19T15:55:35.355+09:00  INFO 39534 --- [triprush] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:50701/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
-2026-12-19T15:55:35.370+09:00  INFO 39534 --- [triprush] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.003s)
-2026-12-19T15:55:35.375+09:00  INFO 39534 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `test`: 1
-2026-12-19T15:55:35.378+09:00  INFO 39534 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Schema `test` is up to date. No migration necessary.
-2026-12-19T15:55:35.386+09:00  INFO 39534 --- [triprush] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-19T15:55:35.395+09:00  INFO 39534 --- [triprush] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-19T15:55:35.397+09:00  INFO 39534 --- [triprush] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
-	Database JDBC URL [jdbc:mysql://localhost:50701/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true]
+2026-12-22T22:58:53.972+09:00  INFO 88954 --- [triprush] [    Test worker] c.t.detail.StayApiIntegrationTest        : Starting StayApiIntegrationTest using Java 21.0.10 with PID 88954 (started by $USER in $WORK/triprush)
+2026-12-22T22:58:53.972+09:00  INFO 88954 --- [triprush] [    Test worker] c.t.detail.StayApiIntegrationTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-22T22:58:54.068+09:00  INFO 88954 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-22T22:58:54.074+09:00  INFO 88954 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 1 JPA repository interface.
+2026-12-22T22:58:54.110+09:00  INFO 88954 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
+2026-12-22T22:58:54.123+09:00  INFO 88954 --- [triprush] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-6 - Added connection com.mysql.cj.jdbc.ConnectionImpl@cb91c97
+2026-12-22T22:58:54.123+09:00  INFO 88954 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Start completed.
+2026-12-22T22:58:54.124+09:00  INFO 88954 --- [triprush] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:59301/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-22T22:58:54.136+09:00  INFO 88954 --- [triprush] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.003s)
+2026-12-22T22:58:54.140+09:00  INFO 88954 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `test`: 1
+2026-12-22T22:58:54.141+09:00  INFO 88954 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Schema `test` is up to date. No migration necessary.
+2026-12-22T22:58:54.148+09:00  INFO 88954 --- [triprush] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-22T22:58:54.157+09:00  INFO 88954 --- [triprush] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-22T22:58:54.158+09:00  INFO 88954 --- [triprush] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:59301/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true]
 	Database driver: MySQL Connector/J
 	Database dialect: MySQLDialect
 	Database version: 8.4.13
@@ -55,13 +55,13 @@
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-12-19T15:55:35.407+09:00  INFO 39534 --- [triprush] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-19T15:55:35.412+09:00  INFO 39534 --- [triprush] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-19T15:55:35.493+09:00  INFO 39534 --- [triprush] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-19T15:55:35.493+09:00  INFO 39534 --- [triprush] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-19T15:55:35.494+09:00  INFO 39534 --- [triprush] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
-2026-12-19T15:55:35.495+09:00  INFO 39534 --- [triprush] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
-2026-12-19T15:55:35.499+09:00  INFO 39534 --- [triprush] [    Test worker] c.t.detail.StayApiIntegrationTest        : Started StayApiIntegrationTest in 0.281 seconds (process running for 37.949)
+2026-12-22T22:58:54.168+09:00  INFO 88954 --- [triprush] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-22T22:58:54.172+09:00  INFO 88954 --- [triprush] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T22:58:54.352+09:00  INFO 88954 --- [triprush] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-22T22:58:54.352+09:00  INFO 88954 --- [triprush] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-22T22:58:54.353+09:00  INFO 88954 --- [triprush] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-22T22:58:54.354+09:00  INFO 88954 --- [triprush] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-22T22:58:54.359+09:00  INFO 88954 --- [triprush] [    Test worker] c.t.detail.StayApiIntegrationTest        : Started StayApiIntegrationTest in 0.396 seconds (process running for 39.555)
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

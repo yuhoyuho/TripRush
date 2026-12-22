@@ -1,9 +1,9 @@
 {
-  "recorded_at": "2026-12-19T06:57:43+00:00",
-  "git_head": "75b76ac2773670a87561c62cd2bca6430059a910",
+  "recorded_at": "2026-12-22T14:01:08+00:00",
+  "git_head": "ec61ff281b057a95d899f9b330e4203450307be6",
   "worktree_dirty": true,
-  "source_sha256": "9258aff36c1be70b6329a12bf83c99af3785c08baafc495d31292315c23c3e25",
-  "app_jar_sha256": "32295836615ba245d87b43a0fbb8dc74ff5c95fc7c7507cebc9a4d7f1cf00e53",
+  "source_sha256": "5aab6cc914aae6e572186c8181a33c13c22b2c6f70496c369c220c977bd6d99b",
+  "app_jar_sha256": "b44e8d802d5007021a562f0658f1e3ec667ce403cf465917a9108aad0fb77563",
   "host": {
     "os": "Darwin 25.6.0",
     "machine": "arm64",
