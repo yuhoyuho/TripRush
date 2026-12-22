@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.detail.internal.RequestDeadlineTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:59:18.534Z" hostname="iyuhoui-MacBookAir.local" time="0.001">
+<testsuite name="com.triprush.detail.internal.RequestDeadlineTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:27:43.068Z" hostname="iyuhoui-MacBookAir.local" time="0.001">
   <properties/>
   <testcase name="stageEndsAtTheEarlierOfStageBudgetAndOverallMinusReserve()" classname="com.triprush.detail.internal.RequestDeadlineTest" time="0.0"/>
   <testcase name="entryTimeBeforeConstructionCounts()" classname="com.triprush.detail.internal.RequestDeadlineTest" time="0.0"/>
   <testcase name="remainingNeverGoesNegative()" classname="com.triprush.detail.internal.RequestDeadlineTest" time="0.0"/>
-  <testcase name="rejectsInvalidBudgets()" classname="com.triprush.detail.internal.RequestDeadlineTest" time="0.001"/>
+  <testcase name="rejectsInvalidBudgets()" classname="com.triprush.detail.internal.RequestDeadlineTest" time="0.0"/>
   <testcase name="sequentialStagesShareTheOverallDeadline()" classname="com.triprush.detail.internal.RequestDeadlineTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.ModularityTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:58:10.155Z" hostname="iyuhoui-MacBookAir.local" time="0.049">
+<testsuite name="com.triprush.ModularityTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:26:39.568Z" hostname="iyuhoui-MacBookAir.local" time="0.038">
   <properties/>
-  <testcase name="declaresExactlyTheFourModules()" classname="com.triprush.ModularityTest" time="0.019"/>
-  <testcase name="verifiesModuleBoundaries()" classname="com.triprush.ModularityTest" time="0.03"/>
+  <testcase name="declaresExactlyTheFourModules()" classname="com.triprush.ModularityTest" time="0.014"/>
+  <testcase name="verifiesModuleBoundaries()" classname="com.triprush.ModularityTest" time="0.024"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -1,8 +1,8 @@
 {
   "experiment": "phase6-reproduction",
-  "commit": "ec61ff281b057a95d899f9b330e4203450307be6",
-  "commit_subject": "Phase 6 follow-up: re-reproducible evidence (Codex review)",
-  "started_at": "2026-12-22T13:57:16+00:00",
+  "commit": "3a097fc3bfa6c00d88d7b3902ebd75df672f4d56",
+  "commit_subject": "Fix the four open review findings in the measurement tools",
+  "started_at": "2026-12-22T14:25:44+00:00",
   "runner": {
     "file": "perf/reproduction.py",
     "sha256": "906ef5e2ac4fca8b5d1091141020b28f9831a53c66b9b1a6075503f4efb81c3a"
@@ -14,24 +14,25 @@
         "scripts/verification/unit"
       ],
       "exit": 0,
-      "seconds": 55.1,
-      "tests": 94,
+      "seconds": 56.3,
+      "tests": 95,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "junit_dir": "junit/unit",
       "junit_files": {
-        "TEST-com.triprush.ArchitectureRulesTest.xml": "643ef3c13f64d8f3ab20021329d07e82e620ce8893ab28601ac6beac6fb974fc",
-        "TEST-com.triprush.ModularityTest.xml": "a1fee685dd5252d001885c5866bb2210ecf1fe0e101df30b2cac11fbed225a6d",
-        "TEST-com.triprush.detail.internal.ApiOutcomeMetricsTest.xml": "5c9a64230b3ea2790a4db6cd0405fa5f5a62cff61d0cd2c0f467a628bf283d63",
-        "TEST-com.triprush.detail.internal.ParallelDetailServiceTest.xml": "ed1d5acbdf2eeafd26030968f63f04604f89c6e0354d244c2c5c1449cb5fc369",
-        "TEST-com.triprush.detail.internal.RequestDeadlineTest.xml": "02756760ee62d04571e89713fd74bb664998490479f006229ba4190a70565226",
-        "TEST-com.triprush.detail.internal.StayDetailServiceTest.xml": "2bc5d8d3a7b61ac93dd9741f09e18bff846c4ad69e07313b994c90d473e403f9",
-        "TEST-com.triprush.evidence.Phase5PerformanceEvidenceTest.xml": "9ae440fd8cac234fd4929370af93931921a254fa01875547e9052ba33148ced1",
-        "TEST-com.triprush.offer.MoneyTest.xml": "3966d59f965871cd9b75ad89d4b17e313f47315dbb5f1bf11119b67c0958a645",
-        "TEST-com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest.xml": "8e045779f70e75252cc20f39945d21eac50553988026a6b303fe9ba2bf364bb4",
-        "TEST-com.triprush.offer.internal.application.OfferServiceTest.xml": "84d9594c5d2f8358830871dab1061c1ea2abc6ad3282b946c969550d2fd7cb2f",
-        "TEST-com.triprush.offer.internal.domain.PriceComparisonTest.xml": "9edd77a9e80504ecdb84cac46ca11b4577c4533e967a158a0946299d0d41e351"
+        "TEST-com.triprush.ArchitectureRulesTest.xml": "f4f59d7fafe1c76a7ce5e3e99ab41b41fde869d785a6ed08f38de4c8add1bc81",
+        "TEST-com.triprush.ModularityTest.xml": "2ff79e6dcacc4e37b089877ad0224137f0342c90b5c43834801bc61392d5ec72",
+        "TEST-com.triprush.catalog.internal.ConcurrentCallsTest.xml": "5d9c7157f67a8a033aaaf566a9d36e3a11de3f6c1a1943ffe12d371f1032f50d",
+        "TEST-com.triprush.detail.internal.ApiOutcomeMetricsTest.xml": "61393b4a08162e32e9ca35e500f54d44ab65b7635a6a95b583df8e3226f094d7",
+        "TEST-com.triprush.detail.internal.ParallelDetailServiceTest.xml": "4522c1b3434bd785ff2f551ae4cb4186f2ab207300150293b694046cc431cb0a",
+        "TEST-com.triprush.detail.internal.RequestDeadlineTest.xml": "225d302c72cb9abaa3968626846c5ec324f3ccd29fc6fee9054d34def25aa50d",
+        "TEST-com.triprush.detail.internal.StayDetailServiceTest.xml": "8da5e2ad656e628ea7fb577355df119aa0775719a0cecc582658de6b04a97d5f",
+        "TEST-com.triprush.evidence.Phase5PerformanceEvidenceTest.xml": "5ea9d148d6e44e120b02eabb641fc06d16e3f98a92d807ddf99c74baaa4bb050",
+        "TEST-com.triprush.offer.MoneyTest.xml": "4e529f8189d4c68a5e7004819873c602dcd88fc6928ac9df1a84cb0d59ef2423",
+        "TEST-com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest.xml": "cf17d8d75ff950d011b5f0d9f9f7a42fcfb1bcf24ca08d0f7aac18090f53a7bd",
+        "TEST-com.triprush.offer.internal.application.OfferServiceTest.xml": "62cf4ba5d7833176d7c39521507a0d77b3bee8c0c3c7bbe4c875be5425657ff0",
+        "TEST-com.triprush.offer.internal.domain.PriceComparisonTest.xml": "2f9c6ce6b960d98a8f193e6f132eed10a2a6bc38892cb019cf9a2fc70c4dd5c9"
       },
       "log": "logs/unit.log",
       "pass": true
@@ -41,22 +42,22 @@
         "scripts/verification/integration"
       ],
       "exit": 0,
-      "seconds": 49.7,
+      "seconds": 46.3,
       "tests": 89,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "junit_dir": "junit/integration",
       "junit_files": {
-        "TEST-com.triprush.catalog.internal.CacheExpirationExperimentTest.xml": "441f4700688a985b224873a6247ec9de8fe059fff63257c8852e260aefcfd20b",
-        "TEST-com.triprush.catalog.internal.StayCacheLoadingIntegrationTest.xml": "8b8660b4856f601cd1ce7d04b2e7158a0f0836e586afcf206827d00272299425",
-        "TEST-com.triprush.catalog.internal.StayCatalogIntegrationTest.xml": "c5976ab3d4e6dc2b4a2e1a0236acae1f0e75c25c14f9bf051cb692d8c4f0a955",
-        "TEST-com.triprush.catalog.internal.StaySchemaContractTest.xml": "b78d37bcfe1766a5227c2d1ee35567012408641061921d035618e8f4e0ba917c",
-        "TEST-com.triprush.detail.ParallelDetailApiIntegrationTest.xml": "8728252f8e380ae61f34271d78655863b46d25326fb5029e38a226b78d61f7c0",
-        "TEST-com.triprush.detail.StayApiIntegrationTest.xml": "709e6e37a0ce04121ea76bd166c89692ec27387d48a1117a1037a84d8751ec3e",
-        "TEST-com.triprush.offer.internal.adapter.out.http.HttpSupplierOfferAdapterTest.xml": "60b9070c69ab38287963903ddabfb4ba86778110c58d4e749efcb990be662181",
-        "TEST-com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest.xml": "0d8b0d4ef3ce946ecaad35aafad35b4a64d22ff5df41943f136ced3251c1278c",
-        "TEST-com.triprush.review.internal.ReviewSummaryIntegrationTest.xml": "18531179bd149929f91fe27dfa1617d0ae17dee69f7bab5657465970243fddcf"
+        "TEST-com.triprush.catalog.internal.CacheExpirationExperimentTest.xml": "f4be579e447f628af4d77eb5e4e323550f443cdf96f5358e96bc6140613f4cac",
+        "TEST-com.triprush.catalog.internal.StayCacheLoadingIntegrationTest.xml": "3d3f53a7f699f9d75830c4620d2ec4600cb3d34152ac40e6d8bc9f2eed8e241e",
+        "TEST-com.triprush.catalog.internal.StayCatalogIntegrationTest.xml": "a6d1a949954ba2f001b9a0225f8782a4dc1172161a26131cdcd4e16ffe093328",
+        "TEST-com.triprush.catalog.internal.StaySchemaContractTest.xml": "bafba3661f2106814715037da98172ef905a29daf2fa5346e6f541490214e017",
+        "TEST-com.triprush.detail.ParallelDetailApiIntegrationTest.xml": "afd271d2acf16424732abec940ed5bec46a49a3961c0539e8b281b3b801a835a",
+        "TEST-com.triprush.detail.StayApiIntegrationTest.xml": "e6d2699dca45bb0f097b2c3def73581d83107e82667e452bae169214aa4ea972",
+        "TEST-com.triprush.offer.internal.adapter.out.http.HttpSupplierOfferAdapterTest.xml": "bdce4c65e7337ff3e9a0f4b501462b77b0c9255302f21d0c0f778837613bdda8",
+        "TEST-com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierHttpTest.xml": "08b8d995d8cb812d7bcff8b6f7eec5741098bf11bb6eeb9948d0086009f1aa12",
+        "TEST-com.triprush.review.internal.ReviewSummaryIntegrationTest.xml": "54e03a99db96da0b56e6fe19a11b42c28ed72eac44885339f724ccc4f831eead"
       },
       "log": "logs/integration.log",
       "pass": true
@@ -66,25 +67,25 @@
         "scripts/verification/critical"
       ],
       "exit": 0,
-      "seconds": 17.5,
+      "seconds": 16.0,
       "tests": 98,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "junit_dir": "junit/critical",
       "junit_files": {
-        "TEST-com.triprush.ArchitectureRulesTest.xml": "f575d3859ac49fe4d4a5cb47bdd029c5e30a6dcdbab2a668d4067e3b37d66560",
-        "TEST-com.triprush.ModularityTest.xml": "62858abc1406ad2a2cb4f03dc955b49872507a77be0762d7205d7e4c83988253",
-        "TEST-com.triprush.catalog.internal.StayCatalogIntegrationTest.xml": "4a3ed96aa8314dcb65fdf2b73296527735cd501965bd9e6f87beb714f6da461f",
-        "TEST-com.triprush.catalog.internal.StaySchemaContractTest.xml": "f1547244e6aad64471e3e359290b474edaa47113a47b8303c1c31b6c703504cf",
-        "TEST-com.triprush.detail.ParallelDetailApiIntegrationTest.xml": "3a75e631f521d59f8f079a1219ea6c2947d6889d00d6717e90bc6157dde055c4",
-        "TEST-com.triprush.detail.StayApiIntegrationTest.xml": "7b6839e3f8a7f87f46ffaca9b583e8ef71362557bdb2afe6e9cefe0a0ac6406a",
-        "TEST-com.triprush.detail.internal.ParallelDetailServiceTest.xml": "fc32c5034837968dcafca887fb8b0d911f8a2bdb9b66c78a3d87db684b7cd5fb",
-        "TEST-com.triprush.detail.internal.RequestDeadlineTest.xml": "7b0f9b1dc056ef6b32ed8eb89dab27fe10e41b9117737d236c37482648f486a1",
-        "TEST-com.triprush.detail.internal.StayDetailServiceTest.xml": "1a1f4748b609161ed2461ea218b226d623d4b3d607087280b27f9fab68189b10",
-        "TEST-com.triprush.offer.MoneyTest.xml": "d8f9fd5dcd590666dcb11699648562b7c0651e2e4750dac6aa43b3508faf59dc",
-        "TEST-com.triprush.offer.internal.application.OfferServiceTest.xml": "1f0a270652df154ddf0084ca0917ab5017e3de736f328b18ee940d3f9070564b",
-        "TEST-com.triprush.offer.internal.domain.PriceComparisonTest.xml": "94a0c5f547d00a34d798dab08f33ce92b7fc57e955900746f302693246587e38"
+        "TEST-com.triprush.ArchitectureRulesTest.xml": "0a84e5c55f972ad44cc77bc1d7ba2d81f9f0965df658f3aa40e17abd1b44b68b",
+        "TEST-com.triprush.ModularityTest.xml": "62c031ed0160473cbd39d66b72c641b4fca4b0bf3e649756cd17a549af9ed81b",
+        "TEST-com.triprush.catalog.internal.StayCatalogIntegrationTest.xml": "9146805aaa562d54f4f9cb6635b290ca064a3cf40227c90088d602cf4c3b7d0c",
+        "TEST-com.triprush.catalog.internal.StaySchemaContractTest.xml": "9f0678c8b7dd20e504dff1c6ae1e0e7644a67356939c15066b4f922d045b151e",
+        "TEST-com.triprush.detail.ParallelDetailApiIntegrationTest.xml": "c2b04e97233a4221110443415a3cbda8c15077c69adb000ae35bbfea486a476e",
+        "TEST-com.triprush.detail.StayApiIntegrationTest.xml": "faff89deb456767046cf14554cf0beda45ac9af01f088dac31e0f068ff089b2e",
+        "TEST-com.triprush.detail.internal.ParallelDetailServiceTest.xml": "51193df2c9b20ab7e097857cdb5cac3cb967f07d4ecba3b949f9726cbb92954e",
+        "TEST-com.triprush.detail.internal.RequestDeadlineTest.xml": "f0a01600ea898ef8dfa1bea7b09a88d4bccc4531114f0665529b04be36b039f9",
+        "TEST-com.triprush.detail.internal.StayDetailServiceTest.xml": "e92b9fc4f4665c750b882805422cd714ca7bc520b60f045a22d21dd9fb4e99d8",
+        "TEST-com.triprush.offer.MoneyTest.xml": "e4beff0cf3c3f2be2de348f472934b7adc55e8ca5682061fa135268bd64e4ec9",
+        "TEST-com.triprush.offer.internal.application.OfferServiceTest.xml": "8ef4bd3e7c80fc76be2b73b57552d927d9509123369d3508528b420491c8ac6b",
+        "TEST-com.triprush.offer.internal.domain.PriceComparisonTest.xml": "fef8a847481d02cec4c7f5b6994b4e642dca84bc389aecc1d1fb5e4694302dba"
       },
       "log": "logs/critical.log",
       "pass": true
@@ -94,22 +95,22 @@
         "scripts/verification/phase0-fixtures"
       ],
       "exit": 0,
-      "seconds": 31.8,
+      "seconds": 28.9,
       "tests": 84,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "junit_dir": "junit/phase0-fixtures",
       "junit_files": {
-        "TEST-com.triprush.spike.catalog.internal.CaffeineLoadingTest.xml": "19f7ec8bfbbe9e2814ceb92deccfaeb93a8ffb1f590a5bdbfba30e29fd42d2e5",
-        "TEST-com.triprush.spike.catalog.internal.MysqlJpaFlywayTest.xml": "13a40430a7a465c7d2f5c150a8ae97befb4d43f11ae4e894eadf6db4bd72e852",
-        "TEST-com.triprush.spike.detail.internal.RequestDeadlineTest.xml": "f5df6347e5b3d60aaf17f030de093ff2da4569f320d1acbb5402ff29988b2046",
-        "TEST-com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest.xml": "cc71f3aaa4b0c6a667684ab18cf926c38b86e93aaa0a22f8537c718c32c5c190",
-        "TEST-com.triprush.spike.phase0.DependenciesContextTest.xml": "3a62b55bf018d2dda8c3edb53fb0ac4079d5c05cb9b316fa9814120b5e673a23",
-        "TEST-com.triprush.spike.phase0.HttpClientLimitsTest.xml": "9a4a623ff2e4a241d1ba8f6e4be4ac506a36d4304adfb32befe19b6a62e55635",
-        "TEST-com.triprush.spike.phase0.InstrumentationTest.xml": "1f649d32097c82342e9db1c81271b1ef2698718e85ba4b6c7593b1ad2d6c513c",
-        "TEST-com.triprush.spike.phase0.ModuleBoundaryTest.xml": "10c17d449afadf4b6eb3375c800cb4aa60c589d75c8acd6ed46eb9eea8d59ee4",
-        "TEST-com.triprush.spike.phase0.ResilienceCombinationTest.xml": "7e8c904535adc4ed40b023485a9d83376cab573e2da3e28b7ce2b19fbc0745f2"
+        "TEST-com.triprush.spike.catalog.internal.CaffeineLoadingTest.xml": "fe600aca8e41607198b52cd1e0bc2f1fe50f32dbd054f8e6ed69a6fc03fb80c2",
+        "TEST-com.triprush.spike.catalog.internal.MysqlJpaFlywayTest.xml": "6cc9c1c6b4c43bb6a73f357f7c6d0b3c057238fd24b94fcbeeeea1fd7b0fcd1d",
+        "TEST-com.triprush.spike.detail.internal.RequestDeadlineTest.xml": "02d39088e4a53b216c8647ba9b04d69c7a080caa2333f8043ea957a290220c2a",
+        "TEST-com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest.xml": "1c184c3e42d0852037874b0719e9e9d1ef15cf1a63271e1fb55a23ce373df4d9",
+        "TEST-com.triprush.spike.phase0.DependenciesContextTest.xml": "4b0d8c7c6f4dee2290217db0af09b04bc239512017cc408608049ca8045bd147",
+        "TEST-com.triprush.spike.phase0.HttpClientLimitsTest.xml": "3bf7884a4dc4728a9f586928559d80c33a6f2bd8cb161608f7ffec4e4391e4b7",
+        "TEST-com.triprush.spike.phase0.InstrumentationTest.xml": "55fff51599f4aae5c9f32e97fe06c1315066ab3305f0adbb8ea420edc5c47961",
+        "TEST-com.triprush.spike.phase0.ModuleBoundaryTest.xml": "cbbebdf72cf67329a929f28c70e080f09719dc01229acc6c44e582b0d8434483",
+        "TEST-com.triprush.spike.phase0.ResilienceCombinationTest.xml": "2087f0f37fd1dcc06dfacce6e3ce7246e1b96b1ba91d3009daa1a8547c1c17fd"
       },
       "log": "logs/phase0-fixtures.log",
       "pass": true
@@ -119,14 +120,14 @@
         "scripts/verification/phase1-baseline"
       ],
       "exit": 0,
-      "seconds": 3.6,
+      "seconds": 3.2,
       "tests": 3,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "junit_dir": "junit/phase1-baseline",
       "junit_files": {
-        "TEST-com.triprush.evidence.Phase1BaselineEvidenceTest.xml": "2bf759e3740a6ca57e49c64deb4c19e92a0d52a52187898a3a7247eba89deabe"
+        "TEST-com.triprush.evidence.Phase1BaselineEvidenceTest.xml": "34c913a88d00f81f52f23b6b56607ee8e67782139ddd3ed369904d89aa8e6f81"
       },
       "log": "logs/phase1-baseline.log",
       "pass": true
@@ -136,14 +137,14 @@
         "scripts/verification/phase2-resilience"
       ],
       "exit": 0,
-      "seconds": 3.8,
+      "seconds": 3.5,
       "tests": 8,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "junit_dir": "junit/phase2-resilience",
       "junit_files": {
-        "TEST-com.triprush.evidence.Phase2ResilienceEvidenceTest.xml": "231708d3a6dca8a71efabfb2c4bbdc645d4faa2018943e64fdd7d7366b8dcccb"
+        "TEST-com.triprush.evidence.Phase2ResilienceEvidenceTest.xml": "fd7a5e176abc8efa631529b36bc175a06763f698c45cbde6a5ae896a5cd8212b"
       },
       "log": "logs/phase2-resilience.log",
       "pass": true
@@ -153,16 +154,16 @@
         "scripts/verification/phase3-cache"
       ],
       "exit": 0,
-      "seconds": 37.6,
+      "seconds": 39.0,
       "tests": 12,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "junit_dir": "junit/phase3-cache",
       "junit_files": {
-        "TEST-com.triprush.catalog.internal.CacheExpirationExperimentTest.xml": "5c9b60fabebbdccc8c1f7078f3b469546b5144af608bb94520ae5c17b9c49ca4",
-        "TEST-com.triprush.catalog.internal.StayCacheLoadingIntegrationTest.xml": "e7de89aa48162e4b38e54d7fe51d8484948999390db1863dfd4371f950f4f9c4",
-        "TEST-com.triprush.evidence.Phase3CacheEvidenceTest.xml": "8119eb6a56a1290929de2ead382e088d40a450ef28589097c6a326d0d742adf6"
+        "TEST-com.triprush.catalog.internal.CacheExpirationExperimentTest.xml": "87ef1251f29ffd0443bb5b296b804f8ab2f5640fe465bb73d387e4765d5fc0d0",
+        "TEST-com.triprush.catalog.internal.StayCacheLoadingIntegrationTest.xml": "069473ca566ee2efa6557afaa6dbf5beb3e0e706875c4aaa5cbe0c886a490e50",
+        "TEST-com.triprush.evidence.Phase3CacheEvidenceTest.xml": "0d69539c550483b0e1c37d8af1757dc6ec927e51e6e8a76a8d8a63d97f999f8b"
       },
       "log": "logs/phase3-cache.log",
       "pass": true
@@ -172,16 +173,16 @@
         "scripts/verification/phase4-concurrency"
       ],
       "exit": 0,
-      "seconds": 13.8,
+      "seconds": 14.9,
       "tests": 20,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "junit_dir": "junit/phase4-concurrency",
       "junit_files": {
-        "TEST-com.triprush.detail.ParallelDetailApiIntegrationTest.xml": "ed02cfd31f316f4e831262fc497dacb34826f5d1783c09aa87f4a37174653dc6",
-        "TEST-com.triprush.detail.internal.ParallelDetailServiceTest.xml": "f1949e4f3f94bf2377e5d65e6258ff225179a3122a8795107d327772f14f8a82",
-        "TEST-com.triprush.evidence.Phase4ConcurrencyEvidenceTest.xml": "dd248eb6af03ac220e44d98726aa138f5a9927480503716964c008ca775f86dc"
+        "TEST-com.triprush.detail.ParallelDetailApiIntegrationTest.xml": "21d6395a4552d34cf6dd8b1ecc4f79af53097074cd339ff9ff796e9a45a7a3aa",
+        "TEST-com.triprush.detail.internal.ParallelDetailServiceTest.xml": "30e8989d7db090cadb38b62efa060152d54b3170c50e55bf74531c6565b49bce",
+        "TEST-com.triprush.evidence.Phase4ConcurrencyEvidenceTest.xml": "678a142cdb493a72c5684d40a7e6de4fcc6c97dea949ba1e67adc7c6978580ae"
       },
       "log": "logs/phase4-concurrency.log",
       "pass": true
@@ -191,15 +192,15 @@
         "scripts/verification/phase5-performance"
       ],
       "exit": 0,
-      "seconds": 3.4,
+      "seconds": 3.8,
       "tests": 12,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "junit_dir": "junit/phase5-performance",
       "junit_files": {
-        "TEST-com.triprush.detail.internal.ApiOutcomeMetricsTest.xml": "a3e48b98713790561dc3a835f7e41b4602439efe5fc289bcecd6ef1535b41ccc",
-        "TEST-com.triprush.evidence.Phase5PerformanceEvidenceTest.xml": "8b24171994e11044c2a865ee9938c66de5fb7a6f64480f58a21749d0fee90709"
+        "TEST-com.triprush.detail.internal.ApiOutcomeMetricsTest.xml": "0360aac89a394bc568b75bbd678b785005a0cf8f37509579d6c473b0bd6124ea",
+        "TEST-com.triprush.evidence.Phase5PerformanceEvidenceTest.xml": "0089b4833575bbc4737f2f0f02c491402ee15e49d754b2fd34eb84f393c75157"
       },
       "log": "logs/phase5-performance.log",
       "pass": true
@@ -215,20 +216,20 @@
       "1",
       "--keep-stack"
     ],
-    "seconds": 521.0,
+    "seconds": 507.0,
     "dir": "performance",
     "files": {
-      "dashboard-check.json": "fa876f75d9d2a0b554c331b6c0706e24249402ff7543e4fe47c7df6d4d9afe47",
-      "environment.json": "cb6404e156fe695182a5249ad3426e2d8d6f8745cf2d7c73b771844eb8068820",
-      "results.json": "38b9830464bb6712c0258680f67541266e0cd3bdb119de91d0776283f98362e3",
-      "runs/normal-r1-prometheus.json": "63939614e4ef66381de162f4b607daf194bb2ffaa841dbf3814f5acbc3a621dc",
-      "runs/normal-r1-samples.json": "9445400b9ea1f48250de98420c11807fdd48fc0edde09a990ee0fbef2aaf039a",
-      "runs/normal-r1-summary.json": "86cfa051354ecbd7420860e2df3106a4894fd3b726bea62c22d6cd44ccf49be1",
-      "runs/normal-r1.json": "60da56f63ba2035e4ae62a5d54897671c2089ca33db155cee9870b8e2dcd5071",
-      "runs/recheck-r1-prometheus.json": "b7ef18afad1dd30b9d1c4e894ae96dc30ef4412f7c08c1eab352347f2b0ff2ce",
-      "runs/recheck-r1-samples.json": "8a4db035b0feb0cdcec0cb289aa61a3f1d616b61dc86a95c41c1ddd42c6d0edb",
-      "runs/recheck-r1-summary.json": "91a095077965870f3c91dc3f9daeebd776c436d81c6431bc794b6c03cd5a38c0",
-      "runs/recheck-r1.json": "63d206c923c5015b59e107f2ecc5e51cb90e0216cf89635a88de547b9a375f16",
+      "dashboard-check.json": "a82d5d3735e87d33878b29692af0c29e542342535559bcc7ef2ed151ce642bfc",
+      "environment.json": "d95161ad4882338ea193506f2e44b76959c4c18ed9fe030aef932b13dfe2f1f3",
+      "results.json": "f854c39a9190c8b314c6f84abe083f5adf1df6487f973c267f5b621f60443216",
+      "runs/normal-r1-prometheus.json": "e4d40a397f5c4a62dc9c90631e3987d29dfe7e6bdc3bc337c51ab5be89cd137f",
+      "runs/normal-r1-samples.json": "8d3a85896356396203abae008279f511a058996b71924a02e2bcad07ce312d83",
+      "runs/normal-r1-summary.json": "b6fc1b0e01f0102f37130a77d3c35c5fee9c7b617a3b8d6213d11913f3003934",
+      "runs/normal-r1.json": "4d5fd277d8710b187a66f767d7f5c8a8a457364e45b52ee92bc0cf38310eb760",
+      "runs/recheck-r1-prometheus.json": "236b1b79dec52199ac9cb71294ba7e06056849e50f6d9b4fb5dd35433e122365",
+      "runs/recheck-r1-samples.json": "1f00759d8337d37f47cc68dac569c70d6c530e70efa831b977bb9942003e5d62",
+      "runs/recheck-r1-summary.json": "7e5100edce34010521bf4e972c91fb0806605819d7c3c46c2bc54ac77d3fa4ac",
+      "runs/recheck-r1.json": "869c2f2f71e55ac0db373d09fc33a5fef4cd6d63fc693df49f4c66cd24c3084e",
       "seed-manifest.json": "25990be41c0b5104d18dab7dac2997f3255bcffc288d03c71d0e7cc1525652fd"
     },
     "comparison": {
@@ -237,7 +238,7 @@
           "valid": true,
           "reasons": [],
           "p50_ms": {
-            "phase6": 54.731,
+            "phase6": 54.719,
             "phase5_runs": [
               54.706,
               54.798,
@@ -245,17 +246,17 @@
             ]
           },
           "p95_ms": {
-            "phase6": 201.212,
+            "phase6": 201.233,
             "phase5_median": 201.534,
             "phase5_runs": [
               201.534,
               201.16319999999996,
               201.621
             ],
-            "delta_pct": -0.2
+            "delta_pct": -0.1
           },
           "p99_ms": {
-            "phase6": 205.132,
+            "phase6": 205.106,
             "phase5_runs": [
               205.163,
               205.07203,
@@ -284,9 +285,9 @@
               "dropped_of_planned": 0.0,
               "http_success_rate": 1.0,
               "http_failure_rate": 0.0,
-              "partial_rate_of_200": 0.001212,
-              "offer_state_known_rate": 0.998788,
-              "valid_price_rate": 0.998788
+              "partial_rate_of_200": 0.001364,
+              "offer_state_known_rate": 0.998636,
+              "valid_price_rate": 0.998636
             },
             "phase5_runs": [
               {
@@ -320,7 +321,7 @@
           },
           "attempts": {
             "phase6": {
-              "offers|success": 19806
+              "offers|success": 19796
             },
             "phase5_runs": [
               {
@@ -336,7 +337,7 @@
           },
           "rejections": {
             "phase6": {
-              "offers|bulkhead_full": 24
+              "offers|bulkhead_full": 27
             },
             "phase5_runs": [
               {
@@ -355,7 +356,7 @@
           "valid": true,
           "reasons": [],
           "p50_ms": {
-            "phase6": 3.122,
+            "phase6": 3.237,
             "phase5_runs": [
               3.389,
               3.211,
@@ -363,7 +364,7 @@
             ]
           },
           "p95_ms": {
-            "phase6": 102.8681,
+            "phase6": 102.869,
             "phase5_median": 102.911,
             "phase5_runs": [
               102.911,
@@ -373,7 +374,7 @@
             "delta_pct": -0.0
           },
           "p99_ms": {
-            "phase6": 203.05026,
+            "phase6": 203.099,
             "phase5_runs": [
               202.927,
               203.221,
@@ -381,7 +382,7 @@
             ]
           },
           "achieved_rate": {
-            "phase6": 110.0,
+            "phase6": 110.01,
             "phase5_runs": [
               110.01,
               110.01,
@@ -398,12 +399,12 @@
           },
           "ratios": {
             "phase6": {
-              "denominator_started": 19800,
+              "denominator_started": 19801,
               "dropped_of_planned": 0.0,
-              "recheck_confirmed_rate": 0.330657,
+              "recheck_confirmed_rate": 0.330185,
               "recheck_price_changed_rate": 0.0,
               "recheck_sold_out_rate": 0.0,
-              "recheck_price_check_unavailable_rate": 0.669343,
+              "recheck_price_check_unavailable_rate": 0.669815,
               "recheck_stay_not_found_rate": 0.0,
               "recheck_stay_data_unavailable_rate": 0.0,
               "recheck_invalid_rate": 0.0,
@@ -451,7 +452,7 @@
           "attempts": {
             "phase6": {
               "recheck|http_status": 50,
-              "recheck|success": 6556
+              "recheck|success": 6547
             },
             "phase5_runs": [
               {
@@ -470,8 +471,8 @@
           },
           "rejections": {
             "phase6": {
-              "recheck|bulkhead_full": 19,
-              "recheck|circuit_open": 13196
+              "recheck|bulkhead_full": 28,
+              "recheck|circuit_open": 13201
             },
             "phase5_runs": [
               {
@@ -495,7 +496,7 @@
                 "open_after_refault_s": null
               },
               "recheck": {
-                "closed_after_clear_s": 1.0,
+                "closed_after_clear_s": 0.8,
                 "open_after_refault_s": 1.6
               }
             },
@@ -539,7 +540,7 @@
         "normal_detail_p95_le_500ms": {
           "phase6": "SUPPORTED",
           "phase6_values": [
-            201.212
+            201.233
           ],
           "phase5": "SUPPORTED",
           "limit": 500.0,
@@ -559,7 +560,7 @@
         "normal_valid_price_ge_99pct": {
           "phase6": "SUPPORTED",
           "phase6_values": [
-            0.998788
+            0.998636
           ],
           "phase5": "SUPPORTED",
           "limit": 0.99,
@@ -618,7 +619,7 @@
         "pass": true,
         "request": "GET /stays/1/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2",
         "status": 200,
-        "ms": 66.9,
+        "ms": 64.0,
         "offers": {
           "status": "AVAILABLE",
           "items": [
@@ -652,7 +653,7 @@
         "pass": true,
         "request": "GET /stays/1/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=9",
         "status": 400,
-        "ms": 7.7,
+        "ms": 6.0,
         "body": {
           "code": "INVALID_REQUEST",
           "violations": [
@@ -675,7 +676,7 @@
         "pass": true,
         "request": "GET /stays/1/detail?checkIn=2027-01-17&checkOut=2027-01-15&guests=2",
         "status": 400,
-        "ms": 2.0,
+        "ms": 2.4,
         "body": {
           "code": "INVALID_REQUEST",
           "violations": [
@@ -698,7 +699,7 @@
         "pass": true,
         "request": "GET /stays/999999/detail?checkIn=2027-01-15&checkOut=2027-01-17&guests=2",
         "status": 404,
-        "ms": 4.0,
+        "ms": 4.6,
         "body": {
           "code": "STAY_NOT_FOUND"
         },
@@ -715,10 +716,10 @@
         "pass": true,
         "request": "POST /stays/1/price-check displayedPrice=240000 KRW",
         "status": 200,
-        "ms": 88.8,
+        "ms": 94.8,
         "body": {
           "status": "CONFIRMED",
-          "checkedAt": "2026-12-22T14:09:39.074503085Z",
+          "checkedAt": "2026-12-22T14:37:49.107323548Z",
           "currentPrice": {
             "amount": "240000.00",
             "currency": "KRW",
@@ -738,11 +739,11 @@
         "pass": true,
         "request": "POST /stays/1/price-check displayedPrice=230000 KRW",
         "status": 200,
-        "ms": 59.9,
+        "ms": 57.6,
         "body": {
           "status": "PRICE_CHANGED",
           "direction": "INCREASED",
-          "checkedAt": "2026-12-22T14:09:39.148285585Z",
+          "checkedAt": "2026-12-22T14:37:49.181636048Z",
           "currentPrice": {
             "amount": "240000.00",
             "currency": "KRW",
@@ -762,7 +763,7 @@
         "pass": true,
         "request": "POST /stays/1/price-check without roomId",
         "status": 400,
-        "ms": 1.9,
+        "ms": 2.0,
         "body": {
           "code": "INVALID_REQUEST",
           "violations": [
@@ -790,7 +791,7 @@
         "offers_states": [
           "UNKNOWN"
         ],
-        "max_ms": 9.1,
+        "max_ms": 6.0,
         "circuit_offers_after": "OPEN",
         "supplier": {
           "attempts": 6.0,
@@ -844,7 +845,7 @@
         "limit_s": 45,
         "wait_duration_in_open_state_s": 10,
         "recovered": true,
-        "seconds": 13.1,
+        "seconds": 12.9,
         "timeline": [
           {
             "t_s": 0.0,
@@ -852,12 +853,12 @@
             "recheck": "OPEN"
           },
           {
-            "t_s": 10.6,
+            "t_s": 10.5,
             "offers": "HALF_OPEN",
             "recheck": "HALF_OPEN"
           },
           {
-            "t_s": 13.1,
+            "t_s": 12.9,
             "offers": "CLOSED",
             "recheck": "CLOSED"
           }
@@ -871,14 +872,14 @@
         "detail_deadline_ms": 1000,
         "max_ms": 451.3,
         "ms": [
-          445.2,
-          448.0,
-          442.8,
-          442.9,
-          442.0,
-          442.4,
+          438.4,
+          442.6,
           451.3,
-          449.3
+          442.2,
+          439.9,
+          442.7,
+          440.7,
+          442.6
         ],
         "sample": {
           "stay": {
@@ -921,14 +922,14 @@
           "body": {
             "code": "STAY_DATA_UNAVAILABLE"
           },
-          "ms": 287.8
+          "ms": 295.5
         },
         "price_check": {
           "status": 503,
           "body": {
             "code": "STAY_DATA_UNAVAILABLE"
           },
-          "ms": 262.3
+          "ms": 261.2
         },
         "supplier": {
           "attempts": 0.0,
@@ -941,7 +942,7 @@
       {
         "name": "fault_db_recovery",
         "pass": true,
-        "seconds_after_start": 2.6,
+        "seconds_after_start": 2.7,
         "limit_s": 90
       },
       {
@@ -964,7 +965,7 @@
   },
   "fresh_environment": {
     "clone_dir_outside_repo": true,
-    "clone_head": "ec61ff281b057a95d899f9b330e4203450307be6",
+    "clone_head": "3a097fc3bfa6c00d88d7b3902ebd75df672f4d56",
     "clone_status_clean": true,
     "build_dir_absent": true,
     "gradle_user_home_empty": true,
@@ -995,9 +996,10 @@
     "perf/observability/grafana/provisioning/dashboards/triprush.yml": "5ef5a2fb6afd59ea0998710936ca3e7c438e371d4623fc16997fe4f982e0eea3",
     "perf/observability/grafana/provisioning/datasources/prometheus.yml": "74e821bbf164e334159bae5558cfcfd7367e350cd8b8004822354d87ce00c532",
     "perf/observability/prometheus.yml": "ecb73aced163a790804d514855d413f00ca94604d2c9b054ddb12f8a7ecb3faf",
-    "perf/performance.py": "dded3de85913259d8ed73a3edc7720d40096de24c5a46224ae361ad58a3a6707",
-    "perf/resilience.py": "a5e47209da38d560d1c0f29ad4abd039eff60d36c81e9661d9cc22c9952240b6",
+    "perf/performance.py": "9a53c62613e4b3060437de09469c6a177cfda50a2cb0fb5ae81a26aae331efb5",
+    "perf/resilience.py": "96420dead4ebf50a25b47e5b3f1816bd1e1d77553a87de6431883a9449ea393b",
     "perf/seed/generate_seed.py": "7018a7938d06d5a6a3bd045a59abbd7575db89cc4b78aeb9fb00e998d875fb5b",
+    "perf/test_measurement.py": "50af385cbe30115e7edb4dfe904da70a8fd3283419c9963add78713d0aa06439",
     "perf/wiremock/mappings/offers-l050.json": "76e7cd62173fd3f9aac9ba0a3defa3d7a7547fc939ba115d5bf4d68c84ff4236",
     "perf/wiremock/mappings/offers-l100.json": "83b950edce7ea2d6f9eb7c630f5264178f42fe919d590657896430341805b759",
     "perf/wiremock/mappings/offers-l200.json": "abe58ba6e01484746d1d41d78007070763b3085def58fe2fc8ac6470b03fe442",
@@ -1149,15 +1151,16 @@
     "src/main/resources/supplier/stay-mappings.csv": "6072d4775b90505e03bd0aa41c889c46a4bfb44e271578c097f9edd783a0334f",
     "src/test/java/com/triprush/ArchitectureRulesTest.java": "7c016177db3ea283610f7e59414f6a1ea90c11b7a9a60ace176a13a401aafb26",
     "src/test/java/com/triprush/ModularityTest.java": "d83656fd19295c5dd62a599575fe8edbcf7f128148c674611b19db8d6f5a21b5",
-    "src/test/java/com/triprush/catalog/internal/CacheExpirationExperimentTest.java": "a034f8e36aba4d3c82a0088df4fff91fed317fc612bd8d5a384dcc377294dca1",
+    "src/test/java/com/triprush/catalog/internal/CacheExpirationExperimentTest.java": "a9634593f5be805507978fc8c9568495bb498c745851a908891a6e086dbb3a8b",
     "src/test/java/com/triprush/catalog/internal/CatalogTestSupport.java": "9ca5aa0460ad31f49d4caebe14b9b22a6aac0d9ac4547730c34776cd2a8b64ec",
-    "src/test/java/com/triprush/catalog/internal/ConcurrentCalls.java": "e9fb47d3cecf01cd5a11f4e9e3c9b3796871d738d0cd2e444a6449df980fb3db",
+    "src/test/java/com/triprush/catalog/internal/ConcurrentCalls.java": "f78d040099164179ffa860ff484b65dfdeed926dad3a44acae3f28a6549985ae",
+    "src/test/java/com/triprush/catalog/internal/ConcurrentCallsTest.java": "7100355e9ac6235f94e70010236722f219658278af015b442491cecdbe2085b5",
     "src/test/java/com/triprush/catalog/internal/ControlledReader.java": "c7a2ceafa20a9ee49e04f5bc122621515b45453a1c6264c7187230bc1e376567",
     "src/test/java/com/triprush/catalog/internal/GetIfPresentPutLoading.java": "db7e17cec8c8135c1d2e10b7e105a3c9cacf5fe860804f7b7c401802474f677d",
     "src/test/java/com/triprush/catalog/internal/ManualTicker.java": "3b2e6ab7c1aa069d1ac8dc490dd637cbd45317b6a6706c62393312bb43501db3",
-    "src/test/java/com/triprush/catalog/internal/StayCacheLoadingIntegrationTest.java": "a4b9677f322eaacf4121d99a8fefaf10abc2c6adcf9ac97fc274f952cc9041b3",
-    "src/test/java/com/triprush/catalog/internal/StayCatalogIntegrationTest.java": "4bd81b5362a835eb1e9c95f33c27411df9207ffd6bed383c3a2e59f9ee427d67",
-    "src/test/java/com/triprush/catalog/internal/StaySchemaContractTest.java": "f27a36f6dfec4fbb0c9ecc070960268de08a5296dec0d7c502b58b7f31530eed",
+    "src/test/java/com/triprush/catalog/internal/StayCacheLoadingIntegrationTest.java": "4df8afb8153ff57dbfef4e4bc65d7829f5cc08f887aa0eba95cafd88ba4a10df",
+    "src/test/java/com/triprush/catalog/internal/StayCatalogIntegrationTest.java": "09055fdd91f556edc9e9b61563ca7004b570e0de9c48b1c17c05e65bf1e5b931",
+    "src/test/java/com/triprush/catalog/internal/StaySchemaContractTest.java": "61446efbaf5dd567a55cbc1d53485f27a260a86dea09f24b6b93d05e2d545a92",
     "src/test/java/com/triprush/catalog/internal/StaySqlCounter.java": "ac3a302e280e375fca0c5add046312636f9993b1d443c10c9434a5b9ddf7f4c7",
     "src/test/java/com/triprush/detail/ParallelDetailApiIntegrationTest.java": "f8816049d8ce14953e08f6f456b84039cbc4f913274cdcec378863ee6c926b89",
     "src/test/java/com/triprush/detail/StayApiIntegrationTest.java": "c84dbe7d89cbf578527b91fc87447373e85423c460e9e473c2ecf70c181eb6b3",
@@ -1176,7 +1179,8 @@
     "src/test/java/com/triprush/offer/internal/adapter/out/resilience/ResilientSupplierOfferPortTest.java": "a695c4d6d1fe7a6251c9b1459d38f56bd7f84d4a6ca47ddf32702963244659cd",
     "src/test/java/com/triprush/offer/internal/application/OfferServiceTest.java": "bd5e26490790a0a2d5b4793d1cda86db7ead8d6983f9a15a128854e67e23b1fb",
     "src/test/java/com/triprush/offer/internal/domain/PriceComparisonTest.java": "7cd869f106a3a673fbc01aaf33f936a8240c1688ded2f8f22896f3debce84cdd",
-    "src/test/java/com/triprush/review/internal/ReviewSummaryIntegrationTest.java": "e9bb4539c506d2fcb84f641fd9b2b2ebcb22ac2aee490798d0ac8e33147bc8a0",
+    "src/test/java/com/triprush/review/internal/ReviewSummaryIntegrationTest.java": "0e95d721b236472abcd7866a24adf1dc9b96ad3cdc885c1dcbcec8c25c5caa17",
+    "src/test/java/com/triprush/support/GeneratedId.java": "fd657592bb5441de71ea04ab12e2d724426a31c5209ea44da92dfa25deabbf44",
     "src/test/java/com/triprush/support/MySqlContainerSupport.java": "a0095df7e24453d06e69682c6bdcb0de178d9b65efd967191ee10a48171a2c0d",
     "src/test/resources/supplier/api-test-mappings.csv": "5b78d6c434b972fb526f20e633fcb24a9cdb15aa306f45698733dfb03caca2eb",
     "src/test/resources/supplier/invalid/offers-amount-number.json": "527d805f71e7f6ba4439e84b602b7d69d5a7a9219a337d260f09c1df52949ec4",
@@ -1197,7 +1201,7 @@
     "src/test/resources/supplier/valid/recheck-rate-removed.json": "3a9751bf558375831495f99344a12bbe9abbf300047f8ca5da3d868270ebe389"
   },
   "environment": {
-    "recorded_at": "2026-12-22T14:10:01+00:00",
+    "recorded_at": "2026-12-22T14:38:11+00:00",
     "host": {
       "os": "Darwin 25.6.0",
       "machine": "arm64",
@@ -1211,7 +1215,7 @@
     "k6": "k6 v2.0.0 (commit/devel, go1.26.3, darwin/arm64)",
     "python": "3.15.2",
     "git": "git version 2.53.0",
-    "gradle_user_home_downloaded_bytes": 357036678
+    "gradle_user_home_downloaded_bytes": 357034879
   },
   "cleanup": {
     "compose_down_v": true,
@@ -1222,10 +1226,10 @@
     },
     "clone_removed": true
   },
-  "seconds": 769.1,
+  "seconds": 750.5,
   "summary": {
     "gates_pass": true,
-    "tests_total": 420,
+    "tests_total": 421,
     "performance_reproduced": true,
     "live_checks_pass": true,
     "live_checks": 16,

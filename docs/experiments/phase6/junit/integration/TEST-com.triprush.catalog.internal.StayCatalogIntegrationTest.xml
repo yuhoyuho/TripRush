@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.catalog.internal.StayCatalogIntegrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:58:51.758Z" hostname="iyuhoui-MacBookAir.local" time="0.042">
+<testsuite name="com.triprush.catalog.internal.StayCatalogIntegrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:27:17.973Z" hostname="iyuhoui-MacBookAir.local" time="0.033">
   <properties/>
-  <testcase name="saleStateReadEndsItsTransactionAndReturnsTheConnection()" classname="com.triprush.catalog.internal.StayCatalogIntegrationTest" time="0.015"/>
-  <testcase name="cacheStatisticsAreBound()" classname="com.triprush.catalog.internal.StayCatalogIntegrationTest" time="0.004"/>
+  <testcase name="saleStateReadEndsItsTransactionAndReturnsTheConnection()" classname="com.triprush.catalog.internal.StayCatalogIntegrationTest" time="0.012"/>
+  <testcase name="cacheStatisticsAreBound()" classname="com.triprush.catalog.internal.StayCatalogIntegrationTest" time="0.003"/>
   <testcase name="missingAndInactiveStaysAreNotCached()" classname="com.triprush.catalog.internal.StayCatalogIntegrationTest" time="0.009"/>
-  <testcase name="detailLookupIsCachedButSaleStateReadsTheDatabase()" classname="com.triprush.catalog.internal.StayCatalogIntegrationTest" time="0.012"/>
+  <testcase name="detailLookupIsCachedButSaleStateReadsTheDatabase()" classname="com.triprush.catalog.internal.StayCatalogIntegrationTest" time="0.009"/>
   <system-out><![CDATA[
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -15,21 +15,21 @@
 
  :: Spring Boot ::                (v4.1.3)
 
-2026-12-22T22:58:51.537+09:00  INFO 88954 --- [triprush] [    Test worker] c.t.c.i.StayCatalogIntegrationTest       : Starting StayCatalogIntegrationTest using Java 21.0.10 with PID 88954 (started by $USER in $WORK/triprush)
-2026-12-22T22:58:51.538+09:00  INFO 88954 --- [triprush] [    Test worker] c.t.c.i.StayCatalogIntegrationTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-22T22:58:51.610+09:00  INFO 88954 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-22T22:58:51.617+09:00  INFO 88954 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 1 JPA repository interface.
-2026-12-22T22:58:51.649+09:00  INFO 88954 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
-2026-12-22T22:58:51.655+09:00  INFO 88954 --- [triprush] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@138dec8a
-2026-12-22T22:58:51.655+09:00  INFO 88954 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
-2026-12-22T22:58:51.655+09:00  INFO 88954 --- [triprush] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:59301/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
-2026-12-22T22:58:51.671+09:00  INFO 88954 --- [triprush] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.003s)
-2026-12-22T22:58:51.677+09:00  INFO 88954 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `test`: 1
-2026-12-22T22:58:51.677+09:00  INFO 88954 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Schema `test` is up to date. No migration necessary.
-2026-12-22T22:58:51.684+09:00  INFO 88954 --- [triprush] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-22T22:58:51.691+09:00  INFO 88954 --- [triprush] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-22T22:58:51.693+09:00  INFO 88954 --- [triprush] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
-	Database JDBC URL [jdbc:mysql://localhost:59301/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true]
+2026-12-22T23:27:17.799+09:00  INFO 2888 --- [triprush] [    Test worker] c.t.c.i.StayCatalogIntegrationTest       : Starting StayCatalogIntegrationTest using Java 21.0.10 with PID 2888 (started by $USER in $WORK/triprush)
+2026-12-22T23:27:17.800+09:00  INFO 2888 --- [triprush] [    Test worker] c.t.c.i.StayCatalogIntegrationTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-22T23:27:17.856+09:00  INFO 2888 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-22T23:27:17.861+09:00  INFO 2888 --- [triprush] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 1 JPA repository interface.
+2026-12-22T23:27:17.879+09:00  INFO 2888 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-22T23:27:17.889+09:00  INFO 2888 --- [triprush] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@79b49b1d
+2026-12-22T23:27:17.889+09:00  INFO 2888 --- [triprush] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-22T23:27:17.890+09:00  INFO 2888 --- [triprush] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:60868/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-22T23:27:17.900+09:00  INFO 2888 --- [triprush] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.002s)
+2026-12-22T23:27:17.904+09:00  INFO 2888 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `test`: 1
+2026-12-22T23:27:17.904+09:00  INFO 2888 --- [triprush] [    Test worker] o.f.core.internal.command.DbMigrate      : Schema `test` is up to date. No migration necessary.
+2026-12-22T23:27:17.909+09:00  INFO 2888 --- [triprush] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-22T23:27:17.915+09:00  INFO 2888 --- [triprush] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-22T23:27:17.916+09:00  INFO 2888 --- [triprush] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:60868/test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true]
 	Database driver: MySQL Connector/J
 	Database dialect: MySQLDialect
 	Database version: 8.4.13
@@ -40,10 +40,10 @@
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-12-22T22:58:51.706+09:00  INFO 88954 --- [triprush] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-22T22:58:51.709+09:00  INFO 88954 --- [triprush] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-22T22:58:51.753+09:00  INFO 88954 --- [triprush] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
-2026-12-22T22:58:51.757+09:00  INFO 88954 --- [triprush] [    Test worker] c.t.c.i.StayCatalogIntegrationTest       : Started StayCatalogIntegrationTest in 0.228 seconds (process running for 36.953)
+2026-12-22T23:27:17.923+09:00  INFO 2888 --- [triprush] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-22T23:27:17.928+09:00  INFO 2888 --- [triprush] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T23:27:17.969+09:00  INFO 2888 --- [triprush] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-22T23:27:17.973+09:00  INFO 2888 --- [triprush] [    Test worker] c.t.c.i.StayCatalogIntegrationTest       : Started StayCatalogIntegrationTest in 0.181 seconds (process running for 33.95)
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

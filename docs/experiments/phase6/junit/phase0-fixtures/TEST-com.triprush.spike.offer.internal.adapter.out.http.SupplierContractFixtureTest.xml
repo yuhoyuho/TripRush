@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" tests="37" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:59:37.030Z" hostname="iyuhoui-MacBookAir.local" time="0.134">
+<testsuite name="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" tests="37" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:27:58.748Z" hostname="iyuhoui-MacBookAir.local" time="0.136">
   <properties/>
-  <testcase name="oversizedBodyIsRejectedBeforeParsing()" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
-  <testcase name="[1] name = &quot;recheck-removed-with-price.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.081"/>
-  <testcase name="[2] name = &quot;recheck-rate-mismatch.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.003"/>
-  <testcase name="[3] name = &quot;recheck-unsupported-currency.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.003"/>
+  <testcase name="oversizedBodyIsRejectedBeforeParsing()" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
+  <testcase name="[1] name = &quot;recheck-removed-with-price.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.084"/>
+  <testcase name="[2] name = &quot;recheck-rate-mismatch.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.004"/>
+  <testcase name="[3] name = &quot;recheck-unsupported-currency.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.002"/>
   <testcase name="[4] name = &quot;recheck-missing-price.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.002"/>
   <testcase name="[5] name = &quot;recheck-malformed.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.002"/>
   <testcase name="[1] name = &quot;offers-duplicate-key.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.003"/>
@@ -12,19 +12,19 @@
   <testcase name="[3] name = &quot;offers-amount-number.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
   <testcase name="[4] name = &quot;offers-duplicate-room.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
   <testcase name="[5] name = &quot;offers-mixed-bad-price.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.002"/>
-  <testcase name="[6] name = &quot;offers-available-without-sellable.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.002"/>
-  <testcase name="basisAndComparisonRules()" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
-  <testcase name="[1] amount = &quot;240000&quot;, currency = &quot;KRW&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
+  <testcase name="[6] name = &quot;offers-available-without-sellable.json&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
+  <testcase name="basisAndComparisonRules()" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
+  <testcase name="[1] amount = &quot;240000&quot;, currency = &quot;KRW&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
   <testcase name="[2] amount = &quot;240000.00&quot;, currency = &quot;KRW&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
   <testcase name="[3] amount = &quot;999999999999&quot;, currency = &quot;KRW&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
   <testcase name="[4] amount = &quot;999999999999.99&quot;, currency = &quot;USD&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
-  <testcase name="[5] amount = &quot;0.01&quot;, currency = &quot;USD&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
+  <testcase name="[5] amount = &quot;0.01&quot;, currency = &quot;USD&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
   <testcase name="[6] amount = &quot;1.5&quot;, currency = &quot;USD&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
-  <testcase name="[1] name = &quot;valid/offers-available.json&quot;, recheck = &quot;false&quot;, expected = &quot;AVAILABLE&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.004"/>
-  <testcase name="[2] name = &quot;valid/offers-no-inventory.json&quot;, recheck = &quot;false&quot;, expected = &quot;SOLD_OUT&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
+  <testcase name="[1] name = &quot;valid/offers-available.json&quot;, recheck = &quot;false&quot;, expected = &quot;AVAILABLE&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.005"/>
+  <testcase name="[2] name = &quot;valid/offers-no-inventory.json&quot;, recheck = &quot;false&quot;, expected = &quot;SOLD_OUT&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.002"/>
   <testcase name="[3] name = &quot;valid/recheck-available.json&quot;, recheck = &quot;true&quot;, expected = &quot;AVAILABLE&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.002"/>
   <testcase name="[4] name = &quot;valid/recheck-no-inventory.json&quot;, recheck = &quot;true&quot;, expected = &quot;SOLD_OUT&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
-  <testcase name="[5] name = &quot;valid/recheck-rate-removed.json&quot;, recheck = &quot;true&quot;, expected = &quot;RATE_REMOVED&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
+  <testcase name="[5] name = &quot;valid/recheck-rate-removed.json&quot;, recheck = &quot;true&quot;, expected = &quot;RATE_REMOVED&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.002"/>
   <testcase name="[1] amount = &quot;240000.01&quot;, currency = &quot;KRW&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
   <testcase name="[2] amount = &quot;0&quot;, currency = &quot;KRW&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
   <testcase name="[3] amount = &quot;0.00&quot;, currency = &quot;USD&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
@@ -32,12 +32,12 @@
   <testcase name="[5] amount = &quot;1e5&quot;, currency = &quot;KRW&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
   <testcase name="[6] amount = &quot; 1&quot;, currency = &quot;KRW&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
   <testcase name="[7] amount = &quot;01&quot;, currency = &quot;KRW&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
-  <testcase name="[8] amount = &quot;+1&quot;, currency = &quot;KRW&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
+  <testcase name="[8] amount = &quot;+1&quot;, currency = &quot;KRW&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
   <testcase name="[9] amount = &quot;1000000000000&quot;, currency = &quot;KRW&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
   <testcase name="[10] amount = &quot;1.001&quot;, currency = &quot;USD&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
   <testcase name="[11] amount = &quot;1.0000000&quot;, currency = &quot;USD&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
-  <testcase name="[12] amount = &quot;1&quot;, currency = &quot;EUR&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
-  <testcase name="[13] amount = &quot;1&quot;, currency = &quot;krw&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
+  <testcase name="[12] amount = &quot;1&quot;, currency = &quot;EUR&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.0"/>
+  <testcase name="[13] amount = &quot;1&quot;, currency = &quot;krw&quot;" classname="com.triprush.spike.offer.internal.adapter.out.http.SupplierContractFixtureTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

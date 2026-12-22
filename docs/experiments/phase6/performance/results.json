@@ -40,15 +40,15 @@
       "stages": {
         "measure": {
           "p50_ms": [
-            54.731
+            54.719
           ],
           "p95_ms": [
-            201.212
+            201.233
           ],
           "p99_ms": [
-            205.132
+            205.106
           ],
-          "p95_ms_median_valid": 201.212,
+          "p95_ms_median_valid": 201.233,
           "started": [
             19801
           ],
@@ -64,9 +64,9 @@
               "dropped_of_planned": 0.0,
               "http_success_rate": 1.0,
               "http_failure_rate": 0.0,
-              "partial_rate_of_200": 0.001212,
-              "offer_state_known_rate": 0.998788,
-              "valid_price_rate": 0.998788
+              "partial_rate_of_200": 0.001364,
+              "offer_state_known_rate": 0.998636,
+              "valid_price_rate": 0.998636
             }
           ],
           "saturated": [
@@ -76,7 +76,7 @@
             0.099
           ],
           "tomcat_busy_peak": [
-            11.0
+            12.0
           ],
           "hikari_pending_share": [
             0.0
@@ -88,12 +88,12 @@
       },
       "attempts": [
         {
-          "offers|success": 19806
+          "offers|success": 19796
         }
       ],
       "rejections": [
         {
-          "offers|bulkhead_full": 24
+          "offers|bulkhead_full": 27
         }
       ],
       "transitions": [
@@ -104,38 +104,37 @@
       ],
       "detail_responses": [
         {
-          "FOUND|AVAILABLE|AVAILABLE": 15689,
-          "FOUND|AVAILABLE|EMPTY": 4117,
-          "FOUND|UNKNOWN|AVAILABLE": 19,
-          "FOUND|UNKNOWN|EMPTY": 5
+          "FOUND|AVAILABLE|AVAILABLE": 15678,
+          "FOUND|AVAILABLE|EMPTY": 4118,
+          "FOUND|UNKNOWN|AVAILABLE": 27
         }
       ],
       "cache_gets": [
         {
           "stayDetail|hit": 6601,
-          "stayDetail|miss": 13223
+          "stayDetail|miss": 13214
         }
       ],
       "mysql_com_select": [
-        32994
+        32993
       ],
       "drain_seconds": [
-        0.38
+        0.16
       ],
       "k6_cpu_cores_mean": [
-        0.092
+        0.094
       ],
       "circuit_timeline": [
         {
           "offers": [
             {
-              "offset_s": -0.0,
+              "offset_s": 0.0,
               "state": "CLOSED"
             }
           ],
           "recheck": [
             {
-              "offset_s": -0.0,
+              "offset_s": 0.0,
               "state": "CLOSED"
             }
           ]
@@ -156,32 +155,32 @@
       "stages": {
         "measure": {
           "p50_ms": [
-            3.122
+            3.237
           ],
           "p95_ms": [
-            102.8681
+            102.869
           ],
           "p99_ms": [
-            203.05026
+            203.099
           ],
-          "p95_ms_median_valid": 102.8681,
+          "p95_ms_median_valid": 102.869,
           "started": [
-            19800
+            19801
           ],
           "dropped": [
             0
           ],
           "achieved_rate": [
-            110.0
+            110.01
           ],
           "ratios": [
             {
-              "denominator_started": 19800,
+              "denominator_started": 19801,
               "dropped_of_planned": 0.0,
-              "recheck_confirmed_rate": 0.330657,
+              "recheck_confirmed_rate": 0.330185,
               "recheck_price_changed_rate": 0.0,
               "recheck_sold_out_rate": 0.0,
-              "recheck_price_check_unavailable_rate": 0.669343,
+              "recheck_price_check_unavailable_rate": 0.669815,
               "recheck_stay_not_found_rate": 0.0,
               "recheck_stay_data_unavailable_rate": 0.0,
               "recheck_invalid_rate": 0.0,
@@ -192,7 +191,7 @@
             []
           ],
           "process_cpu_mean": [
-            0.09
+            0.097
           ],
           "tomcat_busy_peak": [
             11.0
@@ -201,20 +200,20 @@
             0.0
           ],
           "bulkhead_min_available": [
-            2.0
+            3.0
           ]
         }
       },
       "attempts": [
         {
           "recheck|http_status": 50,
-          "recheck|success": 6556
+          "recheck|success": 6547
         }
       ],
       "rejections": [
         {
-          "recheck|bulkhead_full": 19,
-          "recheck|circuit_open": 13196
+          "recheck|bulkhead_full": 28,
+          "recheck|circuit_open": 13201
         }
       ],
       "transitions": [
@@ -227,8 +226,8 @@
       ],
       "price_check_results": [
         {
-          "CONFIRMED": 6556,
-          "PRICE_CHECK_UNAVAILABLE": 13265
+          "CONFIRMED": 6547,
+          "PRICE_CHECK_UNAVAILABLE": 13279
         }
       ],
       "detail_responses": [
@@ -238,25 +237,25 @@
         {}
       ],
       "mysql_com_select": [
-        19788
+        19798
       ],
       "drain_seconds": [
-        0.19
+        0.18
       ],
       "k6_cpu_cores_mean": [
-        0.102
+        0.105
       ],
       "circuit_timeline": [
         {
           "offers": [
             {
-              "offset_s": 0.0,
+              "offset_s": -0.0,
               "state": "CLOSED"
             }
           ],
           "recheck": [
             {
-              "offset_s": 0.0,
+              "offset_s": -0.0,
               "state": "CLOSED"
             },
             {
@@ -264,7 +263,7 @@
               "state": "OPEN"
             },
             {
-              "offset_s": 121.0,
+              "offset_s": 120.8,
               "state": "CLOSED"
             },
             {
@@ -281,7 +280,7 @@
             "open_after_refault_s": null
           },
           "recheck": {
-            "closed_after_clear_s": 1.0,
+            "closed_after_clear_s": 0.8,
             "open_after_refault_s": 1.6
           }
         }
@@ -296,7 +295,7 @@
       "op": "le",
       "limit": 500.0,
       "values_valid_runs": [
-        201.212
+        201.233
       ],
       "verdict": "SUPPORTED"
     },
@@ -318,7 +317,7 @@
       "op": "ge",
       "limit": 0.99,
       "values_valid_runs": [
-        0.998788
+        0.998636
       ],
       "verdict": "SUPPORTED"
     },

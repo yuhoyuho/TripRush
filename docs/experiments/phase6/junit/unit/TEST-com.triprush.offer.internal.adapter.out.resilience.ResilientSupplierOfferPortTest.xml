@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:58:11.365Z" hostname="iyuhoui-MacBookAir.local" time="0.022">
+<testsuite name="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:26:40.778Z" hostname="iyuhoui-MacBookAir.local" time="0.024">
   <properties/>
   <testcase name="halfOpenFailureReopensForAnotherFullWait()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.008"/>
   <testcase name="bothGuardsOffReturnsTheAdapterUnchanged()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
-  <testcase name="lateValidAnswerIsASlowSuccessNotAFailure()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
+  <testcase name="lateValidAnswerIsASlowSuccessNotAFailure()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
   <testcase name="halfOpenIgnoredOutcomesReturnTrialPermits()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
   <testcase name="opensAtMinimumCallsAndBlocksPhysicalCallsWhileReturningTheBulkheadPermit()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
   <testcase name="openWaitsTenSecondsThenHalfOpenTrialsCloseTheCircuit()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
@@ -12,17 +12,17 @@
   <testcase name="halfOpenBulkheadRejectionsKeepTrialPermitsAndSamples()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
   <testcase name="unexpectedAdapterFaultIsRecordedOnceAndReleasesThePermit()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
   <testcase name="repetition 1 of 5" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
-  <testcase name="repetition 2 of 5" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
-  <testcase name="repetition 3 of 5" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
-  <testcase name="repetition 4 of 5" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
+  <testcase name="repetition 2 of 5" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.002"/>
+  <testcase name="repetition 3 of 5" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
+  <testcase name="repetition 4 of 5" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
   <testcase name="repetition 5 of 5" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
-  <testcase name="halfOpenAllowsExactlyThreeConcurrentTrials()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
+  <testcase name="halfOpenAllowsExactlyThreeConcurrentTrials()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.002"/>
   <testcase name="slowSuccessesAloneOpenTheCircuit()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
   <testcase name="deadlineCutPastTheSlowThresholdIsASlowSampleSoTheCircuitStillOpens()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
   <testcase name="classifiesSupplierOutcomes()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.001"/>
   <testcase name="operationsHaveSeparateCircuits()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
   <testcase name="unsentBudgetExhaustionIsNeverASampleEvenAfterALongDelay()" classname="com.triprush.offer.internal.adapter.out.resilience.ResilientSupplierOfferPortTest" time="0.0"/>
-  <system-out><![CDATA[22:58:11.377 [Test worker] WARN io.micrometer.core.instrument.MeterRegistry -- This Gauge has been already registered (MeterId{name='triprush.supplier.bulkhead.available', tags=[]}), the registration will be ignored. Note that subsequent logs will be logged at debug level.
+  <system-out><![CDATA[23:26:40.791 [Test worker] WARN io.micrometer.core.instrument.MeterRegistry -- This Gauge has been already registered (MeterId{name='triprush.supplier.bulkhead.available', tags=[]}), the registration will be ignored. Note that subsequent logs will be logged at debug level.
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

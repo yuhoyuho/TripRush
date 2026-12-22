@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:00:49.082Z" hostname="iyuhoui-MacBookAir.local" time="0.065">
+<testsuite name="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:29:12.679Z" hostname="iyuhoui-MacBookAir.local" time="0.069">
   <properties/>
-  <testcase name="supplierLatencyStaysIsolatedFromReviews()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.028"/>
+  <testcase name="supplierLatencyStaysIsolatedFromReviews()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.034"/>
   <testcase name="delayedReviewsOverlapWithTheSupplierInEveryRepetition()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.007"/>
   <testcase name="normalLoadShowsNoGainBeyondTheSpreadButMoreThreads()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.006"/>
-  <testcase name="theGroupsDifferOnlyInExecutionMode()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.005"/>
-  <testcase name="everyCellHasItsValidRunsUnderTheCommonProtocol()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.011"/>
+  <testcase name="theGroupsDifferOnlyInExecutionMode()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.003"/>
+  <testcase name="everyCellHasItsValidRunsUnderTheCommonProtocol()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.01"/>
   <testcase name="recordsMatchTheRawK6Summaries()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.007"/>
   <testcase name="everyRunReturnsItsResourcesAfterTheLoad()" classname="com.triprush.evidence.Phase4ConcurrencyEvidenceTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>

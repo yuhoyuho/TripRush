@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.triprush.offer.internal.application.OfferServiceTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:59:18.561Z" hostname="iyuhoui-MacBookAir.local" time="0.002">
+<testsuite name="com.triprush.offer.internal.application.OfferServiceTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-22T14:27:43.084Z" hostname="iyuhoui-MacBookAir.local" time="0.002">
   <properties/>
   <testcase name="insufficientBudgetSkipsSupplierCall()" classname="com.triprush.offer.internal.application.OfferServiceTest" time="0.001"/>
   <testcase name="offersMapToAvailableSoldOutOrUnknown()" classname="com.triprush.offer.internal.application.OfferServiceTest" time="0.0"/>

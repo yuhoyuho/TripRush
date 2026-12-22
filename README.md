@@ -97,4 +97,4 @@ python3 perf/reproduction.py
 - 실험은 Apple Silicon Mac 한 대에서 했다(부하 생성기와 시스템 공존). 절대 지연 값은 환경에 따라 다르고, 재현 기준은 판정이다.
 - 제휴사는 WireMock 모의 구현이다(고정 지연 등급·고정 가격).
 - 예약, 재고 쓰기, 결제, 인증은 MVP 범위 밖이다.
-- 미해결 측정 도구 지적 6건은 [AI 코드 리뷰 기록](docs/AI_REVIEW.md#phase-6에서의-처리)에 후속 과제로 남겼다.
+- 부분 반영으로 남은 측정 도구 지적 2건은 [AI 코드 리뷰 기록](docs/AI_REVIEW.md#phase-6에서의-처리)에 후속 과제로 남겼다.
