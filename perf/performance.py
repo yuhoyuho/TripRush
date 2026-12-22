@@ -491,7 +491,10 @@ def plan(reps, only):
 # ---------------------------------------------------------------------------------------------------- summary
 
 def spike_tail(record):
-    """9.2 Spike: queues back in the initial range during the last 60s (fixed rule SPIKE_TAIL)."""
+    """9.2 Spike: queues back in the initial range during the last 60s (fixed rule SPIKE_TAIL). An invalid run is not
+    judged: its samples may be missing."""
+    if not record["valid"]:
+        return {"recovered": None, "not_judged": record["reasons"]}
     base, tail = record["stages"]["base"], record["stages"]["tail"]
     b, t = base["resources"], tail["resources"]
     p95_limit = max(base["k6"]["p95_ms"] * SPIKE_TAIL["p95_factor"], base["k6"]["p95_ms"] + SPIKE_TAIL["p95_slack_ms"])
@@ -507,6 +510,9 @@ def spike_tail(record):
 
 
 def stress_first_saturation(record):
+    """9.2 Stress: the first unstable stage; None means stable throughout, unless the invalid run is not judged."""
+    if not record["valid"]:
+        return {"first_unstable_stage": None, "signals": [], "not_judged": record["reasons"]}
     for name in ("s1", "s2", "s3"):
         stage = record["stages"][name]
         signals = list(stage["saturated"])

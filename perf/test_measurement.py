@@ -2,7 +2,10 @@
 
 Run: python3 -m unittest discover -s perf -p 'test_*.py'
 """
+import json
+import shutil
 import sys
+import tempfile
 import time
 import unittest
 from pathlib import Path
@@ -26,6 +29,62 @@ class ResourceSamples(unittest.TestCase):
         self.assertFalse(performance.enough_samples({"samples": 23}, 60))
         self.assertTrue(performance.enough_samples({"samples": 24}, 60))
         self.assertTrue(performance.enough_samples({"samples": 7}, 15))
+
+
+class Aggregation(unittest.TestCase):
+    """summarize() over copies of the recorded Phase 5 runs, one of them with missing resource samples."""
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.evidence = Path(directory.name)
+        self.runs = self.evidence / "runs"
+        self.runs.mkdir()
+        self.recorded = performance.ROOT / "docs" / "experiments" / "phase5"
+        for path in (self.recorded / "runs").glob("*-r[0-9].json"):
+            shutil.copy(path, self.runs)
+
+    def summarize(self):
+        with mock.patch.object(performance, "RUNS", self.runs), \
+                mock.patch.object(performance, "EVIDENCE", self.evidence):
+            return performance.summarize()
+
+    def with_samples(self, run, stage, samples):
+        """Rewrites one stage as run_one records it for this number of samples in its window."""
+        path = self.runs / f"{run}.json"
+        record = json.loads(path.read_text())
+        s = record["stages"][stage]
+        s["resources"] = dict(s["resources"], samples=samples) if samples else {"samples": 0}
+        s["saturated"] = performance.saturated(s["resources"])
+        if not performance.enough_samples(s["resources"], s["seconds"]):
+            record["valid"] = False
+            record["reasons"].append(f"resource_samples_{stage}")
+        path.write_text(json.dumps(record))
+
+    def test_the_recorded_runs_summarize_to_the_recorded_verdicts(self):
+        recorded = json.loads((self.recorded / "results.json").read_text())
+        cells = self.summarize()["cells"]
+        self.assertEqual(recorded["cells"]["spike"]["spike_tail"], cells["spike"]["spike_tail"])
+        self.assertEqual(recorded["cells"]["stress"]["stress_first_saturation"],
+                         cells["stress"]["stress_first_saturation"])
+
+    def test_a_spike_run_without_samples_is_not_judged(self):
+        for stage in ("base", "tail"):
+            with self.subTest(stage):
+                self.setUp()
+                self.with_samples("spike-r1", stage, 0)
+                verdicts = self.summarize()["cells"]["spike"]["spike_tail"]
+                self.assertIsNone(verdicts[0]["recovered"])
+                self.assertEqual([f"resource_samples_{stage}"], verdicts[0]["not_judged"])
+                self.assertIsNotNone(verdicts[1]["recovered"])
+
+    def test_a_stress_run_with_too_few_samples_is_not_judged_stable(self):
+        self.with_samples("stress-r1", "s1", 23)
+        self.with_samples("stress-r2", "s1", 24)
+        verdicts = self.summarize()["cells"]["stress"]["stress_first_saturation"]
+        self.assertEqual(["resource_samples_s1"], verdicts[0]["not_judged"])
+        self.assertIsNone(verdicts[0]["first_unstable_stage"])
+        self.assertNotIn("not_judged", verdicts[1])
 
 
 class FaultTimes(unittest.TestCase):
