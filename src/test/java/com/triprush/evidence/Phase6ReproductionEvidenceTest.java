@@ -70,7 +70,7 @@ class Phase6ReproductionEvidenceTest {
     }
 
     @Test
-    void theRecordIsAPassingNonDiagnosticRunOfACommit() throws IOException {
+    void theRecordIsAPassingNonDiagnosticRunOfACommit() throws Exception {
         JsonNode r = record();
         assertThat(r.get("experiment").asString()).isEqualTo("phase6-reproduction");
         assertThat(r.get("diagnostic").asBoolean()).isFalse();
@@ -80,7 +80,12 @@ class Phase6ReproductionEvidenceTest {
         for (String key : List.of("gates_pass", "performance_reproduced", "live_checks_pass", "cleanup_clean")) {
             assertThat(s.get(key).asBoolean()).as(key).isTrue();
         }
-        assertThat(Files.exists(Path.of(r.get("runner").get("file").asString()))).isTrue();
+        // The runner is excluded from the code inputs (it may change while the evidence is produced), so the record
+        // pins it: a changed verdict, comparison or masking rule needs a new reproduction.
+        JsonNode runner = r.get("runner");
+        assertThat(runner.get("file").asString()).isEqualTo("perf/reproduction.py");
+        assertThat(sha256(Path.of(runner.get("file").asString()))).as("runner now vs recorded run")
+                .isEqualTo(runner.get("sha256").asString());
     }
 
     @Test
@@ -89,6 +94,8 @@ class Phase6ReproductionEvidenceTest {
         Set<String> recorded = new TreeSet<>(inputs.propertyNames());
         assertThat(recorded).as("code inputs recorded").contains("build.gradle", "gradle.lockfile",
                 "gradle/verification-metadata.xml", "perf/compose.yaml");
+        // A commit that already carries the Phase 6 files is recorded without them, as the current tree is compared.
+        assertThat(recorded).as("Phase 6 files are not code inputs").doesNotContainAnyElementsOf(PHASE6_FILES);
         Set<String> current = new TreeSet<>(gitLsFiles());
         current.removeAll(PHASE6_FILES);
         assertThat(current).as("code inputs now vs reproduced commit").isEqualTo(recorded);

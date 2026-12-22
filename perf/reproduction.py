@@ -125,8 +125,10 @@ def check_tree(commit):
 
 
 def code_inputs(clone):
+    """The reproduced code: tracked code inputs minus PHASE6_FILES, the same set the evidence test rebuilds from the
+    current tree. The runner itself is pinned separately by runner.sha256."""
     names = out(["git", "ls-files", "-z", "--", *CODE_INPUTS], cwd=clone).split("\0")
-    return {name: sha256(clone / name) for name in sorted(n for n in names if n)}
+    return {name: sha256(clone / name) for name in sorted(n for n in names if n and n not in PHASE6_FILES)}
 
 
 def project_resources():
@@ -588,6 +590,10 @@ def main():
     check_tree(commit)
     java_home = java21()
     diagnostic = args.skip_gates or args.skip_perf
+    if diagnostic:
+        # A partial run never touches the recorded evidence: logs, JUnit XML and performance files go to build/.
+        global EVIDENCE
+        EVIDENCE = ROOT / "build" / "phase6-diagnostic"
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     (EVIDENCE / "logs").mkdir(exist_ok=True)
     before = project_resources()

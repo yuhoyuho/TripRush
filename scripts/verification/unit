@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # unit gate (TEST_STRATEGY): Domain/Application/Architecture tests without containers (everything not tagged integration or baseline).
+# reproduction-evidence runs only in phase6-reproduction: it compares the current code with the reproduced commit, so in
+# a fresh clone of a newer commit it would fail before the new reproduction could be recorded (ADR-0007).
 set -euo pipefail
 source "$(dirname "$0")/app-test-lib.sh"
-run_app_tests unit no -PexcludeTags=integration,baseline,resilience-evidence,cache-evidence,concurrency-evidence
+run_app_tests unit no -PexcludeTags=integration,baseline,resilience-evidence,cache-evidence,concurrency-evidence,reproduction-evidence

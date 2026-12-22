@@ -24,7 +24,7 @@ JUnit Jupiter 6.0.3(Boot BOM), AssertJ, Spring Boot Test, Testcontainers 2.0.5 M
 | 게이트 | 내용 | 시작 |
 |---|---|---|
 | `phase0-fixtures` | `spikes/phase0` 전체 검증(84건). JUnit XML을 하네스가 판정, 0건·실패·Skip이면 불통과 | Phase 0 |
-| `unit` | JUnit 태그 `integration`·`baseline`·`resilience-evidence`·`cache-evidence`·`concurrency-evidence` 제외(Domain·Application·Architecture, 컨테이너 불필요). 제외하지 않은 `performance`·`performance-evidence`·`reproduction-evidence`도 함께 실행된다 | Phase 1 등록 |
+| `unit` | JUnit 태그 `integration`·`baseline`·`resilience-evidence`·`cache-evidence`·`concurrency-evidence`·`reproduction-evidence` 제외(Domain·Application·Architecture, 컨테이너 불필요). 제외하지 않은 `performance`·`performance-evidence`도 함께 실행된다. `reproduction-evidence`는 현재 코드와 재현한 커밋을 비교하므로, 새 커밋의 클론에서 unit이 이전 증거로 실패하지 않도록 `phase6-reproduction`에서만 실행한다 | Phase 1 등록 |
 | `integration` | 태그 `integration`(MySQL Testcontainers, JVM 내 WireMock, MockMvc API) | Phase 1 등록 |
 | `critical` | 태그 `critical`(모듈 경계, DB 계약, 금액·판단표, 캐시 우회·로컬 실패 미호출, 시한) | Phase 1 등록 |
 | `phase1-baseline` | 태그 `baseline`: `docs/experiments/phase1/`의 R 탐색·기준선 3회와 원본 k6 요약 대조 | Phase 1 완료 |

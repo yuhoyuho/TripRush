@@ -47,3 +47,6 @@ Phase 6 완료 조건은 "새 환경에서 Compose 실행, 핵심 API와 장애 
 - `python3 perf/reproduction.py` 하나로 누구나 다시 실행할 수 있다(JDK 21, Docker, k6, 네트워크 필요). 약 15–20분이 걸린다.
 - 남는 한계: 재현은 같은 Mac 호스트에서 했다. CPU·메모리·Docker Desktop이 같으므로 "다른 머신"에서의 성능 차이는 이 기록으로 말할 수 없다. 그래서 지연 값이 아니라 판정(가설 지지 여부, 복구 순서, 계약)을 재현 기준으로 삼았다.
 - 코드를 바꾸면 이 증거가 실패한다. 그때는 `perf/reproduction.py`를 다시 실행해야 한다.
+  - 러너는 코드 입력에서 빠지는 대신 `runner.sha256`으로 고정된다. 판정·비교·마스킹 규칙을 바꿔도 다시 재현해야 한다.
+  - 다시 재현할 때 순환 의존이 생기지 않도록 `reproduction-evidence`는 `unit`에서 제외하고 `phase6-reproduction`에서만 실행한다. 새 커밋의 클론에서 unit이 이전 증거와 비교해 실패하면 새 증거를 만들 수 없기 때문이다. 같은 이유로 Phase 6 파일은 커밋에 포함된 뒤에도 코드 입력에서 제외한다.
+  - 진단 실행(`--skip-gates`, `--skip-perf`)은 `build/phase6-diagnostic/`에만 쓴다. 기록된 증거는 건드리지 않는다.
